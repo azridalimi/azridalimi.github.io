@@ -1,4 +1,4 @@
-# 📒 e-Portfolio Activity Log
+# e-Portfolio Activity Log
 
 Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.github.io/)), from the first commit to the latest. This file updates itself automatically on every push.
 
