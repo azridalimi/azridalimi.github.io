@@ -5,20 +5,27 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 08 Nov 2026, 18:11 (MYT) |
-| **Total commits** | 81 |
-| **Active days** | 4 |
+| **Last update** | 30 Nov 2026, 15:06 (MYT) |
+| **Total commits** | 82 |
+| **Active days** | 5 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
+| Mon, 30 Nov 2026 | 1 | 📝 Docs (1) |
 | Sun, 08 Nov 2026 | 13 | 🧱 Content / Layout (1), 🎨 Styling (3), 🖼️ Assets (9) |
 | Thu, 29 Oct 2026 | 3 | 🧱 Content / Layout (1), 🎨 Styling (1), 🖼️ Assets (1) |
 | Tue, 27 Oct 2026 | 46 | 🎨 Styling (20), 🧱 Content / Layout (13), 🖼️ Assets (12), 🐛 Fix (1) |
 | Tue, 20 Oct 2026 | 19 | 📝 Docs (2), 🧱 Content / Layout (9), 🖼️ Assets (6), 🎨 Styling (1), 🗑️ Cleanup (1) |
 
 ## 🕒 Full timeline (newest first)
+
+### Monday, 30 November 2026
+
+| Time | Type | Change | Commit |
+|---|---|---|---|
+| 15:06 | 📝 Docs | Add auto-updating activity log for e-Portfolio | [`ebce44b`](https://github.com/azridalimi/azridalimi.github.io/commit/ebce44bb93a3f0eeddfb8c77fe9abb18b0197532) |
 
 ### Sunday, 08 November 2026
 
