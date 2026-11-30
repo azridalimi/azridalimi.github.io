@@ -74,3 +74,7 @@ A student innovation project presented at the National POLYCC Intellectual Prope
 - **LinkedIn:** [Muhammad Azri](https://www.linkedin.com/in/muhammad-azri-224b6241a/)
 
 Thank you for visiting my portfolio!
+
+## 📒 Activity Log
+
+Every change to this e-Portfolio is recorded in [ACTIVITY_LOG.md](ACTIVITY_LOG.md), which updates automatically on each push.
