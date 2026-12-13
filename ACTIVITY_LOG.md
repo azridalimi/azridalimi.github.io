@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 13 Dec 2026, 17:32 (MYT) |
-| **Total commits** | 86 |
+| **Last update** | 13 Dec 2026, 17:36 (MYT) |
+| **Total commits** | 88 |
 | **Active days** | 6 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Sun, 13 Dec 2026 | 3 | 🎨 Styling (2), 🧱 Content / Layout (1) |
+| Sun, 13 Dec 2026 | 5 | 🎨 Styling (2), 🧱 Content / Layout (3) |
 | Mon, 30 Nov 2026 | 2 | 📝 Docs (2) |
 | Sun, 08 Nov 2026 | 13 | 🧱 Content / Layout (1), 🎨 Styling (3), 🖼️ Assets (9) |
 | Thu, 29 Oct 2026 | 3 | 🧱 Content / Layout (1), 🎨 Styling (1), 🖼️ Assets (1) |
@@ -26,6 +26,8 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 17:36 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`8f7806e`](https://github.com/azridalimi/azridalimi.github.io/commit/8f7806e7c52f5aefd9abf180d4a8099b963f2088) |
+| 17:36 | 🧱 Content / Layout | 📝 Add reflection section and enhance news detail page with speaker insights and thinking frameworks | [`19cbc9d`](https://github.com/azridalimi/azridalimi.github.io/commit/19cbc9d2e7af35108710f779e7aeb5302d4f5c9f) |
 | 17:32 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`a59af5e`](https://github.com/azridalimi/azridalimi.github.io/commit/a59af5e87ffc30a391d7183df78cadad70294e1a) |
 | 17:32 | 🎨 Styling | 📝 Refactor HTML comments for clarity and enhance CSS styles for responsiveness | [`54c44cc`](https://github.com/azridalimi/azridalimi.github.io/commit/54c44cc3b0174c756b53bc4999b28448b506177c) |
 | 17:13 | 🎨 Styling | 📝 Fix HTML language attribute and improve CSS structure | [`f0a0a33`](https://github.com/azridalimi/azridalimi.github.io/commit/f0a0a331a3cc29024fa91d65b71702201d093cd8) |
