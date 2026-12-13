@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 13 Dec 2026, 17:42 (MYT) |
-| **Total commits** | 92 |
+| **Last update** | 13 Dec 2026, 17:47 (MYT) |
+| **Total commits** | 94 |
 | **Active days** | 6 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Sun, 13 Dec 2026 | 9 | 🎨 Styling (4), 🧱 Content / Layout (5) |
+| Sun, 13 Dec 2026 | 11 | 🎨 Styling (4), 🧱 Content / Layout (7) |
 | Mon, 30 Nov 2026 | 2 | 📝 Docs (2) |
 | Sun, 08 Nov 2026 | 13 | 🧱 Content / Layout (1), 🎨 Styling (3), 🖼️ Assets (9) |
 | Thu, 29 Oct 2026 | 3 | 🧱 Content / Layout (1), 🎨 Styling (1), 🖼️ Assets (1) |
@@ -26,6 +26,8 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 17:47 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`8c5f7e8`](https://github.com/azridalimi/azridalimi.github.io/commit/8c5f7e8242937d381fbb06bf89eb938724c34b44) |
+| 17:47 | 🧱 Content / Layout | 📝 Revise content and styling for industry talk report and update group member details | [`54a51bc`](https://github.com/azridalimi/azridalimi.github.io/commit/54a51bce6b7d2eaf75d5a13a838561aebe60bd99) |
 | 17:42 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`43ddd25`](https://github.com/azridalimi/azridalimi.github.io/commit/43ddd25a1e0df69578cfc79e641cf756e941f918) |
 | 17:42 | 🎨 Styling | 📝 Update hover and heading colors for consistency | [`06b46c0`](https://github.com/azridalimi/azridalimi.github.io/commit/06b46c0825395daa70b98e77dd59adbf9030d6e2) |
 | 17:38 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`01324bb`](https://github.com/azridalimi/azridalimi.github.io/commit/01324bb7693a0c8b85644787561d6c36dd6f9b84) |
