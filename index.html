@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="eng">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,8 +8,23 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+
+    // Tutup menu secara automatik bila mana-mana pautan ditekan
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+</script>
 <body>
 
     <!-- Bahagian Header & Navigasi -->
@@ -21,9 +36,8 @@
                 <a href="#home" class="brand">
                     <img src="images/LOGO-Faculty-of-Computing-meroon-big.png" alt="Logo" class="brand-logo">
                 </a>
-                <button class="hamburger-btn" onclick="toggleMenu()">☰</button>
+                <button class="hamburger-btn" onclick="toggleMenu()">&#9776;</button>
             </div>
-
             <!-- Logo Partner (Untuk Desktop / Paparan Biasa) -->
             <div class="nav-right">
                 <div class="nav-logos">
@@ -34,7 +48,8 @@
                     <img src="images/aws academy logo.png" alt="AWS Academy" class="partner-logo">
                 </div>
 
-                <!-- SENARAI MENU -->
+
+                <!-- SENARAI MENU (PENTING: Kita letak id="navMenu" di sini) -->
                 <ul class="nav-links" id="navMenu">
                     <li><a href="#home">Home</a></li>
                     <li><a href="#home">About Me</a></li>
@@ -48,207 +63,3 @@
         </nav>
     </header>
 
-    <main>
-        <!-- Bahagian About -->
-        <section id="home" class="hero-section container">
-            <!-- Bahagian Kiri: Ucapan & Deskripsi -->
-            <div class="hero-text">
-                <span class="welcome-badge">WELCOME TO MY PORTFOLIO</span>
-                <h1 class="hero-title">
-                    Hi, I'm <span class="text-accent">MUHAMMAD AZRI</span>
-                </h1>
-                <p class="hero-subtitle">
-                    Data Engineering Student<br>
-                    UNIVERSITI TEKNOLOGI MALAYSIA
-                </p>
-        
-                <p class="hero-description">
-                    Welcome to my personal e-Portfolio. I specialize in cloud services, data cleaning, database design, python, data analytics, AI systems, and green tech innovation.
-                </p>
-            </div>
-
-            <!-- Bahagian Kanan: Gambar Muka & Frame Glow -->
-            <div class="hero-avatar-wrapper">
-                <div class="avatar-glow"></div>
-                <div class="avatar-frame">
-                    <img src="images/Professional Passport Portrait in Formal Attire.png" alt="Muhammad Azri" class="avatar-img">
-                </div>
-            </div>
-        </section>
-
-        <!-- Bahagian Galeri Auto-Slide -->
-        <section class="gallery-section">
-            <h2>Project Gallery</h2>
-            
-            <div class="slider">
-                <div class="slides">
-                    <!-- Gambar 1 -->
-                    <div class="slide">
-                        <img src="images/beforecompetition.jpg" alt="WYSII 2026">
-                    </div>
-                    <!-- Gambar 2 -->
-                    <div class="slide">
-                        <img src="images/award.jpg" alt="Special Award">
-                    </div>
-                    <!-- Gambar 3 -->
-                    <div class="slide">
-                        <img src="images/3ddesignsolidworks.jpg" alt="design">
-                    </div>
-                    <div class="slide">
-                        <img src="images/prototaip.jpg" alt="prototype">
-                    </div>
-                    <div class="slide">
-                        <img src="images/pokok.jpg" alt="pokok">
-                    </div>
-                    <div class="slide">
-                        <img src="images/pal.jpg" alt="pal">
-                    </div>
-                    <div class="slide">
-                        <img src="images/4flat.jpg" alt="4flat">
-                    </div>
-                    <div class="slide">
-                        <img src="images/bridge.jpg" alt="bridge">
-                    </div>
-                    <div class="slide">
-                        <img src="images/jambatan.jpg" alt="jambatan">
-                    </div>
-                    <div class="slide">
-                        <img src="images/ledfarming.jpg" alt="farming">
-                    </div>
-                </div>
-
-                <!-- Titik Penanda (10 titik untuk 10 gambar) -->
-                <div class="navigation-dots">
-                    <span class="dot active"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Bahagian News -->
-        <section id="news">
-            <h2>News</h2>
-            <div class="news-content">
-                <span class="news-date">03 Nov 2026</span><br>
-                <h3>INDUSTRY TALK</h3>
-                by Dr Zahari Othman ( Director Center For Teaching Thinking & Innovation CenT-TI )
-            </div>
-            <div class="news-more">
-                <a href="news-detail.html">more..</a>
-            </div>
-        </section>
-
-        <!-- Bahagian Project -->
-        <section id="project">
-            <h2>Project</h2>
-            <div class="project-grid">
-                <div class="project-card">
-                    <div class="project-badge">Green Innovation</div>
-                    <h3 class="project-title">VERDANEX</h3>
-                    <p class="project-desc">
-                        Inovasi teknologi hijau berasaskan pemantauan pintar untuk menyokong kelestarian alam sekitar dan pengurusan tenaga.
-                    </p>
-                    
-                    <!-- Tag Kemahiran / Tech Stack -->
-                    <div class="project-tags">
-                        <span>Green Tech</span>
-                        <span>IoT</span>
-                        <span>Data Analytics</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Bahagian Reflection -->
-        <section id="reflection">
-            <h2>Reflection</h2>
-            <div class="news-content">
-                <h3>Industry Talk: Creative Thinking (SCST1133)</h3>
-                <p>
-                    The talk taught me about creative thinking by using alternative solutions, perspectives, and possibilities about the given problem. So in three years, I will become a professional data engineer by learning to be a problem solver while implementing this type of thinking in the industry, especially in terms of data cleaning and analytics.
-                </p>
-            </div>
-        </section>
-           
-
-        <!-- Bahagian Contact -->
-        <section id="contact">
-            <h2>Contact</h2>
-            <div class="news-content">
-                <p>Feel free to connect with me through my platforms:</p>
-                <ul style="list-style: none; margin-top: 10px; line-height: 2;">
-                    <li>
-                        <strong>LinkedIn:</strong> 
-                        <a href="https://www.linkedin.com/in/muhammad-azri-224b6241a/" target="_blank" rel="noopener noreferrer" style="color: #059669; text-decoration: none;">
-                            linkedin.com/in/muhammad-azri-224b6241a
-                        </a>
-                    </li>
-                    <li>
-                        <strong>GitHub:</strong> 
-                        <a href="https://github.com/azridalimi" target="_blank" rel="noopener noreferrer" style="color: #059669; text-decoration: none;">
-                            github.com/azridalimi
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p>© 2026 Muhammad Azri. Hak Cipta Terpelihara.</p>
-    </footer>
-
-    <script>
-        // Kawalan Menu Hamburger (Telefon)
-        function toggleMenu() {
-            const menu = document.getElementById('navMenu');
-            if (menu.classList.contains('show')) {
-                menu.classList.remove('show');
-            } else {
-                menu.classList.add('show');
-            }
-        }
-
-        // Tutup menu secara automatik bila pautan ditekan
-        document.querySelectorAll('#navMenu a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('navMenu').classList.remove('show');
-            });
-        });
-
-        // Kawalan Galeri Auto-Slide
-        let currentIndex = 0;
-        const slides = document.querySelector('.slides');
-        const totalSlides = document.querySelectorAll('.slide').length;
-        const dots = document.querySelectorAll('.dot');
-
-        function updateSlider() {
-            slides.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-            dots.forEach((dot, index) => {
-                if (index === currentIndex) {
-                    dot.classList.add('active');
-                } else {
-                    dot.classList.remove('active');
-                }
-            });
-        }
-
-        function nextSlide() {
-            currentIndex = (currentIndex + 1) % totalSlides;
-            updateSlider();
-        }
-
-        setInterval(nextSlide, 3000);
-    </script>
-
-</body>
-</html>
