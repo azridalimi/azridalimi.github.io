@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 13 Dec 2026, 22:24 (MYT) |
-| **Total commits** | 100 |
+| **Last update** | 13 Dec 2026, 23:39 (MYT) |
+| **Total commits** | 102 |
 | **Active days** | 6 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Sun, 13 Dec 2026 | 17 | 🎨 Styling (5), 🧱 Content / Layout (11), 🗑️ Cleanup (1) |
+| Sun, 13 Dec 2026 | 19 | 🎨 Styling (5), 🧱 Content / Layout (13), 🗑️ Cleanup (1) |
 | Mon, 30 Nov 2026 | 2 | 📝 Docs (2) |
 | Sun, 08 Nov 2026 | 13 | 🧱 Content / Layout (1), 🎨 Styling (3), 🖼️ Assets (9) |
 | Thu, 29 Oct 2026 | 3 | 🧱 Content / Layout (1), 🎨 Styling (1), 🖼️ Assets (1) |
@@ -26,6 +26,8 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 23:39 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`bb1c861`](https://github.com/azridalimi/azridalimi.github.io/commit/bb1c861ebe52d450a9a3e4c6e993a08cbda31942) |
+| 23:39 | 🧱 Content / Layout | Refactor code structure for improved readability and maintainability | [`9299890`](https://github.com/azridalimi/azridalimi.github.io/commit/92998903eb16c9315461b513e73f300981aff80b) |
 | 22:24 | 🗑️ Cleanup | Delete CNAME | [`c5fdbcd`](https://github.com/azridalimi/azridalimi.github.io/commit/c5fdbcd0a43c9169e3c878b91e9dba5b38bb1a0b) |
 | 22:20 | 🧱 Content / Layout | Create CNAME | [`508e774`](https://github.com/azridalimi/azridalimi.github.io/commit/508e774ab8b56006df9d6b8b0c7f3165e5c88a95) |
 | 17:59 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`c1855da`](https://github.com/azridalimi/azridalimi.github.io/commit/c1855dad6fbda9206d8e0ec37fe29ef97dd6eeba) |
