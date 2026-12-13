@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 13 Dec 2026, 17:59 (MYT) |
-| **Total commits** | 98 |
+| **Last update** | 13 Dec 2026, 22:20 (MYT) |
+| **Total commits** | 99 |
 | **Active days** | 6 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Sun, 13 Dec 2026 | 15 | 🎨 Styling (5), 🧱 Content / Layout (10) |
+| Sun, 13 Dec 2026 | 16 | 🎨 Styling (5), 🧱 Content / Layout (11) |
 | Mon, 30 Nov 2026 | 2 | 📝 Docs (2) |
 | Sun, 08 Nov 2026 | 13 | 🧱 Content / Layout (1), 🎨 Styling (3), 🖼️ Assets (9) |
 | Thu, 29 Oct 2026 | 3 | 🧱 Content / Layout (1), 🎨 Styling (1), 🖼️ Assets (1) |
@@ -26,6 +26,7 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 22:20 | 🧱 Content / Layout | Create CNAME | [`508e774`](https://github.com/azridalimi/azridalimi.github.io/commit/508e774ab8b56006df9d6b8b0c7f3165e5c88a95) |
 | 17:59 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`c1855da`](https://github.com/azridalimi/azridalimi.github.io/commit/c1855dad6fbda9206d8e0ec37fe29ef97dd6eeba) |
 | 17:59 | 🧱 Content / Layout | 📝 Add contact information with LinkedIn and GitHub links | [`d3a0944`](https://github.com/azridalimi/azridalimi.github.io/commit/d3a0944bcfe664aa55ddd8b9b3be37a4359128c9) |
 | 17:49 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`1138a9d`](https://github.com/azridalimi/azridalimi.github.io/commit/1138a9dbbc5f51c921acf28abf2a05c27709dca0) |
