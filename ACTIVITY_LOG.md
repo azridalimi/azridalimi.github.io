@@ -5,14 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 13 Dec 2026, 23:47 (MYT) |
-| **Total commits** | 104 |
-| **Active days** | 6 |
+| **Last update** | 14 Dec 2026, 00:46 (MYT) |
+| **Total commits** | 106 |
+| **Active days** | 7 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
+| Mon, 14 Dec 2026 | 2 | 🎨 Styling (1), 🧱 Content / Layout (1) |
 | Sun, 13 Dec 2026 | 21 | 🎨 Styling (5), 🧱 Content / Layout (15), 🗑️ Cleanup (1) |
 | Mon, 30 Nov 2026 | 2 | 📝 Docs (2) |
 | Sun, 08 Nov 2026 | 13 | 🧱 Content / Layout (1), 🎨 Styling (3), 🖼️ Assets (9) |
@@ -21,6 +22,13 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | Tue, 20 Oct 2026 | 19 | 📝 Docs (2), 🧱 Content / Layout (9), 🖼️ Assets (6), 🎨 Styling (1), 🗑️ Cleanup (1) |
 
 ## 🕒 Full timeline (newest first)
+
+### Monday, 14 December 2026
+
+| Time | Type | Change | Commit |
+|---|---|---|---|
+| 00:46 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`8a4c38e`](https://github.com/azridalimi/azridalimi.github.io/commit/8a4c38ed341ddbb163e69e09ccc07a5f907b952e) |
+| 00:46 | 🎨 Styling | Add introductory section and update styles for improved presentation | [`5c96c64`](https://github.com/azridalimi/azridalimi.github.io/commit/5c96c6484e0fe61c7f2aa5e992536c5fdb4e1ca2) |
 
 ### Sunday, 13 December 2026
 
