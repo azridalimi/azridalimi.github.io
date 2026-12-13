@@ -17,23 +17,52 @@
             display: inline-block;
             margin-bottom: 20px;
             text-decoration: none;
-            color: #040404;
-            font-weight: bold;
+            color: #004080;
         }
         .back-btn:hover {
             text-decoration: underline;
         }
+        h1 {
+            margin-bottom: 5px;
+        }
         h2 {
-            color: #030303;
-            margin-top: 25px;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 5px;
+            color: #059669;
+            border-bottom: 2px solid #38bdf8;
+            display: inline-block;
+            padding-bottom: 4px;
+            margin-top: 28px;
+            margin-bottom: 12px;
         }
-        ul {
-            padding-left: 20px;
+        h3 {
+            margin-top: 16px;
+            margin-bottom: 6px;
+            color: #1f2937;
         }
-        li {
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.92rem;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #059669;
+        }
+        .references p {
+            padding-left: 24px;
+            text-indent: -24px;
             margin-bottom: 10px;
+            font-size: 0.92rem;
+            word-break: break-word;
+        }
+        .table-responsive {
+            overflow-x: auto;
         }
     </style>
 </head>
@@ -41,27 +70,186 @@
 
     <a href="index.html#news" class="back-btn">← back</a>
 
-    <h1 id="title">INDUSTRY TALK: CREATIVE THINKING</h1>
-    <p><small id="date" style="color: #777;">Tarikh: 03 NOV 2026 | Speaker: Dr. Zahari Othman (Director, CenT-TI)</small></p>
+    <h1 id="title">CREATIVE THINKING — Industry Talk Report</h1>
+    <p><small id="date" style="color: #777;">
+        Data Engineering Ecosystem (SCST1133) | Semester 1, 2026/2027 | Tarikh: 03 NOV 2026<br>
+        <strong>Lecturer:</strong> Dr. Aryati binti Bakri
+    </small></p>
     <hr>
 
+    <!-- Jadual Ahli Kumpulan -->
+    <h2>Group Members (Section 02 - Group 06)</h2>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Matric No.</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Mohamad Sirajuddin Hussien bin Alminraz</td>
+                    <td>A26CS0447</td>
+                </tr>
+                <tr>
+                    <td>Muhammad Dhiyaul Ramadhan Lee bin Muhammad Haikal</td>
+                    <td>A26CS0217</td>
+                </tr>
+                <tr>
+                    <td>Muhammad Azri bin Ahmad Dalimi</td>
+                    <td>A26CS0211</td>
+                </tr>
+                <tr>
+                    <td>Mohammad Faizul Wafi bin Safarudin</td>
+                    <td>A26CS0180</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Bahagian 1 -->
     <h2>1. The Speaker’s Experience</h2>
     <p>
-        Dr. Zahari Othman is the Director of the Centre for Teaching Thinking and Innovation (CenT-TI) and a Fellow at the Institute of Mathematical Sciences, Universiti Malaya. He is also the founder and senior consultant of the Center for Teaching Thinking at IIUM, and previously served as a researcher and consultant at ThinkBrain (2013–2014).
+        Dr. Zahari Othman is the Director of the Centre for Teaching Thinking and Innovation (CenT-TI) and a Fellow at the Institute of Mathematical Science, Universiti Malaya (Zahari Othman, n.d.). He is also the founder and a senior consultant of the Center for Teaching Thinking at IIUM, and previously worked as a researcher and consultant at ThinkBrain from 2013 to 2014 (Othman, n.d.).
     </p>
+    <p><small style="color: #555;"><em>Figure 1: Faculty of Computing UTM (2026). Industry Talk: Creative Thinking (3/11/2026, 10 am to 6 pm). Unpublished material, Universiti Teknologi Malaysia.</em></small></p>
 
+    <!-- Bahagian 2 -->
     <h2>2. Four Ways of Thinking</h2>
-    <ul>
-        <li><strong>Critical Thinking:</strong> Purposeful analytical reasoning to evaluate problems objectively, weigh algorithm trade-offs, and anticipate system weaknesses instead of relying on trial-and-error coding.</li>
-        <li><strong>Creative Thinking:</strong> Exploring new perspectives and multiple possibilities beyond standard approaches to solve unstructured problems, such as designing alternative data cleaning and analytics workflows.</li>
-        <li><strong>Mathematical Thinking:</strong> Reasoning with logic, patterns, and abstraction through <em>inductive</em>, <em>deductive</em>, and <em>analogical reasoning</em> rather than memorizing formulas.</li>
-        <li><strong>Scientific Thinking:</strong> A systematic, evidence-based approach to testing hypotheses against reality to diagnose and resolve technical issues.</li>
-    </ul>
 
-    <h2>3. HOTS in Computer Science & Data Engineering</h2>
+    <h3>1. Critical Thinking</h3>
     <p>
-        Applying Higher-Order Thinking Skills (HOTS) and computational thinking enables data engineers to decompose complex problems, design scalable architectures, select appropriate big data tools (such as Apache Spark and Hadoop), and troubleshoot data pipeline bottlenecks effectively.
+        Critical thinking is a purposeful analytical thinking process used to evaluate problems objectively rather than relying on trial-and-error coding. Based on Dr. Zahari Othman, real-world computing requires deep analytical reasoning where we think carefully before acting to solve unstructured problems. For example, developers apply critical thinking to evaluate algorithm trade-offs and anticipate system weaknesses to optimize performance.
     </p>
+
+    <h3>2. Creative Thinking</h3>
+    <p>
+        Creative thinking is a way of thinking that explores new perspectives and multiple possibilities to solve a given problem. Based on Dr. Zahari Othman, creative thinking focuses on looking beyond standard approaches to find alternative solutions for unstructured problems. For example, in data engineering, it is applied when developing alternative solutions for data cleaning and analytics.
+    </p>
+
+    <h3>3. Mathematical Thinking</h3>
+    <p>
+        Mathematical thinking is a way to think and reason with logic, patterns, and abstraction to understand problems rather than just memorizing formulas or facts. Based on Dr. Zahari Othman, mathematical thinking can be broken down into 3 types of reasoning. Firstly, inductive reasoning, which is defined as a process of reasoning where a general principle is true because the specific cases observed are true. After that, deductive reasoning is a thinking process that uses a general idea to bring you to a specific conclusion. Lastly, analogical reasoning is comparing complex problems to simpler and similar problems to draw a conclusion.
+    </p>
+
+    <h3>4. Scientific Thinking</h3>
+    <p>
+        Scientific thinking is a systematic, evidence-based reasoning strategy focused on seeking knowledge, testing ideas against reality, and solving problems. For example, in our daily life situation, when your Wi-Fi is too slow, you will assume the router is too hot or overloaded. To solve this problem, you will restart the router before calling your internet provider or buying a new one. This shows how scientific thinking is involved in our daily life.
+    </p>
+
+    <!-- Bahagian 3 -->
+    <h2>3. HOTS in Computer Science and Data Engineering</h2>
+    <h3>Applying HOTS</h3>
+    <p>
+        Higher-Order Thinking Skills (HOTS) in computer science means solving problems instead of just memorising code. Sait, Aini, and Zen (2026) say that computational thinking, such as breaking problems into smaller parts, finding patterns, and using logic, is the base of HOTS. Programmers use HOTS to plan systems that can handle many users and to fix weak points. In data engineering, Xu et al. (2022) explain that big data helps people analyse and make better decisions. Data engineers use HOTS to choose the right tools, like Spark and Hadoop, and to fix problems in data pipelines. This matches Dr. Zahari Othman’s talk, which said that deep thinking is needed to solve real-world computing problems.
+    </p>
+
+    <!-- Bahagian 4 -->
+    <h2>4. Reflection</h2>
+    <p><strong>How will you succeed in computer science and data engineering over the next three years?</strong></p>
+    
+    <p><strong>Muhammad Azri bin Ahmad Dalimi:</strong> The talk taught me about creative thinking by using alternative solutions, perspectives, and possibilities about the given problem. So in three years, I will become a professional data engineer by learning to be a problem solver while implementing this type of thinking in the industry, especially in terms of data cleaning and analytics.</p>
+    
+    <p><strong>Muhammad Dhiyaul Ramadhan Lee:</strong> After this talk, I can see how important it is to think about our own thinking. To succeed over the next three years, I must apply this thinking before doing something, as I see industry companies focus more on taking candidates who know how to solve their problems rather than people who just choose to learn to solve the problem.</p>
+    
+    <p><strong>Mohammad Faizul Wafi bin Safarudin:</strong> This industry talk showed me that succeeding in computer science and data engineering requires deep analytical skills. As I progress in my degree over the next three years, I plan to apply Higher-Order Thinking Skills (HOTS) such as using computational thinking in programming, evaluating algorithm trade-offs, and designing scalable data pipelines rather than trial-and-error coding. Developing this mindset will prepare me for real-world data solutions in the industry.</p>
+    
+    <p><strong>Mohamad Sirajuddin Hussien bin Alminraz:</strong> Dr. Zahari Othman’s talk showed that excelling in computer science and data engineering requires moving beyond basic syntax to solve unstructured problems. Over the next three years, I will strengthen my critical thinking to diagnose pipeline bottlenecks and evaluate scalable architectures, preparing me to build reliable data solutions in the industry.</p>
+
+    <!-- Bahagian 5 -->
+    <h2>5. List of References</h2>
+    <div class="references">
+        <p>Cleveland Clinic (2024). <em>Deductive Reasoning: What It Is, Uses & Examples</em>. [Online]. Available: <a href="https://my.clevelandclinic.org/health/articles/deductive-reasoning" target="_blank">https://my.clevelandclinic.org/health/articles/deductive-reasoning</a></p>
+        <p>Faculty of Computing, Universiti Teknologi Malaysia. (2026). <em>Industry talk: Creative thinking</em> [Unpublished presentation]. Universiti Teknologi Malaysia.</p>
+        <p>Mohd Sait, N. I., Aini, N., and Zen, K. (2026). Impact of Computational Thinking in Achieving High Order Thinking Skills at Selected Schools in Sarawak. <em>Jurnal Borneo-Kalimantan</em>. Available at: <a href="https://publisher.unimas.my/ojs/index.php/BJK/article/view/12408" target="_blank">https://publisher.unimas.my/ojs/index.php/BJK/article/view/12408</a></p>
+        <p>National Centre for Excellence in the Teaching of Mathematics (2025). <em>The Five Big Ideas at Primary – Mathematical Thinking</em>. Available: <a href="https://www.ncetm.org.uk/features/the-five-big-ideas-at-primary-mathematical-thinking/" target="_blank">https://www.ncetm.org.uk/features/the-five-big-ideas-at-primary-mathematical-thinking/</a></p>
+        <p>Othman, Z. (n.d.). LinkedIn profile. LinkedIn. Retrieved November 15, 2026, from <a href="https://www.linkedin.com/in/zahari-othman-52697a35/" target="_blank">https://www.linkedin.com/in/zahari-othman-52697a35/</a></p>
+        <p>Parry, D. (2023). <em>Scientific Thinking Skills: Meaning, Types And Examples</em>. Working Voices. Available at: <a href="https://www.workingvoices.com/insights/scientific-thinking/" target="_blank">https://www.workingvoices.com/insights/scientific-thinking/</a></p>
+        <p>Xu, L., Zhang, J., Ding, Y., Sun, G., Zhang, W., Philbin, S. P., and Guo, B. H. W. (2022). Assessing the impact of digital education and the role of the big data analytics course to enhance the skills and employability of engineering students. <em>Front. Psychol.</em> Available at: <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.974574/full" target="_blank">https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.974574/full</a></p>
+        <p>Zahari Othman [@zahari.maths]. (n.d.). Home [Facebook page]. Facebook. Retrieved November 14, 2026, from <a href="https://www.facebook.com/zahari.maths/" target="_blank">https://www.facebook.com/zahari.maths/</a></p>
+    </div>
+
+    <!-- Bahagian 6 -->
+    <h2>6. Log Activity</h2>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Member</th>
+                    <th>Activity</th>
+                    <th>Tool / Search Terms or Prompt</th>
+                    <th>Outcome</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>3 Nov 2026</td>
+                    <td>All</td>
+                    <td>Attended the industry talk and took notes</td>
+                    <td>In person</td>
+                    <td>Notes on the speaker and key ideas</td>
+                </tr>
+                <tr>
+                    <td>14 Nov 2026</td>
+                    <td>Muhammad Azri</td>
+                    <td>Searched for the speaker’s background</td>
+                    <td>Web search: “Dr Zahari Othman Centre for Teaching Thinking Innovation CenT-TI”</td>
+                    <td>Facebook Page Zahari Othman</td>
+                </tr>
+                <tr>
+                    <td>15 Nov 2026</td>
+                    <td>Muhammad Azri</td>
+                    <td>Searched for the speaker’s background</td>
+                    <td>LinkedIn search: “Zahari Othman”</td>
+                    <td>LinkedIn profile and experience</td>
+                </tr>
+                <tr>
+                    <td>18 Nov 2026</td>
+                    <td>Dhiyaul</td>
+                    <td>Did research about mathematical thinking and deductive reasoning</td>
+                    <td>Web search: what is mathematical thinking / deductive reasoning?</td>
+                    <td>The Five Big Ideas at Primary – Mathematical Thinking; What Is Deductive Reasoning?</td>
+                </tr>
+                <tr>
+                    <td>18 Nov 2026</td>
+                    <td>Faizul Wafi</td>
+                    <td>Did research about how to apply HOTS in Computer Science and Data Engineering</td>
+                    <td>Web search: How to apply HOTS in Computer Science and Data Engineering?</td>
+                    <td>Computational thinking six-step approach as a component of HOTS</td>
+                </tr>
+                <tr>
+                    <td>19 Nov 2026</td>
+                    <td>Dhiyaul</td>
+                    <td>Did research about scientific thinking</td>
+                    <td>Web search: what is scientific thinking</td>
+                    <td>Scientific thinking skills: meaning and example</td>
+                </tr>
+                <tr>
+                    <td>19 Nov 2026</td>
+                    <td>Sirajuddin</td>
+                    <td>Made research on critical and creative thinking from Dr. Zahari Othman</td>
+                    <td>Google search: “Critical thinking and creative thinking”; Revised handouts; AI search: “Explain what is critical and creative thinking”</td>
+                    <td>Critical and Creative Thinking: Core Concepts and Practical Applications</td>
+                </tr>
+                <tr>
+                    <td>19 Nov 2026</td>
+                    <td>Each member</td>
+                    <td>Wrote own reflection</td>
+                    <td>–</td>
+                    <td>Reflections section</td>
+                </tr>
+                <tr>
+                    <td>19 Nov 2026</td>
+                    <td>Muhammad Azri</td>
+                    <td>Created repo and uploaded report</td>
+                    <td>GitHub</td>
+                    <td>Repo link: <a href="https://github.com/SCST1133-2026-fall/s2-g06" target="_blank">https://github.com/SCST1133-2026-fall/s2-g06</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
 </body>
 </html>
