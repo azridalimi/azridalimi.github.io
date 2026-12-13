@@ -179,7 +179,7 @@ p, a, span {
 
   .nav-links a:hover {
     background: #f3f4f6;
-    color: #059669; /* Warna hijau UTM bila hover */
+    color: #070808; /* Warna hijau UTM bila hover */
   }
 }
 
@@ -472,7 +472,7 @@ section {
 }
 
 h2 {
-    color: #059669
+    color: #070707
     border-bottom: 2px solid #38bdf8;
     display: inline-block;
     padding-bottom: 5px;
@@ -517,7 +517,7 @@ h2 {
 }
 
 .project-card h3 {
-    color: #059669
+    color: #080808
     margin-bottom: 10px;
 }
 
