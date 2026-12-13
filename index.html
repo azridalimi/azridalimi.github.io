@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="eng">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,37 +8,23 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 </head>
-<script>
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('nav-links');
-
-    hamburger.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-    });
-
-    // Tutup menu secara automatik bila mana-mana pautan ditekan
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-        });
-    });
-</script>
 <body>
 
     <!-- Bahagian Header & Navigasi -->
     <header class="site-header">
         <nav class="navbar container">
             
-            <!-- Logo di sebelah kiri -->   
+            <!-- Logo di sebelah kiri & Butang Hamburger -->   
             <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
                 <a href="#home" class="brand">
                     <img src="images/LOGO-Faculty-of-Computing-meroon-big.png" alt="Logo" class="brand-logo">
                 </a>
-                <button class="hamburger-btn" onclick="toggleMenu()">&#9776;</button>
+                <button class="hamburger-btn" onclick="toggleMenu()">☰</button>
             </div>
-            <!-- Logo Partner (Untuk Desktop / Paparan Biasa) -->
+
+            <!-- Logo Partner & Senarai Menu -->
             <div class="nav-right">
                 <div class="nav-logos">
                     <img src="images/mnrb-holdings-seeklogo.png" alt="MNRB Holdings" class="partner-logo">
@@ -48,8 +34,7 @@
                     <img src="images/aws academy logo.png" alt="AWS Academy" class="partner-logo">
                 </div>
 
-
-                <!-- SENARAI MENU (PENTING: Kita letak id="navMenu" di sini) -->
+                <!-- Senarai Menu -->
                 <ul class="nav-links" id="navMenu">
                     <li><a href="#home">Home</a></li>
                     <li><a href="#home">About Me</a></li>
@@ -64,31 +49,30 @@
     </header>
 
     <main>
-        <!-- Bahagian About -->
+        <!-- Bahagian Hero / About -->
         <section id="home" class="hero-section container">
-        <!-- Bahagian Kiri: Ucapan & Deskripsi -->
-        <div class="hero-text">
-            <span class="welcome-badge">WELCOME TO MY PORTFOLIO</span>
-            <h1 class="hero-title">
-            Hi, I'm <span class="text-accent">MUHAMMAD AZRI</span>
-            </h1>
-            <p class="hero-subtitle">
-            Data Engineering Student<br>
-            UNIVERSITI TEKNOLOGI MALAYSIA
-            </p>
-    
-            <p class="hero-description">
-            Welcome to my personal e-Portfolio. I specialize in cloud services, data cleaning, database design, python, data analytics, AI systems, and green tech innovation.
-            </p>
-        </div>
-
-        <!-- Bahagian Kanan: Gambar Muka & Frame Glow -->
-        <div class="hero-avatar-wrapper">
-            <div class="avatar-glow"></div>
-            <div class="avatar-frame">
-            <img src="images/Professional Passport Portrait in Formal Attire.png" alt="Muhammad Azri" class="avatar-img">
+            <!-- Bahagian Kiri: Ucapan & Deskripsi -->
+            <div class="hero-text">
+                <span class="welcome-badge">WELCOME TO MY PORTFOLIO</span>
+                <h1 class="hero-title">
+                    Hi, I'm <span class="text-accent">MUHAMMAD AZRI</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Data Engineering Student<br>
+                    UNIVERSITI TEKNOLOGI MALAYSIA
+                </p>
+                <p class="hero-description">
+                    Welcome to my personal e-Portfolio. I specialize in cloud services, data cleaning, database design, python, data analytics, AI systems, and green tech innovation.
+                </p>
             </div>
-        </div>
+
+            <!-- Bahagian Kanan: Gambar Muka & Frame Glow -->
+            <div class="hero-avatar-wrapper">
+                <div class="avatar-glow"></div>
+                <div class="avatar-frame">
+                    <img src="images/Professional Passport Portrait in Formal Attire.png" alt="Muhammad Azri" class="avatar-img">
+                </div>
+            </div>
         </section>
 
         <!-- Bahagian Galeri Auto-Slide -->
@@ -97,15 +81,12 @@
             
             <div class="slider">
                 <div class="slides">
-                    <!-- Gambar 1 -->
                     <div class="slide">
                         <img src="images/beforecompetition.jpg" alt="WYSII 2026">
                     </div>
-                    <!-- Gambar 2 -->
                     <div class="slide">
                         <img src="images/award.jpg" alt="Special Award">
                     </div>
-                    <!-- Gambar 3 -->
                     <div class="slide">
                         <img src="images/3ddesignsolidworks.jpg" alt="design">
                     </div>
@@ -130,49 +111,25 @@
                     <div class="slide">
                         <img src="images/ledfarming.jpg" alt="farming">
                     </div>
-                
-                
                 </div>
 
-                <!-- Titik Penanda (Indicators) -->
+                <!-- Titik Penanda (10 titik sepadan dengan 10 gambar) -->
                 <div class="navigation-dots">
                     <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
                     <span class="dot"></span>
                     <span class="dot"></span>
                 </div>
             </div>
         </section>
-        <script>
-            let currentIndex = 0;
-            const slides = document.querySelector('.slides');
-            const totalSlides = document.querySelectorAll('.slide').length;
-            const dots = document.querySelectorAll('.dot');
 
-            function updateSlider() {
-                // Alihkan gambar mengikut indeks semasa
-                slides.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-                // Kemaskinikan titik aktif
-                dots.forEach((dot, index) => {
-                    if (index === currentIndex) {
-                        dot.classList.add('active');
-                    } else {
-                        dot.classList.remove('active');
-                    }
-                });
-            }
-
-            // Fungsi untuk menggerakkan gambar seterusnya
-            function nextSlide() {
-                currentIndex = (currentIndex + 1) % totalSlides;
-                updateSlider();
-            }
-
-            // Auto slide setiap 3 saat (3000ms)
-            setInterval(nextSlide, 3000);
-        </script>
-
-        <!-- Bahagian Reflection -->
+        <!-- Bahagian News -->
         <section id="news">
             <h2>News</h2>
             <div class="news-content">
@@ -182,10 +139,10 @@
             </div>
             <div class="news-more">
                 <a href="news-detail.html">more..</a>
-        </div>
-        </div>
+            </div>
         </section>
-        <!-- Bahagian project -->
+
+        <!-- Bahagian Project -->
         <section id="project">
             <h2>Project</h2>
             <div class="project-grid">
@@ -193,14 +150,14 @@
                     <div class="project-badge">Green Innovation</div>
                     <h3 class="project-title">VERDANEX</h3>
                     <p class="project-desc">
-                    Inovasi teknologi hijau berasaskan pemantauan pintar untuk menyokong kelestarian alam sekitar dan pengurusan tenaga.
+                        Inovasi teknologi hijau berasaskan pemantauan pintar untuk menyokong kelestarian alam sekitar dan pengurusan tenaga.
                     </p>
                     
                     <!-- Tag Kemahiran / Tech Stack -->
                     <div class="project-tags">
-                    <span>Green Tech</span>
-                    <span>IoT</span>
-                    <span>Data Analytics</span>
+                        <span>Green Tech</span>
+                        <span>IoT</span>
+                        <span>Data Analytics</span>
                     </div>
                 </div>
             </div>
@@ -209,31 +166,56 @@
         <!-- Bahagian Reflection -->
         <section id="reflection">
             <h2>Reflection</h2>
-        
         </section>
-        <!--Bahagian Contact-->
+
+        <!-- Bahagian Contact -->
         <section id="contact">
             <h2>Contact</h2>
-        
         </section>
-
-
     </main>
 
     <footer>
-        <p>&copy; 2026 Muhammad Azri. Hak Cipta Terpelihara.</p>
+        <p>© 2026 Muhammad Azri. Hak Cipta Terpelihara.</p>
     </footer>
+
     <script>
+        // === MENU HAMBURGER ===
         function toggleMenu() {
             const menu = document.getElementById('navMenu');
-            
-            // Semak sama ada menu sedang terbuka atau tidak
-            if (menu.classList.contains('show')) {
-            menu.classList.remove('show'); // Jika terbuka, buang kelas 'show' (tutup)
-            } else {
-            menu.classList.add('show');    // Jika tertutup, tambah kelas 'show' (buka)
-            }
+            menu.classList.toggle('show');
         }
+
+        // Tutup menu secara automatik apabila pautan ditekan (paparan telefon)
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMenu').classList.remove('show');
+            });
+        });
+
+        // === GALERI AUTO-SLIDE ===
+        let currentIndex = 0;
+        const slides = document.querySelector('.slides');
+        const totalSlides = document.querySelectorAll('.slide').length;
+        const dots = document.querySelectorAll('.dot');
+
+        function updateSlider() {
+            slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+            dots.forEach((dot, index) => {
+                if (index === currentIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateSlider();
+        }
+
+        setInterval(nextSlide, 3000);
     </script>
 
 </body>
