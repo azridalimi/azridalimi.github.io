@@ -58,6 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   animateSharpCursor();
 });
+
 document.addEventListener("DOMContentLoaded", () => {
   const pathEl = document.querySelector(".orbit-trail-path");
   const tipEl = document.querySelector(".orbit-pointer-tip");
@@ -171,4 +172,25 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   setInterval(nextSlide, 3000);
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const track = document.getElementById("newsTrack");
+  const prevBtn = document.querySelector(".news-nav.prev");
+  const nextBtn = document.querySelector(".news-nav.next");
+
+  if (!track) return;
+
+  const step = () => {
+    const card = track.querySelector(".news-card");
+    return card ? card.getBoundingClientRect().width + 16 : 320;
+  };
+
+  prevBtn?.addEventListener("click", () => {
+    track.scrollBy({ left: -step(), behavior: "smooth" });
+  });
+
+  nextBtn?.addEventListener("click", () => {
+    track.scrollBy({ left: step(), behavior: "smooth" });
+  });
 });
