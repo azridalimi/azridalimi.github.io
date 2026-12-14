@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 14 Dec 2026, 09:52 (MYT) |
-| **Total commits** | 110 |
+| **Last update** | 14 Dec 2026, 23:06 (MYT) |
+| **Total commits** | 112 |
 | **Active days** | 7 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Mon, 14 Dec 2026 | 6 | 🎨 Styling (2), 🧱 Content / Layout (4) |
+| Mon, 14 Dec 2026 | 8 | 🎨 Styling (3), 🧱 Content / Layout (5) |
 | Sun, 13 Dec 2026 | 21 | 🎨 Styling (5), 🧱 Content / Layout (15), 🗑️ Cleanup (1) |
 | Mon, 30 Nov 2026 | 2 | 📝 Docs (2) |
 | Sun, 08 Nov 2026 | 13 | 🧱 Content / Layout (1), 🎨 Styling (3), 🖼️ Assets (9) |
@@ -27,6 +27,8 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 23:06 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`76ecb6a`](https://github.com/azridalimi/azridalimi.github.io/commit/76ecb6a8952f930b817f5376ce93043c8ce3a0ca) |
+| 23:06 | 🎨 Styling | Fix HTML language attribute, enhance SVG structure, and improve responsive styles for better layout and accessibility | [`f6dd800`](https://github.com/azridalimi/azridalimi.github.io/commit/f6dd800b463fb4d6aace19185263f3dc2a9e4150) |
 | 09:52 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`602197c`](https://github.com/azridalimi/azridalimi.github.io/commit/602197cbca6d87517db1f89dddc92f32ba7d6161) |
 | 09:52 | 🎨 Styling | Add project gallery section with slider functionality and styles | [`ec42565`](https://github.com/azridalimi/azridalimi.github.io/commit/ec425657565b7edd72f0a59ced9ab537ea7cc3fa) |
 | 09:43 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`df27713`](https://github.com/azridalimi/azridalimi.github.io/commit/df277136f384f65df74d4e5fd240cd2841c1b19b) |
