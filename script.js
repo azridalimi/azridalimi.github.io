@@ -1,4 +1,64 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const diamond = document.querySelector(".sharp-cursor-diamond");
+  const spark = document.querySelector(".sharp-cursor-spark");
+
+  if (!diamond || !spark || window.matchMedia("(hover: none)").matches) return;
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let dx = mouseX;
+  let dy = mouseY;
+
+  window.addEventListener("pointermove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    diamond.style.opacity = "1";
+    spark.style.opacity = "1";
+
+    // Spark tajam ikut terus tepat pada posisi kursor
+    spark.style.transform = `translate3d(${mouseX.toFixed(1)}px, ${mouseY.toFixed(1)}px, 0) translate(-50%, -50%) rotate(45deg)`;
+  });
+
+  document.addEventListener("pointerleave", () => {
+    diamond.style.opacity = "0";
+    spark.style.opacity = "0";
+  });
+
+  document.addEventListener("pointerover", (e) => {
+    if (e.target.closest("a, button, input, textarea, .info-tile, .btn")) {
+      document.body.classList.add("sharp-hover");
+    }
+  });
+
+  document.addEventListener("pointerout", (e) => {
+    if (e.target.closest("a, button, input, textarea, .info-tile, .btn")) {
+      document.body.classList.remove("sharp-hover");
+    }
+  });
+
+  document.addEventListener("pointerdown", (e) => {
+    const burst = document.createElement("span");
+    burst.className = "sharp-click-burst";
+    burst.style.left = `${e.clientX}px`;
+    burst.style.top = `${e.clientY}px`;
+    document.body.appendChild(burst);
+
+    burst.addEventListener("animationend", () => {
+      burst.remove();
+    });
+  });
+
+  function animateSharpCursor() {
+    dx += (mouseX - dx) * 0.22;
+    dy += (mouseY - dy) * 0.22;
+
+    diamond.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(45deg)`;
+    requestAnimationFrame(animateSharpCursor);
+  }
+
+  animateSharpCursor();
+});
+document.addEventListener("DOMContentLoaded", () => {
   const pathEl = document.querySelector(".orbit-trail-path");
   const tipEl = document.querySelector(".orbit-pointer-tip");
 
@@ -70,4 +130,45 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   renderOrbitTrail();
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const slides = document.querySelector(".slides");
+  const slideItems = document.querySelectorAll(".slide");
+  const dotsContainer = document.querySelector(".navigation-dots");
+
+  if (!slides || !slideItems.length || !dotsContainer) return;
+
+  let currentIndex = 0;
+  const totalSlides = slideItems.length;
+
+  dotsContainer.innerHTML = "";
+  const dots = [];
+
+  slideItems.forEach((_, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = idx === 0 ? "dot active" : "dot";
+    btn.setAttribute("aria-label", `Go to slide ${idx + 1}`);
+    btn.addEventListener("click", () => {
+      currentIndex = idx;
+      updateSlider();
+    });
+    dotsContainer.appendChild(btn);
+    dots.push(btn);
+  });
+
+  function updateSlider() {
+    slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle("active", idx === currentIndex);
+    });
+  }
+
+  function nextSlide() {
+    currentIndex = (currentIndex + 1) % totalSlides;
+    updateSlider();
+  }
+
+  setInterval(nextSlide, 3000);
 });
