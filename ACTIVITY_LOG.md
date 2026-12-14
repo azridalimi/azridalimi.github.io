@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 14 Dec 2026, 09:43 (MYT) |
-| **Total commits** | 108 |
+| **Last update** | 14 Dec 2026, 09:52 (MYT) |
+| **Total commits** | 110 |
 | **Active days** | 7 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Mon, 14 Dec 2026 | 4 | 🎨 Styling (1), 🧱 Content / Layout (3) |
+| Mon, 14 Dec 2026 | 6 | 🎨 Styling (2), 🧱 Content / Layout (4) |
 | Sun, 13 Dec 2026 | 21 | 🎨 Styling (5), 🧱 Content / Layout (15), 🗑️ Cleanup (1) |
 | Mon, 30 Nov 2026 | 2 | 📝 Docs (2) |
 | Sun, 08 Nov 2026 | 13 | 🧱 Content / Layout (1), 🎨 Styling (3), 🖼️ Assets (9) |
@@ -27,6 +27,8 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 09:52 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`602197c`](https://github.com/azridalimi/azridalimi.github.io/commit/602197cbca6d87517db1f89dddc92f32ba7d6161) |
+| 09:52 | 🎨 Styling | Add project gallery section with slider functionality and styles | [`ec42565`](https://github.com/azridalimi/azridalimi.github.io/commit/ec425657565b7edd72f0a59ced9ab537ea7cc3fa) |
 | 09:43 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`df27713`](https://github.com/azridalimi/azridalimi.github.io/commit/df277136f384f65df74d4e5fd240cd2841c1b19b) |
 | 09:43 | 🧱 Content / Layout | Add orbit trail effect on pointer movement with smooth animation | [`0c4e473`](https://github.com/azridalimi/azridalimi.github.io/commit/0c4e473fd63f481664ec40fdcb9f9fa77e7e4daf) |
 | 00:46 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`8a4c38e`](https://github.com/azridalimi/azridalimi.github.io/commit/8a4c38ed341ddbb163e69e09ccc07a5f907b952e) |
