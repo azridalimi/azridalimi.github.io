@@ -5,12 +5,23 @@
     box-sizing: border-box;
 }
 
-html, body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: linear-gradient(-45deg, #0f172a, #250000, #5c1212, #4a0e17);
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-main);
+    -webkit-font-smoothing: antialiased;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 20px;
+    background: linear-gradient(-45deg, #0f172a, #5d0e05, #5c1212, #4a0e17);
     background-size: 400% 400%;
     animation: gerakLatar 14s ease infinite;
 }
@@ -156,6 +167,7 @@ p, a, span {
   min-height: calc(100vh - 90px);
   display: flex;
   align-items: center;
+  padding-top: 7.5rem;
   padding: 2rem 1.5rem 3.5rem;
   
   color: #f7ecec;
@@ -170,6 +182,7 @@ p, a, span {
   background-color: rgba(255, 255, 255, 0.03);
   border: 1.5px solid rgba(230, 199, 200, 0.45);
   box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
+  
 }
 
 .intro-container {
@@ -285,6 +298,342 @@ p, a, span {
   /* Bayang lembut di belakang gambar */
   filter: drop-shadow(0 18px 28px rgba(10, 2, 3, 0.65));
 }
+.orbit-trail-path {
+  stroke-width: 2.4;
+  filter: url(#orbitGlowFilter) drop-shadow(0 0 10px rgba(230, 199, 200, 0.65));
+}
+
+.orbit-pointer-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 1px;
+  border: 1.5px solid #ffffff;
+  background: rgba(255, 224, 226, 0.35);
+  box-shadow:
+    0 0 8px rgba(255, 240, 241, 0.95),
+    0 0 20px rgba(230, 199, 200, 0.75),
+    0 0 34px rgba(180, 42, 52, 0.55);
+  transform: translate(-50%, -50%) rotate(45deg);
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  transition: width 0.16s ease, height 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease;
+  will-change: transform;
+}
+
+/* Glow lebih terang bila kursor berada atas pautan, butang, atau kad */
+body.orbit-hover .orbit-pointer-tip {
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 235, 236, 0.5);
+  box-shadow:
+    0 0 12px #ffffff,
+    0 0 26px rgba(230, 199, 200, 0.9),
+    0 0 42px rgba(210, 60, 72, 0.7);
+}
+
+/* Lapisan video tetap di belakang keseluruhan halaman */
+.bg-video-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #1a0406;
+}
+
+.bg-video-overlay video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.34; /* Laras 0.22 - 0.45 ikut selera */
+  filter: contrast(1.08) saturate(0.75);
+}
+
+/* Lapisan warna maroon/blush di atas video supaya blend dengan tema & teks senang dibaca */
+.bg-video-overlay::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 75% 35%, rgba(230, 199, 200, 0.08), transparent 45%),
+    linear-gradient(
+      135deg,
+      rgba(91, 16, 20, 0.72) 0%,
+      rgba(0, 0, 0, 0.84) 100%
+    );
+}
+/* === SHARED SECTION LAYOUT === */
+.page-section {
+  scroll-margin-top: 120px;
+  padding: 1.5rem 1.5rem 2.5rem;
+}
+
+.section-card {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 3rem;
+  border-radius: 28px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(230, 199, 200, 0.4);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
+  color: #f7ecec;
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-tag {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #e6c7c8;
+  margin-bottom: 0.4rem;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  max-width: 640px;
+  color: #e6d5d6;
+}
+
+/* === CARDS GRID (NEWS & PROJECTS) === */
+.news-grid,
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.info-tile {
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(230, 199, 200, 0.24);
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.info-tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230, 199, 200, 0.6);
+  background: rgba(230, 199, 200, 0.08);
+}
+
+.tile-meta {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e6c7c8;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tile-title {
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin-bottom: 0.6rem;
+}
+
+.tile-desc {
+  font-size: 0.94rem;
+  color: #ecdcdc;
+  line-height: 1.6;
+}
+
+.project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(230, 199, 200, 0.16);
+  color: #f7ecec;
+  border: 1px solid rgba(230, 199, 200, 0.35);
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.tech-tags span {
+  font-size: 0.78rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(59, 9, 12, 0.55);
+  color: #e6c7c8;
+  border: 1px solid rgba(230, 199, 200, 0.2);
+}
+
+/* === REFLECTION === */
+.reflection-box {
+  padding: 1.75rem;
+  border-radius: 20px;
+  background: rgba(230, 199, 200, 0.06);
+  border-left: 4px solid #e6c7c8;
+}
+
+.reflection-quote {
+  font-size: 1.12rem;
+  font-style: italic;
+  color: #ffffff;
+  margin-bottom: 0.9rem;
+  line-height: 1.7;
+}
+
+/* === CONTACT === */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-value {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(230, 199, 200, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(247, 236, 236, 0.65);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #e6c7c8;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.contact-form button {
+  align-self: flex-start;
+  border: none;
+  cursor: pointer;
+}
+
+/* === FOOTER === */
+.site-footer {
+  padding: 0 1.5rem 2.5rem;
+}
+
+.footer-card {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.3rem 2rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(230, 199, 200, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: #e6d5d6;
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+.footer-links a {
+  color: #e6c7c8;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+  color: #ffffff;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .news-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-layout,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-section {
+    padding: 1rem 1rem 1.8rem;
+  }
+
+  .section-card {
+    padding: 1.6rem 1.25rem;
+    border-radius: 22px;
+  }
+
+  .footer-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.2rem;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+}
 
 @media (max-width: 768px) {
   .intro-container {
@@ -312,6 +661,7 @@ p, a, span {
     height: 225px;
   }
 }
+
 
 /* === PELARASAN SKRIN TABLET / LAPTOP KECIL === */
 @media (max-width: 960px) and (min-width: 769px) {
