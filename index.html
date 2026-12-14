@@ -10,9 +10,41 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+<svg class="orbit-trail-svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="orbitTrailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(230, 199, 200, 0)" />
+      <stop offset="50%" stop-color="rgba(255, 194, 198, 0.45)" />
+      <stop offset="100%" stop-color="rgba(255, 245, 246, 1)" />
+    </linearGradient>
 
+    <filter id="orbitGlowFilter" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="coloredBlur" />
+      <feMerge>
+        <feMergeNode in="coloredBlur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="orbit-trail-path"
+    d=""
+    fill="none"
+    stroke="url(#orbitTrailGrad)"
+    stroke-linecap="round"
+    filter="url(#orbitGlowFilter)"
+  />
+</svg>
+<div class="orbit-pointer-tip" aria-hidden="true"></div>
+<script src="script.js"></script>
 <body>
-
+    <div class="bg-video-overlay" aria-hidden="true">
+    <video autoplay muted loop playsinline>
+        <!-- Tukar ke path fail video anda, contoh: assets/blackhole-bg.mp4 -->
+        <source src="images\silver-surfer-cosmic-void.960x540.mp4" type="video/mp4" />
+    </video>
+    </div>
     <script>
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.getElementById('navMenu');
@@ -53,10 +85,10 @@
 
                 <!-- SENARAI MENU (PENTING: Kita letak id="navMenu" di sini) -->
                 <ul class="nav-links" id="navMenu">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#home">About Me</a></li>
+                    <li><a href="#about">Home</a></li>
+                    <li><a href="#about">About Me</a></li>
                     <li><a href="#news">News</a></li>
-                    <li><a href="#project">Projects</a></li>
+                    <li><a href="#projects">Projects</a></li>
                     <li><a href="#reflection">Reflection</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
@@ -90,4 +122,179 @@
             </div>
         </div>
         </section>
+        <!-- === NEWS === -->
+        <section id="news" class="page-section">
+        <div class="section-card">
+            <div class="section-header">
+            <p class="section-tag">Latest Updates</p>
+            <h2 class="section-title">News & Highlights</h2>
+            <p class="section-subtitle">
+                Recent milestones, competitions, workshops, and academic updates at UTM.
+            </p>
+            </div>
+
+            <div class="news-grid">
+            <article class="info-tile">
+                <span class="tile-meta">2026 • Competition</span>
+                <h3 class="tile-title">STEM Innovation & Data Challenge</h3>
+                <p class="tile-desc">
+                Developed a data-driven prototype focusing on practical analytics and real-world problem solving.
+                </p>
+            </article>
+
+            <article class="info-tile">
+                <span class="tile-meta">2026 • Cloud & Tech</span>
+                <h3 class="tile-title">AWS Academy & Cloud Foundations</h3>
+                <p class="tile-desc">
+                Strengthened knowledge in cloud architecture, data pipelines, and scalable systems.
+                </p>
+            </article>
+
+            <article class="info-tile">
+                <span class="tile-meta">UTM • Computing</span>
+                <h3 class="tile-title">Semester Projects & Collaboration</h3>
+                <p class="tile-desc">
+                Collaborating on software engineering and data analytics coursework with peers.
+                </p>
+            </article>
+            </div>
+        </div>
+        </section>
+
+        <!-- === PROJECTS === -->
+        <section id="projects" class="page-section">
+        <div class="section-card">
+            <div class="section-header">
+            <p class="section-tag">Portfolio Showcase</p>
+            <h2 class="section-title">Projects</h2>
+            <p class="section-subtitle">
+                Selected software, data engineering, and analytics projects built across coursework and initiatives.
+            </p>
+            </div>
+
+            <div class="projects-grid">
+            <article class="info-tile project-tile">
+                <div class="project-top">
+                <span class="tile-meta">Data Engineering</span>
+                <span class="badge">Pipeline</span>
+                </div>
+                <h3 class="tile-title">Automated ETL & Analytics Workflow</h3>
+                <p class="tile-desc">
+                Ingests raw datasets, cleans and transforms records, and prepares structured views for reporting.
+                </p>
+                <div class="tech-tags">
+                <span>Python</span>
+                <span>SQL</span>
+                <span>ETL</span>
+                </div>
+            </article>
+
+            <article class="info-tile project-tile">
+                <div class="project-top">
+                <span class="tile-meta">Web & Systems</span>
+                <span class="badge">Web App</span>
+                </div>
+                <h3 class="tile-title">Personal e-Portfolio Platform</h3>
+                <p class="tile-desc">
+                Responsive web portfolio featuring frosted-glass navigation, smooth scrolling, and interactive motion.
+                </p>
+                <div class="tech-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                </div>
+            </article>
+
+            <article class="info-tile project-tile">
+                <div class="project-top">
+                <span class="tile-meta">Data Analytics</span>
+                <span class="badge">Insights</span>
+                </div>
+                <h3 class="tile-title">Performance & Trend Dashboard</h3>
+                <p class="tile-desc">
+                Visualizes key metrics and patterns to support faster, evidence-based decision making.
+                </p>
+                <div class="tech-tags">
+                <span>Data Viz</span>
+                <span>Analytics</span>
+                <span>Problem Solving</span>
+                </div>
+            </article>
+            </div>
+        </div>
+        </section>
+
+        <!-- === REFLECTION === -->
+        <section id="reflection" class="page-section">
+        <div class="section-card">
+            <div class="section-header">
+            <p class="section-tag">Growth & Mindset</p>
+            <h2 class="section-title">Reflection</h2>
+            <p class="section-subtitle">
+                Key takeaways from my journey as a Computer Science student at Universiti Teknologi Malaysia.
+            </p>
+            </div>
+
+            <div class="reflection-box">
+            <blockquote class="reflection-quote">
+                “Building reliable data and software systems starts with asking clear questions,
+                iterating consistently, and turning complex information into actionable solutions.”
+            </blockquote>
+            <p class="tile-desc">
+                Through hands-on coding, teamwork, and STEM initiatives, I have learned to balance technical
+                depth with clear communication—focusing on continuous improvement with every project I ship.
+            </p>
+            </div>
+        </div>
+        </section>
+
+        <!-- === CONTACT === -->
+        <section id="contact" class="page-section">
+        <div class="section-card">
+            <div class="section-header">
+            <p class="section-tag">Get In Touch</p>
+            <h2 class="section-title">Contact</h2>
+            <p class="section-subtitle">
+                Open to internships, data & software collaborations, and tech opportunities.
+            </p>
+            </div>
+
+            <div class="contact-layout">
+            <div class="contact-details">
+                <div class="info-tile">
+                <span class="tile-meta">Email</span>
+                <p class="contact-value">muhammad.azri@example.com</p>
+                </div>
+                <div class="info-tile">
+                <span class="tile-meta">Location</span>
+                <p class="contact-value">Johor / Universiti Teknologi Malaysia (UTM)</p>
+                </div>
+            </div>
+
+            <form class="contact-form" action="#" method="post">
+                <div class="form-row">
+                <input type="text" name="name" placeholder="Your Name" required />
+                <input type="email" name="email" placeholder="Your Email" required />
+                </div>
+                <textarea name="message" rows="4" placeholder="Write your message..." required></textarea>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+            </div>
+        </div>
+        </section>
+    </main>
+
+    <!-- === FOOTER === -->
+    <footer class="site-footer">
+        <div class="footer-card">
+        <p class="footer-copy">© 2026 Muhammad Azri. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#about">About Me</a>
+            <a href="#news">News</a>
+            <a href="#projects">Projects</a>
+            <a href="#reflection">Reflection</a>
+            <a href="#contact">Contact</a>
+        </div>
+        </div>
+    </footer>
     </main>
