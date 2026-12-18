@@ -1081,3 +1081,35 @@ body.orbit-hover .orbit-pointer-tip {
     gap: 0.7rem;
   }
 }
+
+/* Coursework sahaja: susun atas-bawah (1 column) di mobile */
+@media (max-width: 768px) {
+  #coursework .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    overflow-x: visible;
+  }
+
+  #coursework .project-tile {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Coursework & Projects sahaja: susun atas-bawah (1 column) di mobile */
+@media (max-width: 768px) {
+  #coursework .projects-grid,
+  #projects .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+    overflow-x: visible;
+  }
+
+  #coursework .project-tile,
+  #projects .project-tile {
+    width: 100%;
+    min-width: 0;
+  }
+}
