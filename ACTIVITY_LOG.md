@@ -5,14 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 14 Dec 2026, 23:41 (MYT) |
-| **Total commits** | 114 |
-| **Active days** | 7 |
+| **Last update** | 19 Dec 2026, 01:46 (MYT) |
+| **Total commits** | 116 |
+| **Active days** | 8 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
+| Sat, 19 Dec 2026 | 2 | 🧱 Content / Layout (2) |
 | Mon, 14 Dec 2026 | 10 | 🎨 Styling (4), 🧱 Content / Layout (6) |
 | Sun, 13 Dec 2026 | 21 | 🎨 Styling (5), 🧱 Content / Layout (15), 🗑️ Cleanup (1) |
 | Mon, 30 Nov 2026 | 2 | 📝 Docs (2) |
@@ -22,6 +23,13 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | Tue, 20 Oct 2026 | 19 | 📝 Docs (2), 🧱 Content / Layout (9), 🖼️ Assets (6), 🎨 Styling (1), 🗑️ Cleanup (1) |
 
 ## 🕒 Full timeline (newest first)
+
+### Saturday, 19 December 2026
+
+| Time | Type | Change | Commit |
+|---|---|---|---|
+| 01:46 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`4fc0bc5`](https://github.com/azridalimi/azridalimi.github.io/commit/4fc0bc51b88ae090ed9deff54c76eef5557cbb5b) |
+| 01:46 | 🧱 Content / Layout | Enhance mobile layout for coursework and projects sections with single-column grid | [`e6124ef`](https://github.com/azridalimi/azridalimi.github.io/commit/e6124ef7875b63ee6f83c6b0295d54cbd80a37ba) |
 
 ### Monday, 14 December 2026
 
