@@ -613,7 +613,173 @@ body.orbit-hover .orbit-pointer-tip {
   color: #e6c7c8;
   border: 1px solid rgba(230, 199, 200, 0.2);
 }
+/* === EDUCATIONAL JOURNEY (INTERACTIVE MAP) === */
+.journey-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2rem;
+  align-items: center;
+}
 
+.journey-counter {
+  font-size: 0.9rem;
+  color: #e6c7c8;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.journey-counter span {
+  font-size: 1.6rem;
+  color: #ffffff;
+  font-weight: 800;
+  margin-right: 4px;
+}
+
+.journey-card {
+  padding: 1.6rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(230, 199, 200, 0.35);
+  box-shadow: 6px 6px 0 rgba(73, 1, 1, 0.75);
+  transition: transform 0.25s ease;
+}
+
+.journey-type {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e6c7c8;
+  margin-bottom: 0.35rem;
+}
+
+.journey-year {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1.2px #e6c7c8;
+  margin-bottom: 0.4rem;
+  line-height: 1.1;
+}
+
+.journey-school {
+  font-size: 1.3rem;
+  color: #ffffff;
+  margin-bottom: 0.6rem;
+}
+
+.journey-desc {
+  font-size: 0.92rem;
+  color: #ecdcdc;
+  line-height: 1.6;
+  margin-bottom: 0.9rem;
+}
+
+.journey-points {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  font-size: 0.85rem;
+  color: #f7ecec;
+}
+
+.journey-points li::before {
+  content: "◇ ";
+  color: #e6c7c8;
+  font-weight: bold;
+}
+
+.journey-link-wrap {
+  margin-top: 1rem;
+}
+
+.journey-link-btn {
+  padding: 0.42rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+.journey-controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.journey-btn {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  background: transparent;
+}
+
+.journey-btn.btn-primary {
+  background-color: #e6c7c8;
+  color: #3b090c;
+}
+
+.journey-btn.btn-outline {
+  color: #f7ecec;
+  border: 1.5px solid #e6c7c8;
+}
+
+.journey-map-box {
+  border-radius: 22px;
+  border: 1.5px solid rgba(230, 199, 200, 0.3);
+  background: rgba(20, 4, 6, 0.55);
+  overflow: hidden;
+  padding: 0.5rem;
+}
+
+.journey-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-pin {
+  cursor: pointer;
+}
+
+.pin-pulse {
+  fill: rgba(230, 199, 200, 0.22);
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.pin-dot {
+  fill: #3b090c;
+  stroke: #e6c7c8;
+  stroke-width: 2.5;
+  transition: fill 0.25s ease;
+}
+
+.pin-label {
+  fill: #f7ecec;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-main);
+}
+
+.map-pin.active .pin-pulse,
+.map-pin:hover .pin-pulse {
+  opacity: 1;
+}
+
+.map-pin.active .pin-dot {
+  fill: #e6c7c8;
+}
+
+/* Responsive mobile */
+@media (max-width: 768px) {
+  .journey-wrapper {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .journey-map-box {
+    order: -1;
+  }
+}
 /* === REFLECTION === */
 .reflection-box {
   padding: 1.75rem;
@@ -1082,34 +1248,79 @@ body.orbit-hover .orbit-pointer-tip {
   }
 }
 
-/* Coursework sahaja: susun atas-bawah (1 column) di mobile */
-@media (max-width: 768px) {
-  #coursework .projects-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    overflow-x: visible;
-  }
 
-  #coursework .project-tile {
-    width: 100%;
-    min-width: 0;
-  }
+
+/* Coursework & Projects sahaja: susun atas-bawah (1 column) di desktop & mobile */
+#coursework .projects-grid,
+#projects .projects-grid {
+  display: grid;
+  grid-template-columns: 1fr !important;
+  gap: 1.4rem;
+  overflow-x: visible;
 }
 
-/* Coursework & Projects sahaja: susun atas-bawah (1 column) di mobile */
-@media (max-width: 768px) {
-  #coursework .projects-grid,
-  #projects .projects-grid {
-    display: grid;
-    grid-template-columns: 1fr !important;
-    gap: 1rem;
-    overflow-x: visible;
-  }
+#coursework .project-tile,
+#projects .project-tile {
+  width: 100%;
+  min-width: 0;
+}
 
-  #coursework .project-tile,
-  #projects .project-tile {
-    width: 100%;
-    min-width: 0;
-  }
+/* === PETA MALAYSIA SEBENAR (LEAFLET) === */
+.leaflet-journey-map {
+  width: 100%;
+  height: 360px;
+  border-radius: 18px;
+  z-index: 1;
+  background: #1a0406;
+}
+
+.journey-map-pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #3b090c;
+  border: 2.5px solid #e6c7c8;
+  box-shadow: 0 0 12px rgba(230, 199, 200, 0.7);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.journey-map-pin.active {
+  background: #e6c7c8;
+  transform: scale(1.35);
+  box-shadow: 0 0 18px rgba(255, 240, 241, 0.95);
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(35, 6, 10, 0.95);
+  color: #f7ecec;
+  border: 1px solid rgba(230, 199, 200, 0.45);
+  border-radius: 12px;
+}
+
+.leaflet-popup-tip {
+  background: rgba(35, 6, 10, 0.95);
+}
+
+/* Jadikan peta OpenStreetMap jadi Dark Mode */
+.leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%);
+}
+
+/* === LOGO PROJEK (WYSII & MYSO) === */
+.project-logos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.project-partner-logo {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
 }

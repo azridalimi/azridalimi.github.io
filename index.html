@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Link CSS untuk Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -123,36 +126,46 @@
 
             <div class="news-slider">
             <div class="news-slides">
-                <div class="news-slide">
+            <div class="news-slide">
                 <article class="info-tile">
-                    <span class="tile-meta">2026 &bull; Competition</span>
-                    <h3 class="tile-title">STEM Innovation &amp; Data Challenge</h3>
+                    <span class="tile-meta">Dec 2026 • Industry Talk</span>
+                    <h3 class="tile-title">ORTECH Industry Talk — SCST1133</h3>
                     <p class="tile-desc">
-                    Developed a data-driven prototype focusing on practical analytics and real-world problem solving.
+                        Attended an industry sharing session on Data Engineering Ecosystem with Muhammad Haziq Norazmi (Manager of Analytics Engineering, OR Technologies Sdn Bhd), exploring real-world project scope and analytics workflows.
                     </p>
                 </article>
-                </div>
-
-                <div class="news-slide">
-                <article class="info-tile">
-                    <span class="tile-meta">2026 &bull; Cloud &amp; Tech</span>
-                    <h3 class="tile-title">AWS Academy &amp; Cloud Foundations</h3>
-                    <p class="tile-desc">
-                    Strengthened knowledge in cloud architecture, data pipelines, and scalable systems.
-                    </p>
-                </article>
-                </div>
-
-                <div class="news-slide">
-                <article class="info-tile">
-                    <span class="tile-meta">UTM &bull; Computing</span>
-                    <h3 class="tile-title">Semester Projects &amp; Collaboration</h3>
-                    <p class="tile-desc">
-                    Collaborating on software engineering and data analytics coursework with peers.
-                    </p>
-                </article>
-                </div>
             </div>
+
+            <div class="news-slide">
+                <article class="info-tile">
+                    <span class="tile-meta">Dec 2026 • Community & Video</span>
+                    <h3 class="tile-title">JSK Promotional Video — KMPk</h3>
+                    <p class="tile-desc">
+                        Featured in a promotional video sharing student life and experiences in Jurusan Sains Komputer (JSK) at Kolej Matrikulasi Perak to inspire future tech students.
+                    </p>
+                </article>
+            </div>
+
+            <div class="news-slide">
+                <article class="info-tile">
+                    <span class="tile-meta">Nov 2026 • AI & Learning</span>
+                    <h3 class="tile-title">SAP Learning: Introducing Joule Studio</h3>
+                    <p class="tile-desc">
+                        Completed the Beginner Level course covering the SAP Business AI Platform, AI agent lifecycles, MCP Tools, and agentic workflows with n8n.
+                    </p>
+                </article>
+            </div>
+
+            <div class="news-slide">
+                <article class="info-tile">
+                    <span class="tile-meta">2026 • Award & IP</span>
+                    <h3 class="tile-title">WYSII 2026 Special Award & MyIPO</h3>
+                    <p class="tile-desc">
+                        Received the Special Award at World Youth STEM Invention Innovation 2026 (WYSII 2026) as co-creator of the MyIPO-registered AEROVISION Smart Farming innovation.
+                    </p>
+                </article>
+            </div>
+        </div>
 
             <div class="news-dots" aria-label="News slide indicators"></div>
             </div>
@@ -160,80 +173,164 @@
         </section>
 
         <section id="coursework" class="page-section">
-        <div class="section-card">
-            <div class="section-header">
-            <p class="section-tag">Academic Modules</p>
-            <h2 class="section-title">Coursework &amp; Academic Modules</h2>
-            <p class="section-subtitle">
-                Core computing modules, key concepts covered, and direct links to my dedicated academic web pages.
-            </p>
+            <div class="section-card">
+                <div class="section-header">
+                    <p class="section-tag">Academic Modules</p>
+                    <h2 class="section-title">Coursework & Academic Modules</h2>
+                    <p class="section-subtitle">
+                        Core computing, language, and general modules taken at Universiti Teknologi Malaysia (UTM) for Semester 1, 2026/2027.
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+                    <article class="info-tile project-tile">
+                        <div class="project-top">
+                            <span class="tile-meta">SCSC1013-03 • Faculty of Computing</span>
+                            <span class="badge">Core</span>
+                        </div>
+                        <h3 class="tile-title">Computer System and Organization</h3>
+                        <p class="tile-desc">
+                            Sistem dan Organisasi Komputer — explores hardware architecture, digital logic, memory organization, and how computers execute instructions.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Architecture</span>
+                            <span>Digital Logic</span>
+                            <span>Systems</span>
+                        </div>
+                        <div class="module-actions">
+                            <a href="https://elearning.utm.my/26271/course/view.php?id=13894" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
+                                Open Academic Site →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="info-tile project-tile">
+                        <div class="project-top">
+                            <span class="tile-meta">SCSE1013-06 • Faculty of Computing</span>
+                            <span class="badge">67% Complete</span>
+                        </div>
+                        <h3 class="tile-title">Fundamental Programming Concepts</h3>
+                        <p class="tile-desc">
+                            Konsep Asas Pengaturcaraan — builds core programming logic, control structures, functions, arrays, and structured problem-solving skills.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Programming</span>
+                            <span>Arrays</span>
+                            <span>Problem Solving</span>
+                        </div>
+                        <div class="module-actions">
+                            <a href="https://elearning.utm.my/26271/course/view.php?id=13858" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
+                                Open Academic Site →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="info-tile project-tile">
+                        <div class="project-top">
+                            <span class="tile-meta">SCSS1013-04 • Faculty of Computing</span>
+                            <span class="badge">Core</span>
+                        </div>
+                        <h3 class="tile-title">Discrete Structure</h3>
+                        <p class="tile-desc">
+                            Struktur Diskret — covers logic, set theory, relations, functions, graphs, and mathematical foundations for computing.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Logic</span>
+                            <span>Sets & Graphs</span>
+                            <span>Math</span>
+                        </div>
+                        <div class="module-actions">
+                            <a href="https://elearning.utm.my/26271/course/view.php?id=13908" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
+                                Open Academic Site →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="info-tile project-tile">
+                        <div class="project-top">
+                            <span class="tile-meta">SCST1053-02 • Faculty of Computing</span>
+                            <span class="badge">60% Complete</span>
+                        </div>
+                        <h3 class="tile-title">Introduction to Cloud Computing</h3>
+                        <p class="tile-desc">
+                            Pengenalan kepada Pengkomputeran Awan — introduces cloud architecture, deployment models, scalable services, and foundational cloud operations.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Cloud Computing</span>
+                            <span>Architecture</span>
+                            <span>AWS</span>
+                        </div>
+                        <div class="module-actions">
+                            <a href="https://elearning.utm.my/26271/course/view.php?id=14406" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
+                                Open Academic Site →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="info-tile project-tile">
+                        <div class="project-top">
+                            <span class="tile-meta">SCST1133-02 • Faculty of Computing</span>
+                            <span class="badge">Data</span>
+                        </div>
+                        <h3 class="tile-title">Data Engineering Ecosystem</h3>
+                        <p class="tile-desc">
+                            Ekosistem Kejuruteraan Data — explores data pipelines, analytics engineering workflows, industry practices, and modern data platforms.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Data Engineering</span>
+                            <span>Pipelines</span>
+                            <span>Analytics</span>
+                        </div>
+                        <div class="module-actions">
+                            <a href="https://elearning.utm.my/26271/course/view.php?id=14628" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
+                                Open Academic Site →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="info-tile project-tile">
+                        <div class="project-top">
+                            <span class="tile-meta">UHLB1112-33 • Language Academy</span>
+                            <span class="badge">Language</span>
+                        </div>
+                        <h3 class="tile-title">English Communication Skills</h3>
+                        <p class="tile-desc">
+                            Kemahiran Komunikasi Bahasa Inggeris — develops professional presentation, academic writing, and effective workplace communication.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Communication</span>
+                            <span>Writing</span>
+                            <span>Presentation</span>
+                        </div>
+                        <div class="module-actions">
+                            <a href="https://elearning.utm.my/26271/course/view.php?id=5902" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
+                                Open Academic Site →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="info-tile project-tile">
+                        <div class="project-top">
+                            <span class="tile-meta">ULRS1122-22 • General Courses (KO-Q)</span>
+                            <span class="badge">General</span>
+                        </div>
+                        <h3 class="tile-title">Malaysian Nation-State Aspiration</h3>
+                        <p class="tile-desc">
+                            Aspirasi Negara Bangsa — focuses on nation-building, civic values, ethics, and societal responsibility in Malaysia.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Civic Values</span>
+                            <span>Ethics</span>
+                            <span>Leadership</span>
+                        </div>
+                        <div class="module-actions">
+                            <a href="https://elearning.utm.my/26271/course/view.php?id=12582" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
+                                Open Academic Site →
+                            </a>
+                        </div>
+                    </article>
+                </div>
             </div>
-
-            <div class="projects-grid">
-            <article class="info-tile project-tile">
-                <div class="project-top">
-                <span class="tile-meta">UTM • Core Module</span>
-                <span class="badge">Data &amp; Systems</span>
-                </div>
-                <h3 class="tile-title">Data Engineering &amp; Database Systems</h3>
-                <p class="tile-desc">
-                Covers relational data modeling, SQL querying, data cleaning workflows, and structured storage design.
-                </p>
-                <div class="tech-tags">
-                <span>SQL</span>
-                <span>Data Modeling</span>
-                <span>ETL</span>
-                </div>
-                <div class="module-actions">
-                <a href="https://contoh-web-akademik-anda.com/data-engineering" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
-                    Open Academic Site &rarr;
-                </a>
-                </div>
-            </article>
-
-            <article class="info-tile project-tile">
-                <div class="project-top">
-                <span class="tile-meta">UTM • Core Module</span>
-                <span class="badge">Software</span>
-                </div>
-                <h3 class="tile-title">Software Engineering &amp; Web Systems</h3>
-                <p class="tile-desc">
-                Focuses on structured development, team collaboration, modular architecture, and responsive web interfaces.
-                </p>
-                <div class="tech-tags">
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>JavaScript</span>
-                </div>
-                <div class="module-actions">
-                <a href="https://contoh-web-akademik-anda.com/software-engineering" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
-                    Open Academic Site &rarr;
-                </a>
-                </div>
-            </article>
-
-            <article class="info-tile project-tile">
-                <div class="project-top">
-                <span class="tile-meta">UTM • Analytics</span>
-                <span class="badge">Insights</span>
-                </div>
-                <h3 class="tile-title">Data Analytics &amp; Problem Solving</h3>
-                <p class="tile-desc">
-                Applies exploratory analysis, metric tracking, and structured reasoning to solve practical academic problems.
-                </p>
-                <div class="tech-tags">
-                <span>Python</span>
-                <span>Analytics</span>
-                <span>Reporting</span>
-                </div>
-                <div class="module-actions">
-                <a href="https://contoh-web-akademik-anda.com/data-analytics" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
-                    Open Academic Site &rarr;
-                </a>
-                </div>
-            </article>
-            </div>
-        </div>
         </section>
 
         <!-- === PROJECT GALLERY (SEBELUM PROJECTS) === -->
@@ -294,58 +391,151 @@
                     <p class="section-tag">Portfolio Showcase</p>
                     <h2 class="section-title">Projects</h2>
                     <p class="section-subtitle">
-                        Selected software, data engineering, and analytics projects built across coursework and initiatives.
+                        Selected STEM innovation, AI automation, and 3D engineering projects built across competitions, coursework, and self-learning.
                     </p>
                 </div>
 
                 <div class="projects-grid">
                     <article class="info-tile project-tile">
                         <div class="project-top">
-                            <span class="tile-meta">Data Engineering</span>
-                            <span class="badge">Pipeline</span>
+                            <span class="tile-meta">Smart Tech & IoT • MyIPO Registered</span>
+                            <span class="badge">Special Award</span>
                         </div>
-                        <h3 class="tile-title">Automated ETL &amp; Analytics Workflow</h3>
+                        <h3 class="tile-title">AEROVISION Smart Farming</h3>
                         <p class="tile-desc">
-                            Ingests raw datasets, cleans and transforms records, and prepares structured views for reporting.
+                            Co-creator and copyright holder of a registered smart farming innovation (MyIPO) focusing on intelligent monitoring and sustainable agriculture. Awarded the Special Award at World Youth STEM Invention Innovation 2026 (WYSII 2026).
                         </p>
+                        <div class="project-logos">
+                            <img src="images/WYSII_logo__black_-removebg-preview (1).png" alt="WYSII 2026 Logo" class="project-partner-logo">
+                            <img src="images/MYSO logo (black).png" alt="MYSO Logo" class="project-partner-logo">
+                        </div>
                         <div class="tech-tags">
-                            <span>Python</span>
-                            <span>SQL</span>
-                            <span>ETL</span>
+                            <span>IoT</span>
+                            <span>Smart Farming</span>
+                            <span>MyIPO</span>
+                            <span>WYSII 2026</span>
                         </div>
                     </article>
 
                     <article class="info-tile project-tile">
                         <div class="project-top">
-                            <span class="tile-meta">Web &amp; Systems</span>
-                            <span class="badge">Web App</span>
+                            <span class="tile-meta">AI & Automation • SAP Learning</span>
+                            <span class="badge">Agentic AI</span>
                         </div>
-                        <h3 class="tile-title">Personal e-Portfolio Platform</h3>
+                        <h3 class="tile-title">Joule Studio & n8n Agentic Workflows</h3>
                         <p class="tile-desc">
-                            Responsive web portfolio featuring frosted-glass navigation, smooth scrolling, and interactive motion.
+                            Completed SAP Learning's Introducing Joule Studio (Beginner Level), exploring the SAP Business AI Platform, AI agent lifecycles (PRD → Specification → Code → Testing → Deployment), MCP Tools, and n8n workflows.
                         </p>
                         <div class="tech-tags">
-                            <span>HTML5</span>
-                            <span>CSS3</span>
-                            <span>JavaScript</span>
+                            <span>SAP Business AI</span>
+                            <span>n8n</span>
+                            <span>AI Agents</span>
                         </div>
                     </article>
 
                     <article class="info-tile project-tile">
                         <div class="project-top">
-                            <span class="tile-meta">Data Analytics</span>
-                            <span class="badge">Insights</span>
+                            <span class="tile-meta">CAD & Prototyping</span>
+                            <span class="badge">3D Design</span>
                         </div>
-                        <h3 class="tile-title">Performance &amp; Trend Dashboard</h3>
+                        <h3 class="tile-title">SolidWorks 3D Modeling & Prototypes</h3>
                         <p class="tile-desc">
-                            Visualizes key metrics and patterns to support faster, evidence-based decision making.
+                            Designed 3D models and structural concepts using SolidWorks to support engineering builds, STEM competitions, and physical prototype development.
                         </p>
                         <div class="tech-tags">
-                            <span>Data Viz</span>
-                            <span>Analytics</span>
-                            <span>Problem Solving</span>
+                            <span>SolidWorks</span>
+                            <span>3D Modeling</span>
+                            <span>Prototyping</span>
                         </div>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- === EDUCATIONAL JOURNEY (INTERACTIVE MAP) === -->
+        <section id="journey" class="page-section">
+            <div class="section-card">
+                <div class="section-header">
+                    <p class="section-tag">The Journey</p>
+                    <h2 class="section-title">Educational Journey</h2>
+                    <p class="section-subtitle">
+                        Three stops, from Sabak Bernam to Perak and down to Johor Bahru — click any pin to explore my path.
+                    </p>
+                </div>
+
+                <div class="journey-wrapper">
+                    <!-- Sebelah Kiri: Info Sekolah / Bab -->
+                    <div class="journey-info">
+                        <div class="journey-counter">
+                            <span id="journeyKm">0</span> km travelled
+                        </div>
+
+                        <div class="journey-card">
+                            <p class="journey-type" id="jType">Secondary School • Sabak Bernam, Selangor</p>
+                            <div class="journey-year" id="jYear">2020 – 2024</div>
+                            <h3 class="journey-school" id="jSchool">SMK Ungku Aziz</h3>
+                            <p class="journey-desc" id="jDesc">
+                                Completed secondary education at Sekolah Menengah Kebangsaan Ungku Aziz, building strong academic discipline and early interest in STEM and technology.
+                            </p>
+                            <ul class="journey-points" id="jPoints">
+                                <li>Sabak Bernam, Selangor</li>
+                                <li>Secondary Education</li>
+                            </ul>
+                            <div class="journey-link-wrap" id="jLinkWrap">
+                                <a href="https://ms.wikipedia.org/wiki/Sekolah_Menengah_Kebangsaan_Ungku_Aziz" target="_blank" rel="noopener noreferrer" class="btn btn-outline journey-link-btn" id="jLink">
+                                    View Info →
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Butang Navigasi Step -->
+                        <div class="journey-controls">
+                            <button type="button" class="btn btn-outline journey-btn" id="prevStop">← Prev</button>
+                            <button type="button" class="btn btn-primary journey-btn" id="nextStop">Next Stop →</button>
+                        </div>
+                    </div>
+
+                    <!-- Sebelah Kanan: Peta SVG Semenanjung Malaysia (Ringkas) -->
+                    <div class="journey-map-box">
+                        <div id="malaysiaMap" class="leaflet-journey-map">
+                            <defs>
+                                <pattern id="mapGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+                                    <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(230,199,200,0.08)" stroke-width="1"/>
+                                </pattern>
+                            </defs>
+                            <rect width="420" height="320" fill="url(#mapGrid)" rx="18"/>
+
+                            <!-- Garisan Laluan Putus-putus -->
+                            <path
+                                d="M 145 145 Q 150 95 160 72 M 160 72 Q 210 175 280 250"
+                                fill="none"
+                                stroke="rgba(230, 199, 200, 0.45)"
+                                stroke-width="2.5"
+                                stroke-dasharray="7 7"
+                            />
+
+                            <!-- Pin 1: SMK Ungku Aziz (Sabak Bernam, Selangor) -->
+                            <g class="map-pin active" data-index="0" transform="translate(145, 145)">
+                                <circle r="15" class="pin-pulse"/>
+                                <circle r="7" class="pin-dot"/>
+                                <text x="-14" y="5" text-anchor="end" class="pin-label">SMK Ungku Aziz</text>
+                            </g>
+
+                            <!-- Pin 2: Kolej Matrikulasi Perak (Gopeng, Perak) -->
+                            <g class="map-pin" data-index="1" transform="translate(160, 72)">
+                                <circle r="15" class="pin-pulse"/>
+                                <circle r="7" class="pin-dot"/>
+                                <text x="16" y="4" text-anchor="start" class="pin-label">KMPk (Perak)</text>
+                            </g>
+
+                            <!-- Pin 3: UTM Johor Bahru -->
+                            <g class="map-pin" data-index="2" transform="translate(280, 250)">
+                                <circle r="15" class="pin-pulse"/>
+                                <circle r="7" class="pin-dot"/>
+                                <text x="-14" y="4" text-anchor="end" class="pin-label">UTM Johor Bahru</text>
+                            </g>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -385,26 +575,19 @@
                     </p>
                 </div>
 
-                <div class="contact-layout">
-                    <div class="contact-details">
-                        <a
+                <div class="contact-icons">
+                    <a
                         href="https://www.linkedin.com/in/muhammad-azri-224b6241a/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="info-tile linkedin-tile"
-                        aria-label="Visit Muhammad Azri LinkedIn Profile"
-                        >
-                        <div class="linkedin-header">
-                            <span class="linkedin-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
-                            </svg>
-                            </span>
-                            <span class="tile-meta">LinkedIn</span>
-                        </div>
-                        <p class="contact-value">Connect on LinkedIn &rarr;</p>
-                        </a>
-                    </div>
+                        class="social-icon-btn"
+                        aria-label="LinkedIn"
+                        title="LinkedIn"
+                    >
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                        </svg>
+                    </a>
                 </div>
             </div>
         </section>
