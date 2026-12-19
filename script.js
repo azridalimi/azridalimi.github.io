@@ -244,3 +244,139 @@ document.addEventListener("DOMContentLoaded", () => {
   newsSlider.addEventListener("pointerenter", () => clearInterval(autoSlideTimer));
   newsSlider.addEventListener("pointerleave", restartAutoSlide);
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const journeyData = [
+    {
+      km: 0,
+      coords: [3.7676, 100.9927], // Sabak Bernam, Selangor
+      shortLabel: "SMK Ungku Aziz",
+      type: "Secondary School • Sabak Bernam, Selangor",
+      year: "2020 – 2024",
+      school: "Sekolah Menengah Kebangsaan Ungku Aziz",
+      desc: "Completed secondary education at SMK Ungku Aziz, building a strong academic foundation and passion for STEM and technology.",
+      points: ["Sabak Bernam, Selangor", "Secondary Education"],
+      link: "https://ms.wikipedia.org/wiki/Sekolah_Menengah_Kebangsaan_Ungku_Aziz",
+      linkText: "Wikipedia Info →"
+    },
+    {
+      km: 120,
+      coords: [4.4626, 101.1687], // Gopeng, Perak
+      shortLabel: "KMPk (Perak)",
+      type: "Matriculation • Perak",
+      year: "2025 – 2026",
+      school: "Kolej Matrikulasi Perak (KMPk)",
+      desc: "Pursued Jurusan Sains Komputer and graduated with a 4.00 Pointer. Focused on core computing and quantitative subjects.",
+      points: ["Pointer 4.00", "Programming", "Database", "Digital Technology", "Mathematics"],
+      link: "https://sites.google.com/view/kmpk-pdp-online",
+      linkText: "KMPk Portal →"
+    },
+    {
+      km: 580,
+      coords: [1.5594, 103.6382], // UTM Johor Bahru
+      shortLabel: "UTM Johor Bahru",
+      type: "University • Johor Bahru",
+      year: "2026 – Present",
+      school: "Universiti Teknologi Malaysia (UTM)",
+      desc: "Continuing undergraduate studies in Data Engineering at UTM Johor Bahru, focusing on data pipelines, database systems, and analytics.",
+      points: ["Data Engineering", "UTM Johor Bahru"],
+      link: "#coursework",
+      linkText: "View Coursework →"
+    }
+  ];
+
+  const kmEl = document.getElementById("journeyKm");
+  const mapEl = document.getElementById("malaysiaMap");
+  if (!kmEl) return;
+
+  let currentStop = 0;
+  let map = null;
+  let markers = [];
+
+  if (mapEl && typeof L !== "undefined") {
+    map = L.map("malaysiaMap", { scrollWheelZoom: false }).setView([3.2, 102.0], 6);
+
+    // Peta tema gelap supaya blend dengan tema dark maroon
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors",
+      maxZoom: 18
+    }).addTo(map);
+    // Garisan laluan putus-putus
+    const routeCoords = journeyData.map((d) => d.coords);
+    L.polyline(routeCoords, {
+      color: "#e6c7c8",
+      weight: 2.5,
+      dashArray: "7 7",
+      opacity: 0.75
+    }).addTo(map);
+
+    // Pin setiap lokasi
+    journeyData.forEach((item, i) => {
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="journey-map-pin ${i === 0 ? "active" : ""}"></div>`,
+        iconSize: [14, 14],
+        iconAnchor: [7, 7]
+      });
+
+      const marker = L.marker(item.coords, { icon })
+        .addTo(map)
+        .bindPopup(`<strong>${item.shortLabel}</strong><br><small>${item.year}</small>`);
+
+      marker.on("click", () => renderJourney(i));
+      markers.push(marker);
+    });
+  }
+
+  function renderJourney(index) {
+    currentStop = index;
+    const item = journeyData[index];
+
+    kmEl.textContent = item.km;
+    document.getElementById("jType").textContent = item.type;
+    document.getElementById("jYear").textContent = item.year;
+    document.getElementById("jSchool").textContent = item.school;
+    document.getElementById("jDesc").textContent = item.desc;
+
+    const list = document.getElementById("jPoints");
+    list.innerHTML = item.points.map((pt) => `<li>${pt}</li>`).join("");
+
+    const linkEl = document.getElementById("jLink");
+    const linkWrap = document.getElementById("jLinkWrap");
+    if (item.link) {
+      linkEl.href = item.link;
+      linkEl.textContent = item.linkText;
+      if (item.link.startsWith("#")) {
+        linkEl.removeAttribute("target");
+        linkEl.removeAttribute("rel");
+      } else {
+        linkEl.target = "_blank";
+        linkEl.rel = "noopener noreferrer";
+      }
+      linkWrap.style.display = "block";
+    } else {
+      linkWrap.style.display = "none";
+    }
+
+    if (map && markers.length) {
+      markers.forEach((m, i) => {
+        const dot = m.getElement()?.querySelector(".journey-map-pin");
+        if (dot) dot.classList.toggle("active", i === index);
+      });
+      map.flyTo(item.coords, 8, { duration: 1.0 });
+      markers[index].openPopup();
+    }
+  }
+
+  document.getElementById("prevStop")?.addEventListener("click", () => {
+    const next = (currentStop - 1 + journeyData.length) % journeyData.length;
+    renderJourney(next);
+  });
+
+  document.getElementById("nextStop")?.addEventListener("click", () => {
+    const next = (currentStop + 1) % journeyData.length;
+    renderJourney(next);
+  });
+
+  renderJourney(0);
+});
