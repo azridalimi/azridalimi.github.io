@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 19 Dec 2026, 01:46 (MYT) |
-| **Total commits** | 116 |
+| **Last update** | 19 Dec 2026, 15:35 (MYT) |
+| **Total commits** | 118 |
 | **Active days** | 8 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Sat, 19 Dec 2026 | 2 | 🧱 Content / Layout (2) |
+| Sat, 19 Dec 2026 | 4 | 🧱 Content / Layout (4) |
 | Mon, 14 Dec 2026 | 10 | 🎨 Styling (4), 🧱 Content / Layout (6) |
 | Sun, 13 Dec 2026 | 21 | 🎨 Styling (5), 🧱 Content / Layout (15), 🗑️ Cleanup (1) |
 | Mon, 30 Nov 2026 | 2 | 📝 Docs (2) |
@@ -28,6 +28,8 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 15:35 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`b3d9815`](https://github.com/azridalimi/azridalimi.github.io/commit/b3d98151f8e0db78dd0fffdbcf32980f4ab437e1) |
+| 15:35 | 🧱 Content / Layout | Add interactive educational journey map and enhance coursework layout | [`e531a7f`](https://github.com/azridalimi/azridalimi.github.io/commit/e531a7f26b914469cb22e14f013f2b07cce80f2c) |
 | 01:46 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`4fc0bc5`](https://github.com/azridalimi/azridalimi.github.io/commit/4fc0bc51b88ae090ed9deff54c76eef5557cbb5b) |
 | 01:46 | 🧱 Content / Layout | Enhance mobile layout for coursework and projects sections with single-column grid | [`e6124ef`](https://github.com/azridalimi/azridalimi.github.io/commit/e6124ef7875b63ee6f83c6b0295d54cbd80a37ba) |
 
