@@ -1,481 +1,481 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- Link CSS untuk Leaflet -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>e-Portfolio | MUHAMMAD AZRI</title>
-    <!-- Hubungkan fail CSS -->
-    <link rel="stylesheet" href="style.css">
+    <title>e-Portfolio | Muhammad Azri — Data Engineering &amp; STEM Innovation</title>
+    <meta name="description" content="Personal e-Portfolio of Muhammad Azri — Computer Science (Data Engineering) student at Universiti Teknologi Malaysia (UTM), MNRB Scholar, and MyIPO-registered STEM Innovator.">
+
+    <!-- Google Fonts: Display (Plus Jakarta Sans), Body (Inter), Technical Mono (JetBrains Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Leaflet Map CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+
+    <!-- Main Stylesheet & Script -->
+    <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+    <!-- Fixed Cursor Orbit Trail Overlay -->
     <svg class="orbit-trail-svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="orbitTrailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="rgba(230, 199, 200, 0)" />
-          <stop offset="50%" stop-color="rgba(255, 194, 198, 0.45)" />
-          <stop offset="100%" stop-color="rgba(255, 245, 246, 1)" />
-        </linearGradient>
+        <defs>
+            <linearGradient id="orbitTrailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(230, 199, 200, 0)" />
+                <stop offset="50%" stop-color="rgba(255, 194, 198, 0.45)" />
+                <stop offset="100%" stop-color="rgba(255, 245, 246, 1)" />
+            </linearGradient>
 
-        <filter id="orbitGlowFilter" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="4.5" result="coloredBlur" />
-          <feMerge>
-            <feMergeNode in="coloredBlur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
+            <filter id="orbitGlowFilter" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="4.5" result="coloredBlur" />
+                <feMerge>
+                    <feMergeNode in="coloredBlur" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
+        </defs>
 
-      <path
-        class="orbit-trail-path"
-        d=""
-        fill="none"
-        stroke="url(#orbitTrailGrad)"
-        stroke-linecap="round"
-        filter="url(#orbitGlowFilter)"
-      />
+        <path
+            class="orbit-trail-path"
+            d=""
+            fill="none"
+            stroke="url(#orbitTrailGrad)"
+            stroke-linecap="round"
+            filter="url(#orbitGlowFilter)"
+        />
     </svg>
     <div class="orbit-pointer-tip" aria-hidden="true"></div>
 
+    <!-- Cosmic Video Backdrop -->
     <div class="bg-video-overlay" aria-hidden="true">
-        <video autoplay muted loop playsinline>
-            <!-- Tukar ke path fail video anda, contoh: assets/blackhole-bg.mp4 -->
+        <video id="bgCosmicVideo" autoplay muted loop playsinline>
             <source src="images/silver-surfer-cosmic-void.960x540.mp4" type="video/mp4" />
         </video>
     </div>
 
-    <!-- Bahagian Header & Navigasi -->
+    <!-- === SCENE 1: FLOATING DARK SMOKED-GLASS NAVBAR === -->
     <header class="site-header">
-        <nav class="navbar container">
-            <!-- Logo di sebelah kiri & button hamburger -->
-            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                <a href="#home" class="brand">
-                    <img src="images/LOGO-Faculty-of-Computing-meroon-big.png" alt="Logo" class="brand-logo">
+        <nav class="navbar" aria-label="Primary navigation">
+            <div class="nav-brand-row">
+                <a href="#about" class="brand" aria-label="Muhammad Azri e-Portfolio Home">
+                    <span class="brand-logo-pill">
+                        <img src="images/LOGO-Faculty-of-Computing-meroon-big.png" alt="UTM Faculty of Computing" class="brand-logo">
+                    </span>
+                    <span class="brand-name">Azri<span class="brand-dot">.</span></span>
                 </a>
-                <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMenu()">&#9776;</button>
+
+                <button
+                    type="button"
+                    class="hamburger-btn"
+                    id="hamburgerBtn"
+                    aria-label="Toggle navigation menu"
+                    aria-controls="navMenu"
+                    aria-expanded="false"
+                >
+                    <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                </button>
             </div>
 
-            <!-- Logo Partner (Untuk Desktop / Paparan Biasa) -->
-            <div class="nav-right">
-                <div class="nav-logos">
-                    <img src="images/mnrb-holdings-seeklogo.png" alt="MNRB Holdings" class="partner-logo">
-                    <img src="images/Verdanex_Green_Innovation_Branding-removebg-preview.png" alt="Verdanex" class="partner-logo">
-                    <img src="images/WYSII_logo__black_-removebg-preview (1).png" alt="WYSII" class="partner-logo">
-                    <img src="images/MYSO logo (black).png" alt="MYSO" class="partner-logo">
-                    <img src="images/aws academy logo.png" alt="AWS Academy" class="partner-logo">
-                </div>
-
-                <!-- SENARAI MENU -->
-                <ul class="nav-links" id="navMenu">
-                    <li><a href="#about">Home</a></li>
-                    <li><a href="#about">About Me</a></li>
-                    <li><a href="#news">News</a></li>
-                    <li><a href="#coursework">Coursework</a></li>
-                    <li><a href="#gallery">Gallery</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#reflection">Reflection</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="#about" class="nav-link active">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#journey" class="nav-link">Journey</a></li>
+                <li><a href="#news" class="nav-link">Highlights</a></li>
+                <li><a href="#coursework" class="nav-link">Coursework</a></li>
+                <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
+            </ul>
         </nav>
     </header>
 
-    <main>
+    <main id="mainContent">
+        <!-- === SCENE 2: HERO & VALUE HOOK === -->
         <section id="about" class="intro-section">
             <div class="intro-card">
                 <div class="intro-container">
                     <div class="intro-text">
+                        <div class="status-pill">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>Open to Data &amp; Tech Opportunities • MNRB Scholar</span>
+                        </div>
+
                         <p class="intro-greeting">Hi, I'm</p>
                         <h1 class="intro-name">Muhammad Azri</h1>
-                        <p class="intro-role">Computer Science Student | Aspiring Data Engineer | STEM Innovator</p>
+                        <p class="intro-role">Computer Science (Data Engineering) @ UTM • STEM Innovator</p>
                         <p class="intro-bio">
-                            Welcome to my personal portfolio! I am a Computer Science student at Universiti Teknologi Malaysia (UTM), interested in technology, data engineering, data analytics, and innovative problem-solving.
+                            Computer Science undergraduate at Universiti Teknologi Malaysia (UTM) passionate about data engineering, analytics workflows, agentic AI automation, and hardware-software prototyping that turns complex problems into practical solutions.
                         </p>
+
+                        <div class="hero-skill-pills" aria-label="Core competencies">
+                            <span>Python &amp; Programming</span>
+                            <span>Data Pipelines &amp; Analytics</span>
+                            <span>AWS Cloud</span>
+                            <span>n8n &amp; Agentic AI</span>
+                            <span>SolidWorks &amp; ESP32</span>
+                        </div>
+
                         <div class="intro-actions">
-                            <a href="#projects" class="btn btn-primary">View Projects</a>
-                            <a href="#contact" class="btn btn-outline">Contact Me</a>
+                            <a href="#projects" class="btn btn-primary">
+                                <span>Explore Projects</span>
+                                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 10h10M11 6l4 4-4 4"/>
+                                </svg>
+                            </a>
+                            <a href="#contact" class="btn btn-outline">Let's Connect</a>
+
+                            <div class="hero-socials">
+                                <a
+                                    href="https://github.com/azridalimi"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="icon-pill-btn"
+                                    aria-label="GitHub profile (@azridalimi)"
+                                    title="GitHub (@azridalimi)"
+                                >
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+                                    </svg>
+                                </a>
+                                <a
+                                    href="https://www.linkedin.com/in/muhammad-azri-224b6241a/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="icon-pill-btn"
+                                    aria-label="LinkedIn profile (Muhammad Azri)"
+                                    title="LinkedIn (Muhammad Azri)"
+                                >
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                                        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                                    </svg>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
                     <div class="intro-visual">
                         <div class="profile-frame">
-                            <!-- Pastikan fail gambar wujud di path ini, contoh: images/profile.jpg -->
                             <img src="images/Firefly_RemoveBackground.png" alt="Portrait of Muhammad Azri" />
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- === NEWS === -->
-        <section id="news" class="page-section">
-        <div class="section-card">
-            <div class="section-header">
-            <p class="section-tag">Latest Updates</p>
-            <h2 class="section-title">News &amp; Highlights</h2>
-            <p class="section-subtitle">
-                Recent milestones, competitions, workshops, and academic updates at UTM.
-            </p>
-            </div>
-
-            <div class="news-slider">
-            <div class="news-slides">
-            <div class="news-slide">
-                <article class="info-tile">
-                    <span class="tile-meta">Dec 2026 • Industry Talk</span>
-                    <h3 class="tile-title">ORTECH Industry Talk — SCST1133</h3>
-                    <p class="tile-desc">
-                        Attended an industry sharing session on Data Engineering Ecosystem with Muhammad Haziq Norazmi (Manager of Analytics Engineering, OR Technologies Sdn Bhd), exploring real-world project scope and analytics workflows.
-                    </p>
-                </article>
-            </div>
-
-            <div class="news-slide">
-                <article class="info-tile">
-                    <span class="tile-meta">Dec 2026 • Community & Video</span>
-                    <h3 class="tile-title">JSK Promotional Video — KMPk</h3>
-                    <p class="tile-desc">
-                        Featured in a promotional video sharing student life and experiences in Jurusan Sains Komputer (JSK) at Kolej Matrikulasi Perak to inspire future tech students.
-                    </p>
-                </article>
-            </div>
-
-            <div class="news-slide">
-                <article class="info-tile">
-                    <span class="tile-meta">Nov 2026 • AI & Learning</span>
-                    <h3 class="tile-title">SAP Learning: Introducing Joule Studio</h3>
-                    <p class="tile-desc">
-                        Completed the Beginner Level course covering the SAP Business AI Platform, AI agent lifecycles, MCP Tools, and agentic workflows with n8n.
-                    </p>
-                </article>
-            </div>
-
-            <div class="news-slide">
-                <article class="info-tile">
-                    <span class="tile-meta">2026 • Award & IP</span>
-                    <h3 class="tile-title">WYSII 2026 Special Award & MyIPO</h3>
-                    <p class="tile-desc">
-                        Received the Special Award at World Youth STEM Invention Innovation 2026 (WYSII 2026) as co-creator of the MyIPO-registered AEROVISION Smart Farming innovation.
-                    </p>
-                </article>
-            </div>
-        </div>
-
-            <div class="news-dots" aria-label="News slide indicators"></div>
-            </div>
-        </div>
-        </section>
-
-        <section id="coursework" class="page-section">
-            <div class="section-card">
-                <div class="section-header">
-                    <p class="section-tag">Academic Modules</p>
-                    <h2 class="section-title">Coursework & Academic Modules</h2>
-                    <p class="section-subtitle">
-                        Core computing, language, and general modules taken at Universiti Teknologi Malaysia (UTM) for Semester 1, 2026/2027.
-                    </p>
-                </div>
-
-                <div class="projects-grid">
-                    <article class="info-tile project-tile">
-                        <div class="project-top">
-                            <span class="tile-meta">SCSC1013-03 • Faculty of Computing</span>
-                            <span class="badge">Core</span>
-                        </div>
-                        <h3 class="tile-title">Computer System and Organization</h3>
-                        <p class="tile-desc">
-                            Sistem dan Organisasi Komputer — explores hardware architecture, digital logic, memory organization, and how computers execute instructions.
-                        </p>
-                        <div class="tech-tags">
-                            <span>Architecture</span>
-                            <span>Digital Logic</span>
-                            <span>Systems</span>
-                        </div>
-                        <div class="module-actions">
-                            <a href="https://elearning.utm.my/26271/course/view.php?id=13894" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
-                                Open Academic Site →
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="info-tile project-tile">
-                        <div class="project-top">
-                            <span class="tile-meta">SCSE1013-06 • Faculty of Computing</span>
-                            <span class="badge">67% Complete</span>
-                        </div>
-                        <h3 class="tile-title">Fundamental Programming Concepts</h3>
-                        <p class="tile-desc">
-                            Konsep Asas Pengaturcaraan — builds core programming logic, control structures, functions, arrays, and structured problem-solving skills.
-                        </p>
-                        <div class="tech-tags">
-                            <span>Programming</span>
-                            <span>Arrays</span>
-                            <span>Problem Solving</span>
-                        </div>
-                        <div class="module-actions">
-                            <a href="https://elearning.utm.my/26271/course/view.php?id=13858" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
-                                Open Academic Site →
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="info-tile project-tile">
-                        <div class="project-top">
-                            <span class="tile-meta">SCSS1013-04 • Faculty of Computing</span>
-                            <span class="badge">Core</span>
-                        </div>
-                        <h3 class="tile-title">Discrete Structure</h3>
-                        <p class="tile-desc">
-                            Struktur Diskret — covers logic, set theory, relations, functions, graphs, and mathematical foundations for computing.
-                        </p>
-                        <div class="tech-tags">
-                            <span>Logic</span>
-                            <span>Sets & Graphs</span>
-                            <span>Math</span>
-                        </div>
-                        <div class="module-actions">
-                            <a href="https://elearning.utm.my/26271/course/view.php?id=13908" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
-                                Open Academic Site →
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="info-tile project-tile">
-                        <div class="project-top">
-                            <span class="tile-meta">SCST1053-02 • Faculty of Computing</span>
-                            <span class="badge">60% Complete</span>
-                        </div>
-                        <h3 class="tile-title">Introduction to Cloud Computing</h3>
-                        <p class="tile-desc">
-                            Pengenalan kepada Pengkomputeran Awan — introduces cloud architecture, deployment models, scalable services, and foundational cloud operations.
-                        </p>
-                        <div class="tech-tags">
-                            <span>Cloud Computing</span>
-                            <span>Architecture</span>
-                            <span>AWS</span>
-                        </div>
-                        <div class="module-actions">
-                            <a href="https://elearning.utm.my/26271/course/view.php?id=14406" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
-                                Open Academic Site →
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="info-tile project-tile">
-                        <div class="project-top">
-                            <span class="tile-meta">SCST1133-02 • Faculty of Computing</span>
-                            <span class="badge">Data</span>
-                        </div>
-                        <h3 class="tile-title">Data Engineering Ecosystem</h3>
-                        <p class="tile-desc">
-                            Ekosistem Kejuruteraan Data — explores data pipelines, analytics engineering workflows, industry practices, and modern data platforms.
-                        </p>
-                        <div class="tech-tags">
-                            <span>Data Engineering</span>
-                            <span>Pipelines</span>
-                            <span>Analytics</span>
-                        </div>
-                        <div class="module-actions">
-                            <a href="https://elearning.utm.my/26271/course/view.php?id=14628" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
-                                Open Academic Site →
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="info-tile project-tile">
-                        <div class="project-top">
-                            <span class="tile-meta">UHLB1112-33 • Language Academy</span>
-                            <span class="badge">Language</span>
-                        </div>
-                        <h3 class="tile-title">English Communication Skills</h3>
-                        <p class="tile-desc">
-                            Kemahiran Komunikasi Bahasa Inggeris — develops professional presentation, academic writing, and effective workplace communication.
-                        </p>
-                        <div class="tech-tags">
-                            <span>Communication</span>
-                            <span>Writing</span>
-                            <span>Presentation</span>
-                        </div>
-                        <div class="module-actions">
-                            <a href="https://elearning.utm.my/26271/course/view.php?id=5902" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
-                                Open Academic Site →
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="info-tile project-tile">
-                        <div class="project-top">
-                            <span class="tile-meta">ULRS1122-22 • General Courses (KO-Q)</span>
-                            <span class="badge">General</span>
-                        </div>
-                        <h3 class="tile-title">Malaysian Nation-State Aspiration</h3>
-                        <p class="tile-desc">
-                            Aspirasi Negara Bangsa — focuses on nation-building, civic values, ethics, and societal responsibility in Malaysia.
-                        </p>
-                        <div class="tech-tags">
-                            <span>Civic Values</span>
-                            <span>Ethics</span>
-                            <span>Leadership</span>
-                        </div>
-                        <div class="module-actions">
-                            <a href="https://elearning.utm.my/26271/course/view.php?id=12582" target="_blank" rel="noopener noreferrer" class="btn btn-primary module-btn">
-                                Open Academic Site →
-                            </a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- === PROJECT GALLERY (SEBELUM PROJECTS) === -->
-        <section id="gallery" class="page-section gallery-section">
-            <div class="section-card">
-                <div class="section-header">
-                    <p class="section-tag">Visual Showcase</p>
-                    <h2 class="section-title">Project Gallery</h2>
-                    <p class="section-subtitle">
-                        Snapshots from competitions, 3D modeling, prototypes, and engineering builds.
-                    </p>
-                </div>
-
-                <div class="slider">
-                    <div class="slides">
-                        <div class="slide">
-                            <img src="images/beforecompetition.jpg" alt="WYSII 2026" />
-                        </div>
-                        <div class="slide">
-                            <img src="images/award.jpg" alt="Special Award" />
-                        </div>
-                        <div class="slide">
-                            <img src="images/3ddesignsolidworks.jpg" alt="3D Design SolidWorks" />
-                        </div>
-                        <div class="slide">
-                            <img src="images/prototaip.jpg" alt="Prototype" />
-                        </div>
-                        <div class="slide">
-                            <img src="images/pokok.jpg" alt="Pokok" />
-                        </div>
-                        <div class="slide">
-                            <img src="images/pal.jpg" alt="PAL" />
-                        </div>
-                        <div class="slide">
-                            <img src="images/4flat.jpg" alt="4 Flat" />
-                        </div>
-                        <div class="slide">
-                            <img src="images/bridge.jpg" alt="Bridge" />
-                        </div>
-                        <div class="slide">
-                            <img src="images/jambatan.jpg" alt="Jambatan" />
-                        </div>
-                        <div class="slide">
-                            <img src="images/ledfarming.jpg" alt="LED Farming" />
+                <!-- === SCENE 3: TRUST, AFFILIATIONS & KEY METRICS STRIP === -->
+                <div class="trust-strip" aria-label="Affiliations and key achievements">
+                    <div class="trust-logos-wrap">
+                        <p class="trust-label">Scholarships, Programs &amp; Recognition</p>
+                        <div class="trust-logos">
+                            <div class="trust-logo-pill" title="MNRB Scholarship Fund Recipient — MNRB Holdings Berhad">
+                                <img src="images/mnrb-holdings-seeklogo.png" alt="MNRB Holdings">
+                            </div>
+                            <div class="trust-logo-pill" title="Verdanex Green Innovation">
+                                <img src="images/Verdanex_Green_Innovation_Branding-removebg-preview.png" alt="Verdanex Green Innovation">
+                            </div>
+                            <div class="trust-logo-pill" title="World Youth STEM Invention Innovation (WYSII 2026)">
+                                <img src="images/WYSII_logo__black_-removebg-preview (1).png" alt="WYSII 2026">
+                            </div>
+                            <div class="trust-logo-pill" title="Malaysian Young Scientists Organization (MYSO)">
+                                <img src="images/MYSO logo (black).png" alt="MYSO">
+                            </div>
+                            <div class="trust-logo-pill" title="AWS Academy Cloud Foundations">
+                                <img src="images/aws academy logo.png" alt="AWS Academy">
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Titik penanda dijana secara automatik mengikut bilangan gambar -->
-                    <div class="navigation-dots" aria-label="Slide indicators"></div>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <span class="metric-value">4.00 CGPA</span>
+                            <span class="metric-label">KMPk Computer Science Matriculation</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-value">MyIPO IP</span>
+                            <span class="metric-label">Copyright Registered (CRLY2026P00446)</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-value">2× 1st Place</span>
+                            <span class="metric-label">WYSII 2026 Gold &amp; National 3D Bridge</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- === PROJECTS === -->
+        <!-- === SCENE 4: FEATURED PROJECTS (BENTO GRID) === -->
         <section id="projects" class="page-section">
             <div class="section-card">
                 <div class="section-header">
-                    <p class="section-tag">Portfolio Showcase</p>
-                    <h2 class="section-title">Projects</h2>
+                    <p class="section-tag">Proof of Work</p>
+                    <h2 class="section-title">Featured Projects &amp; Innovations</h2>
                     <p class="section-subtitle">
-                        Selected STEM innovation, AI automation, and 3D engineering projects built across competitions, coursework, and self-learning.
+                        Selected STEM inventions, agentic AI workflows, and automated 3D engineering prototypes recognized at national and international platforms.
                     </p>
                 </div>
 
-                <div class="projects-grid">
-                    <article class="info-tile project-tile">
-                        <div class="project-top">
-                            <span class="tile-meta">Smart Tech & IoT • MyIPO Registered</span>
-                            <span class="badge">Special Award</span>
+                <div class="bento-projects-grid">
+                    <!-- Featured Wide Card -->
+                    <article class="info-tile project-tile bento-featured">
+                        <div class="bento-featured-content">
+                            <div class="project-top">
+                                <span class="tile-meta mono-text">Smart Agriculture &amp; IoT • MyIPO CRLY2026P00446</span>
+                                <span class="badge badge-highlight">Top 5 • Gold &amp; Special Award</span>
+                            </div>
+                            <h3 class="tile-title tile-title-lg">AEROVISION Smart Farming</h3>
+                            <p class="tile-desc">
+                                Co-creator and official MyIPO copyright holder of an intelligent smart agriculture system designed for automated crop environment monitoring and sustainable farming. Won Top 5 (1st Place), Gold Award, and the Special Award at World Youth STEM Invention &amp; Innovation 2026 (WYSII 2026).
+                            </p>
+
+                            <div class="project-logos">
+                                <img src="images/WYSII_logo__black_-removebg-preview (1).png" alt="WYSII 2026" class="project-partner-logo">
+                                <img src="images/MYSO logo (black).png" alt="MYSO" class="project-partner-logo">
+                            </div>
+
+                            <div class="tech-tags">
+                                <span>IoT Systems</span>
+                                <span>Smart Farming</span>
+                                <span>MyIPO Registered</span>
+                                <span>WYSII 2026</span>
+                            </div>
+
+                            <div class="project-card-actions">
+                                <a href="#gallery" class="text-action-link" data-gallery-jump="1">
+                                    View Award &amp; Prototype Photos →
+                                </a>
+                            </div>
                         </div>
-                        <h3 class="tile-title">AEROVISION Smart Farming</h3>
-                        <p class="tile-desc">
-                            Co-creator and copyright holder of a registered smart farming innovation (MyIPO) focusing on intelligent monitoring and sustainable agriculture. Awarded the Special Award at World Youth STEM Invention Innovation 2026 (WYSII 2026).
-                        </p>
-                        <div class="project-logos">
-                            <img src="images/WYSII_logo__black_-removebg-preview (1).png" alt="WYSII 2026 Logo" class="project-partner-logo">
-                            <img src="images/MYSO logo (black).png" alt="MYSO Logo" class="project-partner-logo">
-                        </div>
-                        <div class="tech-tags">
-                            <span>IoT</span>
-                            <span>Smart Farming</span>
-                            <span>MyIPO</span>
-                            <span>WYSII 2026</span>
+
+                        <div class="bento-featured-media">
+                            <img src="images/ledfarming.jpg" alt="AEROVISION Smart Farming LED agriculture prototype" loading="lazy">
+                            <span class="media-caption">AEROVISION Smart Farming Build</span>
                         </div>
                     </article>
 
+                    <!-- Project 2: 3D Bridge Design Innovation -->
                     <article class="info-tile project-tile">
+                        <div class="project-thumb">
+                            <img src="images/3ddesignsolidworks.jpg" alt="SolidWorks 3D Automated Drawbridge CAD Assembly" loading="lazy">
+                        </div>
                         <div class="project-top">
-                            <span class="tile-meta">AI & Automation • SAP Learning</span>
-                            <span class="badge">Agentic AI</span>
+                            <span class="tile-meta mono-text">CAD &amp; Embedded Automation</span>
+                            <span class="badge badge-highlight">1st Place National</span>
                         </div>
-                        <h3 class="tile-title">Joule Studio & n8n Agentic Workflows</h3>
+                        <h3 class="tile-title">Automated 3D Drawbridge &amp; SolidWorks Prototypes</h3>
                         <p class="tile-desc">
-                            Completed SAP Learning's Introducing Joule Studio (Beginner Level), exploring the SAP Business AI Platform, AI agent lifecycles (PRD → Specification → Code → Testing → Deployment), MCP Tools, and n8n workflows.
-                        </p>
-                        <div class="tech-tags">
-                            <span>SAP Business AI</span>
-                            <span>n8n</span>
-                            <span>AI Agents</span>
-                        </div>
-                    </article>
-
-                    <article class="info-tile project-tile">
-                        <div class="project-top">
-                            <span class="tile-meta">CAD & Prototyping</span>
-                            <span class="badge">3D Design</span>
-                        </div>
-                        <h3 class="tile-title">SolidWorks 3D Modeling & Prototypes</h3>
-                        <p class="tile-desc">
-                            Designed 3D models and structural concepts using SolidWorks to support engineering builds, STEM competitions, and physical prototype development.
+                            Engineered a mechanical automated drawbridge inspired by the iconic Terengganu Drawbridge—combining SolidWorks 3D assemblies, AutoCAD layouts, Bambu Lab 3D printing, and ESP32 stepper-motor control. Secured 1st Place at the National 3D Bridge Design Competition (Oct 2025).
                         </p>
                         <div class="tech-tags">
                             <span>SolidWorks</span>
-                            <span>3D Modeling</span>
-                            <span>Prototyping</span>
+                            <span>AutoCAD</span>
+                            <span>ESP32</span>
+                            <span>Stepper Motor</span>
+                            <span>3D Printing</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Joule Studio & n8n -->
+                    <article class="info-tile project-tile">
+                        <div class="project-top">
+                            <span class="tile-meta mono-text">AI &amp; Workflow Automation • SAP Learning</span>
+                            <span class="badge">Agentic AI</span>
+                        </div>
+                        <h3 class="tile-title">Joule Studio &amp; n8n Agentic Workflows</h3>
+                        <p class="tile-desc">
+                            Explored enterprise AI orchestration through SAP Learning's Introducing Joule Studio, covering full AI agent lifecycles (PRD → Specification → Code → Testing → Deployment), MCP Tool integrations, and automated multi-step n8n workflows.
+                        </p>
+                        <div class="tech-tags">
+                            <span>SAP Business AI</span>
+                            <span>Joule Studio</span>
+                            <span>MCP Tools</span>
+                            <span>n8n</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: TERMONOVA -->
+                    <article class="info-tile project-tile">
+                        <div class="project-top">
+                            <span class="tile-meta mono-text">Applied STEM &amp; IP • POLYCC 2025</span>
+                            <span class="badge">IP Carnival</span>
+                        </div>
+                        <h3 class="tile-title">TERMONOVA Student Innovation</h3>
+                        <p class="tile-desc">
+                            Developed and pitched a collaborative student innovation at the National POLYCC Intellectual Property Carnival 2025, validating technical feasibility, prototype design, and intellectual property readiness.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Product Innovation</span>
+                            <span>Technical Feasibility</span>
+                            <span>Intellectual Property</span>
                         </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- === EDUCATIONAL JOURNEY (INTERACTIVE MAP) === -->
+        <!-- === SCENE 5: CAPTIONED VISUAL GALLERY & LIGHTBOX === -->
+        <section id="gallery" class="page-section gallery-section">
+            <div class="section-card">
+                <div class="section-header section-header-split">
+                    <div>
+                        <p class="section-tag">Visual Showcase</p>
+                        <h2 class="section-title">Project &amp; Milestone Gallery</h2>
+                        <p class="section-subtitle">
+                            Snapshots from international competitions, CAD modeling, hardware prototypes, and academic milestones. Click any photo to enlarge.
+                        </p>
+                    </div>
+                    <div class="gallery-toolbar">
+                        <span class="gallery-counter mono-text" id="galleryCounter" aria-live="polite">01 / 10</span>
+                        <button type="button" class="icon-control-btn" id="galleryPlayToggle" aria-label="Pause slideshow" title="Pause / Resume slideshow">
+                            <span id="galleryPlayIcon" aria-hidden="true">❚❚</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="slider" id="gallerySlider" role="region" aria-label="Project photo carousel">
+                    <button type="button" class="slider-arrow prev" id="galleryPrev" aria-label="Previous photo">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+
+                    <div class="slides" id="gallerySlides">
+                        <figure class="slide" data-title="WYSII 2026 Competition Showcase" data-tag="Competition">
+                            <img src="images/beforecompetition.jpg" alt="Team preparation before WYSII 2026 judging" loading="lazy" />
+                            <figcaption class="slide-caption">
+                                <span class="caption-tag">Competition</span>
+                                <span class="caption-text">WYSII 2026 — Exhibition booth &amp; judging preparation</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="slide" data-title="WYSII 2026 Gold & Special Award" data-tag="Award">
+                            <img src="images/award.jpg" alt="Receiving WYSII 2026 Special Award for AEROVISION Smart Farming" loading="lazy" />
+                            <figcaption class="slide-caption">
+                                <span class="caption-tag">Award</span>
+                                <span class="caption-text">WYSII 2026 — Top 5, Gold &amp; Special Award for AEROVISION</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="slide" data-title="SolidWorks 3D Structural Assembly" data-tag="3D CAD">
+                            <img src="images/3ddesignsolidworks.jpg" alt="3D mechanical model created in SolidWorks" loading="lazy" />
+                            <figcaption class="slide-caption">
+                                <span class="caption-tag">3D CAD</span>
+                                <span class="caption-text">SolidWorks 3D mechanical assembly &amp; structural design</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="slide" data-title="Hardware Prototype Testing" data-tag="Prototype">
+                            <img src="images/prototaip.jpg" alt="Physical engineering prototype build and electronics integration" loading="lazy" />
+                            <figcaption class="slide-caption">
+                                <span class="caption-tag">Prototype</span>
+                                <span class="caption-text">Physical prototype assembly &amp; sensor integration</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="slide" data-title="AEROVISION Smart Farming LED Rig" data-tag="Smart IoT">
+                            <img src="images/ledfarming.jpg" alt="LED grow-light smart agriculture prototype" loading="lazy" />
+                            <figcaption class="slide-caption">
+                                <span class="caption-tag">Smart IoT</span>
+                                <span class="caption-text">AEROVISION — Controlled LED smart farming environment</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="slide" data-title="Sustainable Crop Monitoring Setup" data-tag="Smart IoT">
+                            <img src="images/pokok.jpg" alt="Plant growth test under smart farming monitoring" loading="lazy" />
+                            <figcaption class="slide-caption">
+                                <span class="caption-tag">Smart IoT</span>
+                                <span class="caption-text">Live plant monitoring &amp; agricultural trial setup</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="slide" data-title="Automated Drawbridge Scale Model" data-tag="1st Place">
+                            <img src="images/bridge.jpg" alt="3D printed automated drawbridge inspired by Terengganu Drawbridge" loading="lazy" />
+                            <figcaption class="slide-caption">
+                                <span class="caption-tag">1st Place</span>
+                                <span class="caption-text">National 3D Bridge Competition — Automated drawbridge model</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="slide" data-title="Drawbridge Mechanical Span Detail" data-tag="Engineering">
+                            <img src="images/jambatan.jpg" alt="Close-up view of ESP32 automated drawbridge structure" loading="lazy" />
+                            <figcaption class="slide-caption">
+                                <span class="caption-tag">Engineering</span>
+                                <span class="caption-text">ESP32 &amp; stepper-motor actuated bridge span architecture</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="slide" data-title="4.00 CGPA Academic Excellence at KMPk" data-tag="Academic">
+                            <img src="images/4flat.jpg" alt="Celebrating 4.00 CGPA achievement at Kolej Matrikulasi Perak" loading="lazy" />
+                            <figcaption class="slide-caption">
+                                <span class="caption-tag">Academic</span>
+                                <span class="caption-text">4.00 Pointer milestone in Computer Science at KMPk</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="slide" data-title="Peer-Assisted Learning (PAL) Leadership" data-tag="Community">
+                            <img src="images/pal.jpg" alt="Peer-Assisted Learning session at Kolej Matrikulasi Perak" loading="lazy" />
+                            <figcaption class="slide-caption">
+                                <span class="caption-tag">Community</span>
+                                <span class="caption-text">Peer-Assisted Learning (PAL) collaborative study session</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <button type="button" class="slider-arrow next" id="galleryNext" aria-label="Next photo">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+
+                    <div class="navigation-dots" aria-label="Gallery slide indicators"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === SCENE 6A: EDUCATIONAL JOURNEY (INTERACTIVE MAP) === -->
         <section id="journey" class="page-section">
             <div class="section-card">
                 <div class="section-header">
                     <p class="section-tag">The Journey</p>
                     <h2 class="section-title">Educational Journey</h2>
                     <p class="section-subtitle">
-                        Three stops, from Sabak Bernam to Perak and down to Johor Bahru — click any pin to explore my path.
+                        Three milestones across Peninsular Malaysia — from Sabak Bernam to Perak and south to UTM Johor Bahru. Select a stop or map pin to explore.
                     </p>
                 </div>
 
+                <!-- Interactive 3-Stop Stepper Pills -->
+                <div class="journey-stepper" role="tablist" aria-label="Educational journey stops">
+                    <button type="button" class="journey-step-pill active" data-stop="0" role="tab" aria-selected="true">
+                        <span class="step-num mono-text">01</span>
+                        <span class="step-name">SMK Ungku Aziz</span>
+                    </button>
+                    <button type="button" class="journey-step-pill" data-stop="1" role="tab" aria-selected="false">
+                        <span class="step-num mono-text">02</span>
+                        <span class="step-name">KMPk (4.00)</span>
+                    </button>
+                    <button type="button" class="journey-step-pill" data-stop="2" role="tab" aria-selected="false">
+                        <span class="step-num mono-text">03</span>
+                        <span class="step-name">UTM Johor Bahru</span>
+                    </button>
+                </div>
+
                 <div class="journey-wrapper">
-                    <!-- Sebelah Kiri: Info Sekolah / Bab -->
                     <div class="journey-info">
                         <div class="journey-counter">
-                            <span id="journeyKm">0</span> km travelled
+                            <span id="journeyKm" class="mono-text">0</span> km travelled across Malaysia
                         </div>
 
-                        <div class="journey-card">
+                        <div class="journey-card" aria-live="polite">
                             <p class="journey-type" id="jType">Secondary School • Sabak Bernam, Selangor</p>
-                            <div class="journey-year" id="jYear">2020 – 2024</div>
-                            <h3 class="journey-school" id="jSchool">SMK Ungku Aziz</h3>
+                            <div class="journey-year mono-text" id="jYear">2020 – 2024</div>
+                            <h3 class="journey-school" id="jSchool">Sekolah Menengah Kebangsaan Ungku Aziz</h3>
                             <p class="journey-desc" id="jDesc">
-                                Completed secondary education at Sekolah Menengah Kebangsaan Ungku Aziz, building strong academic discipline and early interest in STEM and technology.
+                                Completed secondary education at SMK Ungku Aziz, building strong academic discipline and an early passion for STEM innovation and computing.
                             </p>
                             <ul class="journey-points" id="jPoints">
                                 <li>Sabak Bernam, Selangor</li>
@@ -483,71 +483,269 @@
                             </ul>
                             <div class="journey-link-wrap" id="jLinkWrap">
                                 <a href="https://ms.wikipedia.org/wiki/Sekolah_Menengah_Kebangsaan_Ungku_Aziz" target="_blank" rel="noopener noreferrer" class="btn btn-outline journey-link-btn" id="jLink">
-                                    View Info →
+                                    Wikipedia Info →
                                 </a>
                             </div>
                         </div>
 
-                        <!-- Butang Navigasi Step -->
                         <div class="journey-controls">
-                            <button type="button" class="btn btn-outline journey-btn" id="prevStop">← Prev</button>
+                            <button type="button" class="btn btn-outline journey-btn" id="prevStop">← Previous</button>
                             <button type="button" class="btn btn-primary journey-btn" id="nextStop">Next Stop →</button>
                         </div>
                     </div>
 
-                    <!-- Sebelah Kanan: Peta SVG Semenanjung Malaysia (Ringkas) -->
                     <div class="journey-map-box">
-                        <div id="malaysiaMap" class="leaflet-journey-map">
-                            <defs>
-                                <pattern id="mapGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-                                    <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(230,199,200,0.08)" stroke-width="1"/>
-                                </pattern>
-                            </defs>
-                            <rect width="420" height="320" fill="url(#mapGrid)" rx="18"/>
-
-                            <!-- Garisan Laluan Putus-putus -->
-                            <path
-                                d="M 145 145 Q 150 95 160 72 M 160 72 Q 210 175 280 250"
-                                fill="none"
-                                stroke="rgba(230, 199, 200, 0.45)"
-                                stroke-width="2.5"
-                                stroke-dasharray="7 7"
-                            />
-
-                            <!-- Pin 1: SMK Ungku Aziz (Sabak Bernam, Selangor) -->
-                            <g class="map-pin active" data-index="0" transform="translate(145, 145)">
-                                <circle r="15" class="pin-pulse"/>
-                                <circle r="7" class="pin-dot"/>
-                                <text x="-14" y="5" text-anchor="end" class="pin-label">SMK Ungku Aziz</text>
-                            </g>
-
-                            <!-- Pin 2: Kolej Matrikulasi Perak (Gopeng, Perak) -->
-                            <g class="map-pin" data-index="1" transform="translate(160, 72)">
-                                <circle r="15" class="pin-pulse"/>
-                                <circle r="7" class="pin-dot"/>
-                                <text x="16" y="4" text-anchor="start" class="pin-label">KMPk (Perak)</text>
-                            </g>
-
-                            <!-- Pin 3: UTM Johor Bahru -->
-                            <g class="map-pin" data-index="2" transform="translate(280, 250)">
-                                <circle r="15" class="pin-pulse"/>
-                                <circle r="7" class="pin-dot"/>
-                                <text x="-14" y="4" text-anchor="end" class="pin-label">UTM Johor Bahru</text>
-                            </g>
-                        </div>
+                        <div id="malaysiaMap" class="leaflet-journey-map" aria-label="Interactive map of educational stops in Malaysia"></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- === REFLECTION === -->
+        <!-- === SCENE 6B: NEWS & HIGHLIGHTS (SCANNABLE 2x2 GRID) === -->
+        <section id="news" class="page-section">
+            <div class="section-card">
+                <div class="section-header">
+                    <p class="section-tag">Latest Updates</p>
+                    <h2 class="section-title">News &amp; Highlights</h2>
+                    <p class="section-subtitle">
+                        Recent industry talks, AI certifications, community features, and competition milestones.
+                    </p>
+                </div>
+
+                <div class="news-grid">
+                    <article class="info-tile">
+                        <div class="project-top">
+                            <span class="tile-meta mono-text">Dec 2026 • Industry Talk</span>
+                            <span class="badge">Data Eng</span>
+                        </div>
+                        <h3 class="tile-title">ORTECH Industry Talk — SCST1133</h3>
+                        <p class="tile-desc">
+                            Attended an industry sharing session on Data Engineering Ecosystem with Muhammad Haziq Norazmi (Manager of Analytics Engineering, OR Technologies Sdn Bhd), exploring real-world project scope and modern analytics workflows.
+                        </p>
+                    </article>
+
+                    <article class="info-tile">
+                        <div class="project-top">
+                            <span class="tile-meta mono-text">Dec 2026 • Community &amp; Media</span>
+                            <span class="badge">Feature</span>
+                        </div>
+                        <h3 class="tile-title">JSK Promotional Video — KMPk</h3>
+                        <p class="tile-desc">
+                            Featured in an official promotional video sharing student life and academic growth in Jurusan Sains Komputer (JSK) at Kolej Matrikulasi Perak to inspire incoming computing students.
+                        </p>
+                    </article>
+
+                    <article class="info-tile">
+                        <div class="project-top">
+                            <span class="tile-meta mono-text">Nov 2026 • AI Certification</span>
+                            <span class="badge">SAP AI</span>
+                        </div>
+                        <h3 class="tile-title">SAP Learning: Introducing Joule Studio</h3>
+                        <p class="tile-desc">
+                            Completed the SAP Business AI Platform course covering AI agent lifecycles, Model Context Protocol (MCP) tools, and end-to-end agentic automation with n8n.
+                        </p>
+                    </article>
+
+                    <article class="info-tile">
+                        <div class="project-top">
+                            <span class="tile-meta mono-text">2026 • Award &amp; Copyright</span>
+                            <span class="badge badge-highlight">Gold &amp; MyIPO</span>
+                        </div>
+                        <h3 class="tile-title">WYSII 2026 Special Award &amp; MyIPO Registration</h3>
+                        <p class="tile-desc">
+                            Honored with Top 5 (1st Place), Gold Award, and Special Award at World Youth STEM Invention &amp; Innovation 2026 as co-creator of the MyIPO-registered AEROVISION Smart Farming system.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- === SCENE 7: FILTERABLE UTM COURSEWORK === -->
+        <section id="coursework" class="page-section">
+            <div class="section-card">
+                <div class="section-header section-header-split">
+                    <div>
+                        <p class="section-tag">Academic Foundation</p>
+                        <h2 class="section-title">UTM Coursework &amp; Modules</h2>
+                        <p class="section-subtitle">
+                            Semester 1 (2026/2027) modules at the Faculty of Computing, Universiti Teknologi Malaysia.
+                        </p>
+                    </div>
+
+                    <div class="filter-pills" role="tablist" aria-label="Filter coursework by category">
+                        <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All (7)</button>
+                        <button type="button" class="filter-pill" data-filter="data-cloud" role="tab" aria-selected="false">Data &amp; Cloud (2)</button>
+                        <button type="button" class="filter-pill" data-filter="core-cs" role="tab" aria-selected="false">Core CS (3)</button>
+                        <button type="button" class="filter-pill" data-filter="general" role="tab" aria-selected="false">Language &amp; General (2)</button>
+                    </div>
+                </div>
+
+                <div class="coursework-grid" id="courseworkGrid">
+                    <article class="info-tile course-tile" data-category="data-cloud">
+                        <div class="project-top">
+                            <span class="tile-meta mono-text">SCST1133-02</span>
+                            <span class="badge badge-highlight">Data Eng</span>
+                        </div>
+                        <h3 class="tile-title">Data Engineering Ecosystem</h3>
+                        <p class="tile-desc">
+                            Ekosistem Kejuruteraan Data — explores data pipelines, analytics engineering workflows, industry data stacks, and modern data platforms.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Data Engineering</span>
+                            <span>Pipelines</span>
+                            <span>Analytics</span>
+                        </div>
+                        <div class="module-actions">
+                            <a href="https://elearning.utm.my/26271/course/view.php?id=14628" target="_blank" rel="noopener noreferrer" class="ghost-portal-link" title="Requires UTM student/staff login">
+                                <span>UTM e-Learning Portal</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="info-tile course-tile" data-category="data-cloud">
+                        <div class="project-top">
+                            <span class="tile-meta mono-text">SCST1053-02</span>
+                            <span class="badge">Cloud</span>
+                        </div>
+                        <h3 class="tile-title">Introduction to Cloud Computing</h3>
+                        <p class="tile-desc">
+                            Pengenalan kepada Pengkomputeran Awan — introduces cloud architecture, deployment models, scalable AWS services, and foundational cloud operations.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Cloud Computing</span>
+                            <span>AWS</span>
+                            <span>Architecture</span>
+                        </div>
+                        <div class="module-actions">
+                            <a href="https://elearning.utm.my/26271/course/view.php?id=14406" target="_blank" rel="noopener noreferrer" class="ghost-portal-link" title="Requires UTM student/staff login">
+                                <span>UTM e-Learning Portal</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="info-tile course-tile" data-category="core-cs">
+                        <div class="project-top">
+                            <span class="tile-meta mono-text">SCSE1013-06</span>
+                            <span class="badge">Core CS</span>
+                        </div>
+                        <h3 class="tile-title">Fundamental Programming Concepts</h3>
+                        <p class="tile-desc">
+                            Konsep Asas Pengaturcaraan — builds core programming logic, control structures, modular functions, arrays, and structured algorithmic problem-solving.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Programming</span>
+                            <span>Algorithms</span>
+                            <span>Problem Solving</span>
+                        </div>
+                        <div class="module-actions">
+                            <a href="https://elearning.utm.my/26271/course/view.php?id=13858" target="_blank" rel="noopener noreferrer" class="ghost-portal-link" title="Requires UTM student/staff login">
+                                <span>UTM e-Learning Portal</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="info-tile course-tile" data-category="core-cs">
+                        <div class="project-top">
+                            <span class="tile-meta mono-text">SCSC1013-03</span>
+                            <span class="badge">Core CS</span>
+                        </div>
+                        <h3 class="tile-title">Computer System and Organization</h3>
+                        <p class="tile-desc">
+                            Sistem dan Organisasi Komputer — explores hardware architecture, digital logic circuits, memory hierarchies, and instruction execution cycles.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Architecture</span>
+                            <span>Digital Logic</span>
+                            <span>Systems</span>
+                        </div>
+                        <div class="module-actions">
+                            <a href="https://elearning.utm.my/26271/course/view.php?id=13894" target="_blank" rel="noopener noreferrer" class="ghost-portal-link" title="Requires UTM student/staff login">
+                                <span>UTM e-Learning Portal</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="info-tile course-tile" data-category="core-cs">
+                        <div class="project-top">
+                            <span class="tile-meta mono-text">SCSS1013-04</span>
+                            <span class="badge">Core CS</span>
+                        </div>
+                        <h3 class="tile-title">Discrete Structure</h3>
+                        <p class="tile-desc">
+                            Struktur Diskret — covers formal logic, set theory, relations, functions, combinatorics, and graph theory foundations for computer science.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Formal Logic</span>
+                            <span>Graph Theory</span>
+                            <span>Discrete Math</span>
+                        </div>
+                        <div class="module-actions">
+                            <a href="https://elearning.utm.my/26271/course/view.php?id=13908" target="_blank" rel="noopener noreferrer" class="ghost-portal-link" title="Requires UTM student/staff login">
+                                <span>UTM e-Learning Portal</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="info-tile course-tile" data-category="general">
+                        <div class="project-top">
+                            <span class="tile-meta mono-text">UHLB1112-33</span>
+                            <span class="badge">Language</span>
+                        </div>
+                        <h3 class="tile-title">English Communication Skills</h3>
+                        <p class="tile-desc">
+                            Kemahiran Komunikasi Bahasa Inggeris — develops technical presentation delivery, academic writing clarity, and professional communication.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Communication</span>
+                            <span>Technical Writing</span>
+                            <span>Presentation</span>
+                        </div>
+                        <div class="module-actions">
+                            <a href="https://elearning.utm.my/26271/course/view.php?id=5902" target="_blank" rel="noopener noreferrer" class="ghost-portal-link" title="Requires UTM student/staff login">
+                                <span>UTM e-Learning Portal</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="info-tile course-tile" data-category="general">
+                        <div class="project-top">
+                            <span class="tile-meta mono-text">ULRS1122-22</span>
+                            <span class="badge">General</span>
+                        </div>
+                        <h3 class="tile-title">Malaysian Nation-State Aspiration</h3>
+                        <p class="tile-desc">
+                            Aspirasi Negara Bangsa — focuses on nation-building, civic values, professional ethics, and societal leadership in Malaysia.
+                        </p>
+                        <div class="tech-tags">
+                            <span>Civic Values</span>
+                            <span>Ethics</span>
+                            <span>Leadership</span>
+                        </div>
+                        <div class="module-actions">
+                            <a href="https://elearning.utm.my/26271/course/view.php?id=12582" target="_blank" rel="noopener noreferrer" class="ghost-portal-link" title="Requires UTM student/staff login">
+                                <span>UTM e-Learning Portal</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- === SCENE 8A: REFLECTION === -->
         <section id="reflection" class="page-section">
             <div class="section-card">
                 <div class="section-header">
                     <p class="section-tag">Growth &amp; Mindset</p>
                     <h2 class="section-title">Reflection</h2>
                     <p class="section-subtitle">
-                        Key takeaways from my journey as a Computer Science student at Universiti Teknologi Malaysia.
+                        Guiding principles shaped by hands-on software builds, STEM competitions, and Computer Science studies at UTM.
                     </p>
                 </div>
 
@@ -557,79 +755,122 @@
                         iterating consistently, and turning complex information into actionable solutions.”
                     </blockquote>
                     <p class="tile-desc">
-                        Through hands-on coding, teamwork, and STEM initiatives, I have learned to balance technical
-                        depth with clear communication—focusing on continuous improvement with every project I ship.
+                        Through collaborative engineering prototypes, IP development, and data coursework, I have learned to pair technical rigor with clear storytelling—focusing on measurable real-world impact with every project I ship.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- === CONTACT === -->
+        <!-- === SCENE 8B: DIRECT CONTACT HUB === -->
         <section id="contact" class="page-section">
             <div class="section-card">
                 <div class="section-header">
                     <p class="section-tag">Get In Touch</p>
-                    <h2 class="section-title">Contact</h2>
+                    <h2 class="section-title">Let's Connect &amp; Collaborate</h2>
                     <p class="section-subtitle">
-                        Open to internships, data &amp; software collaborations, and tech opportunities.
+                        Open to data engineering &amp; software internships, research projects, and STEM innovation collaborations.
                     </p>
                 </div>
 
-                <div class="contact-icons">
-                    <a
-                        href="https://www.linkedin.com/in/muhammad-azri-224b6241a/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="social-icon-btn"
-                        aria-label="LinkedIn"
-                        title="LinkedIn"
-                    >
-                        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
-                            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
-                        </svg>
-                    </a>
+                <div class="contact-layout">
+                    <div class="contact-details">
+                        <a
+                            href="https://www.linkedin.com/in/muhammad-azri-224b6241a/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="contact-channel-card"
+                        >
+                            <span class="channel-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                    <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                                </svg>
+                            </span>
+                            <div class="channel-text">
+                                <span class="channel-label">LinkedIn • Primary Contact</span>
+                                <span class="contact-value">Muhammad Azri ↗</span>
+                            </div>
+                        </a>
+
+                        <a
+                            href="https://github.com/azridalimi"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="contact-channel-card"
+                        >
+                            <span class="channel-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+                                </svg>
+                            </span>
+                            <div class="channel-text">
+                                <span class="channel-label">GitHub • Code &amp; Repositories</span>
+                                <span class="contact-value">github.com/azridalimi ↗</span>
+                            </div>
+                        </a>
+
+                        <div class="contact-channel-card static-card">
+                            <span class="channel-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </span>
+                            <div class="channel-text">
+                                <span class="channel-label">Campus &amp; Location</span>
+                                <span class="contact-value">UTM Johor Bahru, Johor, Malaysia</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" id="quickConnectForm" novalidate>
+                        <p class="form-intro">Draft a quick intro message — copy it in one click to connect with me on LinkedIn.</p>
+                        <div class="form-row">
+                            <div class="field-group">
+                                <label for="senderName">Your Name</label>
+                                <input type="text" id="senderName" name="senderName" placeholder="e.g. Aina Rahman" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="senderOrg">Organization / Role</label>
+                                <input type="text" id="senderOrg" name="senderOrg" placeholder="e.g. Data Team, Tech Corp">
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label for="senderMessage">Message</label>
+                            <textarea id="senderMessage" name="senderMessage" rows="4" placeholder="Hi Azri, I came across your e-Portfolio and would love to connect regarding..." required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Copy Note &amp; Open LinkedIn ↗</button>
+                            <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
+                        </div>
+                    </form>
                 </div>
             </div>
         </section>
     </main>
 
+    <!-- === LIGHTBOX MODAL FOR GALLERY PHOTOS === -->
+    <div class="lightbox-modal" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close enlarged photo">&times;</button>
+        <div class="lightbox-inner">
+            <img src="" alt="" id="lightboxImg">
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+        </div>
+    </div>
+
     <!-- === FOOTER === -->
     <footer class="site-footer">
         <div class="footer-card">
-            <p class="footer-copy">&copy; 2026 Muhammad Azri. All rights reserved.</p>
+            <p class="footer-copy">&copy; 2026 Muhammad Azri • Universiti Teknologi Malaysia (UTM)</p>
             <div class="footer-links">
-                <a href="#about">About Me</a>
-                <a href="#news">News</a>
+                <a href="#about">About</a>
                 <a href="#projects">Projects</a>
-                <a href="#reflection">Reflection</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#journey">Journey</a>
+                <a href="#news">Highlights</a>
+                <a href="#coursework">Coursework</a>
                 <a href="#contact">Contact</a>
             </div>
         </div>
     </footer>
-
-    <script>
-        function toggleMenu() {
-            const navLinks = document.getElementById("navMenu");
-            const hamburgerBtn = document.getElementById("hamburgerBtn");
-            if (!navLinks) return;
-
-            const isOpen = navLinks.classList.toggle("active");
-            if (hamburgerBtn) {
-                hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
-            }
-        }
-
-        document.addEventListener("DOMContentLoaded", () => {
-            const navLinks = document.getElementById("navMenu");
-            const hamburgerBtn = document.getElementById("hamburgerBtn");
-
-            document.querySelectorAll("#navMenu a").forEach((link) => {
-                link.addEventListener("click", () => {
-                    navLinks?.classList.remove("active");
-                    hamburgerBtn?.setAttribute("aria-expanded", "false");
-                });
-            });
-        });
-    </script>
 </body>
 </html>
