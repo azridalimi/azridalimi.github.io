@@ -5,14 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 19 Dec 2026, 15:35 (MYT) |
-| **Total commits** | 118 |
-| **Active days** | 8 |
+| **Last update** | 21 Dec 2026, 02:26 (MYT) |
+| **Total commits** | 120 |
+| **Active days** | 9 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
+| Mon, 21 Dec 2026 | 2 | 🧱 Content / Layout (2) |
 | Sat, 19 Dec 2026 | 4 | 🧱 Content / Layout (4) |
 | Mon, 14 Dec 2026 | 10 | 🎨 Styling (4), 🧱 Content / Layout (6) |
 | Sun, 13 Dec 2026 | 21 | 🎨 Styling (5), 🧱 Content / Layout (15), 🗑️ Cleanup (1) |
@@ -23,6 +24,13 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | Tue, 20 Oct 2026 | 19 | 📝 Docs (2), 🧱 Content / Layout (9), 🖼️ Assets (6), 🎨 Styling (1), 🗑️ Cleanup (1) |
 
 ## 🕒 Full timeline (newest first)
+
+### Monday, 21 December 2026
+
+| Time | Type | Change | Commit |
+|---|---|---|---|
+| 02:26 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`315b3bf`](https://github.com/azridalimi/azridalimi.github.io/commit/315b3bf087db84e91fa659fc4ea2339c83dffb5f) |
+| 02:25 | 🧱 Content / Layout | feat: enhance portfolio layout with responsive navigation and metadata updates | [`c7f56c4`](https://github.com/azridalimi/azridalimi.github.io/commit/c7f56c426eb3e9ee804cbcddada5d0c95d532f1f) |
 
 ### Saturday, 19 December 2026
 
