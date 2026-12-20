@@ -8,11 +8,35 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     1. MOBILE NAVIGATION & ACTIVE SECTION SCROLL-SPY
+     1. MOBILE NAVIGATION, READING PROGRESS & SCROLL-SPY
      ========================================================= */
   const navMenu = document.getElementById("navMenu");
   const hamburgerBtn = document.getElementById("hamburgerBtn");
   const navLinks = document.querySelectorAll(".nav-link");
+  const bottomNavItems = document.querySelectorAll(".bottom-nav-item");
+  const readingBar = document.getElementById("readingProgressBar");
+
+  // Smooth top reading progress bar
+  if (readingBar) {
+    let scrollTicking = false;
+    const updateReadingProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0;
+      readingBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      scrollTicking = false;
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollTicking) {
+          requestAnimationFrame(updateReadingProgress);
+          scrollTicking = true;
+        }
+      },
+      { passive: true }
+    );
+    updateReadingProgress();
+  }
 
   function closeMobileMenu() {
     if (!navMenu || !hamburgerBtn) return;
@@ -50,6 +74,9 @@ document.addEventListener("DOMContentLoaded", () => {
             navLinks.forEach((link) => {
               link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
             });
+            bottomNavItems.forEach((item) => {
+              item.classList.toggle("active", item.dataset.section === id);
+            });
           }
         });
       },
@@ -60,11 +87,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     2. IDLE-AWARE CURSOR ORBIT TRAIL
+     2. IDLE-AWARE CURSOR ORBIT TRAIL + ON/OFF TOGGLE
      ========================================================= */
   const pathEl = document.querySelector(".orbit-trail-path");
   const tipEl = document.querySelector(".orbit-pointer-tip");
+  const cursorToggleBtn = document.getElementById("cursorToggleBtn");
   const supportsHover = !window.matchMedia("(hover: none)").matches;
+  let cursorTrailEnabled = true;
+
+  cursorToggleBtn?.addEventListener("click", () => {
+    cursorTrailEnabled = !cursorTrailEnabled;
+    document.body.classList.toggle("cursor-disabled", !cursorTrailEnabled);
+    cursorToggleBtn.setAttribute("aria-pressed", String(cursorTrailEnabled));
+  });
 
   if (pathEl && tipEl && supportsHover && !prefersReducedMotion) {
     const trailLength = 24;
@@ -80,6 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     window.addEventListener("pointermove", (e) => {
+      if (!cursorTrailEnabled) return;
       pointerActive = true;
       tipEl.style.opacity = "1";
       tipEl.style.left = `${e.clientX}px`;
@@ -231,6 +267,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     prevBtn?.addEventListener("click", () => goToSlide(currentIndex - 1));
     nextBtn?.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+    // Mobile touch-swipe support for gallery carousel
+    let touchStartX = 0;
+    let touchStartY = 0;
+    gallerySlider?.addEventListener(
+      "touchstart",
+      (e) => {
+        if (!e.touches.length) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+
+    gallerySlider?.addEventListener(
+      "touchend",
+      (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          goToSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+      },
+      { passive: true }
+    );
 
     playToggleBtn?.addEventListener("click", () => {
       isUserPaused = !isUserPaused;
@@ -387,6 +449,18 @@ document.addEventListener("DOMContentLoaded", () => {
         marker.on("click", () => renderJourney(i, true));
         markers.push(marker);
       });
+
+      // Keep Leaflet map tiles aligned after mobile/tablet viewport resizes
+      let mapResizeTimer = null;
+      window.addEventListener(
+        "resize",
+        () => {
+          clearTimeout(mapResizeTimer);
+          mapResizeTimer = setTimeout(() => map?.invalidateSize(), 180);
+        },
+        { passive: true }
+      );
+      setTimeout(() => map?.invalidateSize(), 400);
     }
 
     function animateKmCounter(targetKm) {
@@ -554,4 +628,229 @@ document.addEventListener("DOMContentLoaded", () => {
       window.open("https://www.linkedin.com/in/muhammad-azri-224b6241a/", "_blank", "noopener,noreferrer");
     }, 450);
   });
+
+  /* =========================================================
+     7. HERO TYPEWRITER SUBTITLE
+     ========================================================= */
+  const typewriterEl = document.getElementById("heroTypewriter");
+  if (typewriterEl && !prefersReducedMotion) {
+    const roles = [
+      "Aspiring Data Engineer",
+      "Computer Science Student @ UTM",
+      "MyIPO STEM Innovator",
+      "Agentic AI & Automation Builder"
+    ];
+    let roleIdx = 0;
+    let charIdx = roles[0].length;
+    let isDeleting = true;
+
+    function tickTypewriter() {
+      const currentRole = roles[roleIdx];
+      if (isDeleting) {
+        charIdx -= 1;
+        typewriterEl.textContent = currentRole.slice(0, charIdx);
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          setTimeout(tickTypewriter, 320);
+          return;
+        }
+        setTimeout(tickTypewriter, 38);
+      } else {
+        charIdx += 1;
+        typewriterEl.textContent = currentRole.slice(0, charIdx);
+        if (charIdx === currentRole.length) {
+          isDeleting = true;
+          setTimeout(tickTypewriter, 2100);
+          return;
+        }
+        setTimeout(tickTypewriter, 68);
+      }
+    }
+
+    setTimeout(tickTypewriter, 2000);
+  }
+
+  /* =========================================================
+     8. INTERACTIVE 3D-TILT UTM ID BADGE CARD
+     ========================================================= */
+  const tiltCard = document.getElementById("heroTiltCard");
+  if (tiltCard && supportsHover && !prefersReducedMotion) {
+    const glareEl = tiltCard.querySelector(".id-badge-glare");
+
+    tiltCard.addEventListener("pointermove", (e) => {
+      const rect = tiltCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const rotateY = (x - 0.5) * 20;
+      const rotateX = (0.5 - y) * 18;
+
+      tiltCard.style.transform = `rotateX(${rotateX.toFixed(1)}deg) rotateY(${rotateY.toFixed(1)}deg) translateY(-4px)`;
+      if (glareEl) {
+        glareEl.style.background = `radial-gradient(circle at ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%, rgba(255, 240, 242, 0.34), transparent 60%)`;
+      }
+    });
+
+    tiltCard.addEventListener("pointerleave", () => {
+      tiltCard.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0px)";
+      if (glareEl) {
+        glareEl.style.background = "radial-gradient(circle at 50% 0%, rgba(255, 240, 242, 0.22), transparent 62%)";
+      }
+    });
+  }
+
+  /* =========================================================
+     9. LOGO MARQUEE PAUSE/PLAY TOGGLE
+     ========================================================= */
+  const logoMarquee = document.getElementById("logoMarquee");
+  const marqueeToggleBtn = document.getElementById("marqueeToggleBtn");
+  const marqueeToggleText = document.getElementById("marqueeToggleText");
+
+  marqueeToggleBtn?.addEventListener("click", () => {
+    if (!logoMarquee) return;
+    const isPaused = logoMarquee.classList.toggle("is-paused");
+    marqueeToggleBtn.setAttribute("aria-pressed", String(isPaused));
+    marqueeToggleBtn.setAttribute("aria-label", isPaused ? "Resume logo marquee" : "Pause logo marquee");
+    if (marqueeToggleText) {
+      marqueeToggleText.textContent = isPaused ? "Play" : "Pause";
+    }
+  });
+
+  /* =========================================================
+     10. ANIMATED METRIC COUNT-UPS & SECTION SCROLL REVEALS
+     ========================================================= */
+  const countUpNodes = document.querySelectorAll("[data-count-target]");
+  if ("IntersectionObserver" in window && countUpNodes.length && !prefersReducedMotion) {
+    const countObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseFloat(el.dataset.countTarget || "0");
+          const decimals = parseInt(el.dataset.countDecimals || "0", 10);
+          const suffix = el.dataset.countSuffix || "";
+          const duration = 900;
+          const start = performance.now();
+
+          function step(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = (target * eased).toFixed(decimals);
+            el.textContent = `${current}${suffix}`;
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            }
+          }
+
+          requestAnimationFrame(step);
+          obs.unobserve(el);
+        });
+      },
+      { threshold: 0.4 }
+    );
+
+    countUpNodes.forEach((node) => countObserver.observe(node));
+  }
+
+  const revealTargets = document.querySelectorAll(".section-card");
+  if ("IntersectionObserver" in window && revealTargets.length && !prefersReducedMotion) {
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    revealTargets.forEach((card) => {
+      card.classList.add("reveal-on-scroll");
+      revealObserver.observe(card);
+    });
+  }
+
+  /* =========================================================
+     11. SUBTLE DATA-NODE CONSTELLATION CANVAS BACKGROUND
+     ========================================================= */
+  const bgCanvas = document.getElementById("techBgCanvas");
+  if (bgCanvas && !prefersReducedMotion) {
+    const ctx = bgCanvas.getContext("2d");
+    if (ctx) {
+      let width = 0;
+      let height = 0;
+      const nodeCount = window.innerWidth < 768 ? 18 : 34;
+      const nodes = [];
+      let canvasRafId = null;
+
+      function resizeCanvas() {
+        width = bgCanvas.width = window.innerWidth;
+        height = bgCanvas.height = window.innerHeight;
+      }
+
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+
+      for (let i = 0; i < nodeCount; i++) {
+        nodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 0.9
+        });
+      }
+
+      function drawConstellation() {
+        if (document.hidden) {
+          canvasRafId = null;
+          return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 170, 176, 0.55)";
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 145) {
+              const alpha = (1 - dist / 145) * 0.16;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(244, 67, 80, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            }
+          }
+        }
+
+        canvasRafId = requestAnimationFrame(drawConstellation);
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && canvasRafId === null) {
+          drawConstellation();
+        }
+      });
+
+      drawConstellation();
+    }
+  }
 });
