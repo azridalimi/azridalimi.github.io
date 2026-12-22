@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 21 Dec 2026, 02:26 (MYT) |
-| **Total commits** | 120 |
+| **Last update** | 21 Dec 2026, 03:32 (MYT) |
+| **Total commits** | 123 |
 | **Active days** | 9 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Mon, 21 Dec 2026 | 2 | 🧱 Content / Layout (2) |
+| Mon, 21 Dec 2026 | 5 | 🧱 Content / Layout (5) |
 | Sat, 19 Dec 2026 | 4 | 🧱 Content / Layout (4) |
 | Mon, 14 Dec 2026 | 10 | 🎨 Styling (4), 🧱 Content / Layout (6) |
 | Sun, 13 Dec 2026 | 21 | 🎨 Styling (5), 🧱 Content / Layout (15), 🗑️ Cleanup (1) |
@@ -29,6 +29,9 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 03:32 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`e114303`](https://github.com/azridalimi/azridalimi.github.io/commit/e11430305c52f9b56e4962adf8d389b420e15b80) |
+| 03:25 | 🧱 Content / Layout | refactor: clean up duplicate HTML tags and formatting in navigation and hero sections | [`4cdbe14`](https://github.com/azridalimi/azridalimi.github.io/commit/4cdbe148520a4cfad6ebe0391333b09e9886fdb6) |
+| 02:58 | 🧱 Content / Layout | feat: add interactive cursor toggle, typewriter effect, and background canvas to portfolio UI | [`e6583b3`](https://github.com/azridalimi/azridalimi.github.io/commit/e6583b3a519fa04b6d520494ede5ca02c7f37dc2) |
 | 02:26 | 🧱 Content / Layout | Merge branch 'main' of https://github.com/azridalimi/eportfolio-azridalimi | [`315b3bf`](https://github.com/azridalimi/azridalimi.github.io/commit/315b3bf087db84e91fa659fc4ea2339c83dffb5f) |
 | 02:25 | 🧱 Content / Layout | feat: enhance portfolio layout with responsive navigation and metadata updates | [`c7f56c4`](https://github.com/azridalimi/azridalimi.github.io/commit/c7f56c426eb3e9ee804cbcddada5d0c95d532f1f) |
 
