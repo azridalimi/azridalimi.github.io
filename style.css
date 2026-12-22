@@ -1,7 +1,7 @@
 /* === DESIGN TOKENS & RESET === */
 :root {
-  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-main: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
   --bg-deep: #120305;
@@ -15,7 +15,7 @@
   --text-body: #f3e5e6;
   --text-muted: #d9bfc0;
 
-  --glass-nav: rgba(24, 5, 8, 0.78);
+  --glass-nav: rgba(255, 255, 255, 0.76);
   --glass-section: rgba(24, 5, 8, 0.52);
   --glass-tile: rgba(255, 255, 255, 0.045);
   --glass-tile-hover: rgba(230, 199, 200, 0.09);
@@ -209,7 +209,7 @@ body.orbit-hover .orbit-pointer-tip {
     0 0 42px rgba(210, 60, 72, 0.7);
 }
 
-/* === SCENE 1: FLOATING SMOKED-GLASS NAVBAR === */
+/* === SCENE 1: FLOATING FROSTED WHITE-GLASS NAVBAR === */
 .site-header {
   position: fixed;
   top: 16px;
@@ -224,15 +224,15 @@ body.orbit-hover .orbit-pointer-tip {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 9px 14px 9px 12px;
+  padding: 9px 14px 9px 16px;
   background: var(--glass-nav);
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 14px 36px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
   transition: background-color var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
@@ -253,30 +253,29 @@ body.orbit-hover .orbit-pointer-tip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 248, 248, 0.94);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  padding: 2px 6px;
+  background: transparent;
+  box-shadow: none;
 }
 
 .brand-logo {
-  height: 28px;
+  height: 30px;
   width: auto;
-  max-width: 140px;
+  max-width: 145px;
   object-fit: contain;
   display: block;
 }
 
 .brand-name {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.05rem;
-  color: var(--text-primary);
+  color: var(--maroon-dark);
   letter-spacing: -0.02em;
 }
 
 .brand-dot {
-  color: var(--blush);
+  color: var(--maroon-utm);
 }
 
 .hamburger-btn {
@@ -286,15 +285,15 @@ body.orbit-hover .orbit-pointer-tip {
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  border: 1px solid var(--border-strong);
-  background: rgba(230, 199, 200, 0.12);
-  color: var(--text-primary);
+  border: 1px solid rgba(73, 1, 1, 0.25);
+  background: rgba(73, 1, 1, 0.08);
+  color: var(--maroon-dark);
   cursor: pointer;
   transition: background-color var(--transition-fast);
 }
 
 .hamburger-btn:hover {
-  background: rgba(230, 199, 200, 0.22);
+  background: rgba(73, 1, 1, 0.16);
 }
 
 .nav-links {
@@ -311,7 +310,7 @@ body.orbit-hover .orbit-pointer-tip {
   min-height: 38px;
   padding: 7px 12px;
   border-radius: var(--radius-pill);
-  color: var(--text-body);
+  color: var(--maroon-dark);
   text-decoration: none;
   font-size: 0.86rem;
   font-weight: 500;
@@ -332,9 +331,9 @@ body.orbit-hover .orbit-pointer-tip {
   min-height: 36px;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-body);
+  border: 1px solid rgba(73, 1, 1, 0.22);
+  background: rgba(73, 1, 1, 0.06);
+  color: var(--maroon-dark);
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
@@ -343,8 +342,8 @@ body.orbit-hover .orbit-pointer-tip {
 }
 
 .cursor-toggle-btn:hover {
-  border-color: var(--border-strong);
-  background: rgba(230, 199, 200, 0.14);
+  border-color: rgba(73, 1, 1, 0.4);
+  background: rgba(73, 1, 1, 0.12);
 }
 
 .cursor-toggle-dot {
@@ -367,27 +366,27 @@ body.cursor-disabled .orbit-pointer-tip {
 }
 
 .nav-link:hover {
-  color: var(--text-primary);
-  background: rgba(230, 199, 200, 0.13);
+  color: var(--maroon-utm);
+  background: rgba(73, 1, 1, 0.08);
 }
 
 .nav-link.active {
-  color: var(--text-primary);
-  background: rgba(230, 199, 200, 0.18);
+  color: var(--maroon-utm);
+  background: rgba(73, 1, 1, 0.14);
   font-weight: 600;
 }
 
 .nav-link.nav-cta {
   margin-left: 4px;
-  background: var(--blush);
-  color: var(--maroon-dark);
+  background: var(--maroon-utm);
+  color: #ffffff;
   font-weight: 700;
 }
 
 .nav-link.nav-cta:hover,
 .nav-link.nav-cta.active {
-  background: var(--blush-bright);
-  color: var(--maroon-dark);
+  background: #6b0f18;
+  color: #ffffff;
 }
 
 /* === SCENE 2: HERO & VALUE HOOK === */
@@ -452,7 +451,7 @@ body.cursor-disabled .orbit-pointer-tip {
 .intro-name {
   font-size: clamp(2.4rem, 5vw, 3.7rem);
   line-height: 1.08;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 0.6rem;
 }
@@ -876,7 +875,7 @@ body.cursor-disabled .orbit-pointer-tip {
 .metric-value {
   font-family: var(--font-display);
   font-size: 1.45rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--blush-bright);
 }
 
@@ -915,7 +914,7 @@ body.cursor-disabled .orbit-pointer-tip {
 .section-title {
   font-size: clamp(1.75rem, 3.3vw, 2.35rem);
   color: var(--text-primary);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   margin-bottom: 0.45rem;
 }
@@ -1411,7 +1410,7 @@ body.cursor-disabled .orbit-pointer-tip {
 .journey-counter span {
   font-size: 1.75rem;
   color: var(--text-primary);
-  font-weight: 800;
+  font-weight: 700;
   margin-right: 4px;
 }
 
@@ -1434,7 +1433,7 @@ body.cursor-disabled .orbit-pointer-tip {
 
 .journey-year {
   font-size: 1.65rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--blush-bright);
   margin-bottom: 0.35rem;
   line-height: 1.15;
@@ -1869,7 +1868,7 @@ a.contact-channel-card:hover {
     overflow-y: auto;
     margin-top: 10px;
     padding-top: 10px;
-    border-top: 1px solid var(--border-subtle);
+    border-top: 1px solid rgba(73, 1, 1, 0.15);
     gap: 4px;
   }
 
@@ -2194,7 +2193,7 @@ a.contact-channel-card:hover {
 /* === SMALL PHONE BREAKPOINT (<= 480px) === */
 @media (max-width: 480px) {
   .brand-logo-pill {
-    padding: 4px 8px;
+    padding: 2px 4px;
   }
 
   .brand-logo {
@@ -2246,6 +2245,155 @@ a.contact-channel-card:hover {
 
   .bottom-nav-item {
     font-size: 0.64rem;
+  }
+}
+
+/* === ORTECH INDUSTRY SHARING DECK SUMMARY === */
+.ortech-summary-card {
+  margin-top: 1.5rem;
+  padding: 1.75rem;
+  border-radius: var(--radius-tile);
+  background: rgba(18, 4, 7, 0.72);
+  border: 1.5px solid rgba(244, 67, 80, 0.38);
+  border-left: 4px solid #ef4444;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  scroll-margin-top: 100px;
+}
+
+.ortech-summary-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.ortech-summary-title {
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0.25rem 0 0.4rem;
+}
+
+.ortech-sub-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #f87171;
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+}
+
+.ortech-stages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.ortech-stage-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-subtle);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.ortech-stage-item:hover {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.ortech-stage-num {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #f87171;
+}
+
+.ortech-stage-item strong {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.ortech-stage-item span:last-child {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.ortech-stage-close {
+  background: rgba(73, 1, 1, 0.65);
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+.ortech-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1rem;
+}
+
+.ortech-panel {
+  padding: 1.15rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+}
+
+.ortech-case-panel {
+  background: rgba(73, 1, 1, 0.35);
+  border-color: rgba(230, 199, 200, 0.28);
+}
+
+.ortech-takeaway-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  color: var(--text-body);
+}
+
+.ortech-takeaway-list li span {
+  display: inline-block;
+  margin-right: 0.45rem;
+  color: #f87171;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.ortech-case-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.ortech-case-panel .tech-tags {
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 980px) {
+  .ortech-stages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ortech-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .ortech-summary-card {
+    padding: 1.25rem 1.05rem;
+  }
+
+  .ortech-stages-grid {
+    grid-template-columns: 1fr;
   }
 }
 
