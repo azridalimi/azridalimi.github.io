@@ -89,6 +89,7 @@ window.I18N = {
         'ct.title': "Let's Connect",
         'ct.sub': 'Open to internships, collaborations and conversations about data, AI and sustainable tech.',
         'mu.title': 'Music', 'mu.sub': 'The playlist that keeps my pipelines flowing.',
+        'mu.play': 'Play music', 'mu.pause': 'Pause music',
         'ft.partners': 'Supported by & affiliated with'
     },
 
@@ -176,6 +177,7 @@ window.I18N = {
         'ct.title': 'Jom Berhubung',
         'ct.sub': 'Terbuka untuk latihan industri, kolaborasi dan perbualan tentang data, AI dan teknologi lestari.',
         'mu.title': 'Muzik', 'mu.sub': 'Senarai main yang memastikan saluran data saya terus mengalir.',
+        'mu.play': 'Mainkan muzik', 'mu.pause': 'Jeda muzik',
         'ft.partners': 'Disokong oleh & bergabung dengan'
     },
 
@@ -263,6 +265,7 @@ window.I18N = {
         'ct.title': '保持联系',
         'ct.sub': '欢迎实习、合作，以及关于数据、AI 与可持续技术的交流。',
         'mu.title': '音乐', 'mu.sub': '让我的数据管道持续流动的歌单。',
+        'mu.play': '播放音乐', 'mu.pause': '暂停音乐',
         'ft.partners': '支持与合作机构'
     },
 
@@ -350,6 +353,7 @@ window.I18N = {
         'ct.title': 'தொடர்பில் இருப்போம்',
         'ct.sub': 'உள்ளகப் பயிற்சி, கூட்டுப்பணி மற்றும் தரவு, AI, நிலையான தொழில்நுட்பம் பற்றிய உரையாடல்களுக்குத் தயார்.',
         'mu.title': 'இசை', 'mu.sub': 'என் தரவு குழாய்களைத் தொடர்ந்து ஓட வைக்கும் பாடல் பட்டியல்.',
+        'mu.play': 'இசையை இயக்கு', 'mu.pause': 'இசையை இடைநிறுத்து',
         'ft.partners': 'ஆதரவு & இணைந்த நிறுவனங்கள்'
     }
 };

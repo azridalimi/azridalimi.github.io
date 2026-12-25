@@ -397,6 +397,60 @@
         targets.forEach(el => io.observe(el));
     }
 
+    /* ---------- Spotify autoplay ---------- */
+    function initSpotifyAutoplay() {
+        const embed = $('#spotifyEmbed');
+        if (!embed) return;
+
+        const fallbackIframe = $('iframe', embed);
+        const spotifyUrl = embed.dataset.spotifyUrl;
+        const toggle = $('#musicToggle');
+        if (!fallbackIframe || !spotifyUrl || !toggle) return;
+
+        let controller;
+        let isPlaying = false;
+        const updateToggle = playing => {
+            isPlaying = playing;
+            const key = playing ? 'mu.pause' : 'mu.play';
+            toggle.dataset.i18n = key;
+            toggle.textContent = t(key);
+            toggle.setAttribute('aria-pressed', String(playing));
+        };
+
+        toggle.addEventListener('click', () => {
+            if (!controller) return;
+            if (isPlaying) controller.pause();
+            else controller.resume();
+        });
+
+        window.onSpotifyIframeApiReady = IFrameAPI => {
+            IFrameAPI.createController(embed, {
+                url: spotifyUrl,
+                width: '100%',
+                height: '352'
+            }, embedController => {
+                controller = embedController;
+                toggle.disabled = false;
+                controller.addListener('playback_update', event => {
+                    updateToggle(!event.data.isPaused);
+                });
+                controller.addListener('ready', () => {
+                    const player = $('.music-card iframe');
+                    if (player) player.title = fallbackIframe.title;
+                    controller.play();
+                });
+            });
+        };
+
+        const apiScript = document.createElement('script');
+        apiScript.src = 'https://open.spotify.com/embed/iframe-api/v1';
+        apiScript.async = true;
+        apiScript.addEventListener('error', () => {
+            console.error('Spotify iFrame API failed to load; the playlist embed remains available.');
+        });
+        document.head.appendChild(apiScript);
+    }
+
     /* ---------- Boot ---------- */
     document.addEventListener('DOMContentLoaded', () => {
         initNav();
@@ -406,6 +460,7 @@
         JourneyMap.init();
         CV.init();
         initReveal();
+        initSpotifyAutoplay();
 
         let saved = 'en';
         try { saved = localStorage.getItem(STORAGE_KEY) || 'en'; } catch (e) { /* ignore */ }

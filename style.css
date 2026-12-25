@@ -845,6 +845,7 @@ html[lang="ta"] .contact-card h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); lett
 .contact-btns .btn { min-width: 150px; }
 
 .music-card { padding: 14px; }
+.music-controls { display: flex; justify-content: flex-end; margin-bottom: 12px; }
 .music-card iframe { display: block; border: 0; border-radius: 12px; }
 
 /* =========================================================

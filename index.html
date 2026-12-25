@@ -610,11 +610,17 @@
                     <p data-i18n="mu.sub">The playlist that keeps my pipelines flowing.</p>
                 </header>
                 <div class="music-card glass">
-                    <iframe title="Muhammad Azri — Spotify playlist"
-                        src="https://open.spotify.com/embed/playlist/1pjgd9XuxpME7aRqe9WPxe?utm_source=generator&theme=0"
-                        width="100%" height="352" frameborder="0" allowfullscreen
-                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                        loading="lazy"></iframe>
+                    <div class="music-controls">
+                        <button id="musicToggle" type="button" class="btn btn-ghost" data-i18n="mu.play"
+                            aria-pressed="false" disabled>Play music</button>
+                    </div>
+                    <div id="spotifyEmbed"
+                        data-spotify-url="https://open.spotify.com/playlist/1pjgd9XuxpME7aRqe9WPxe?utm_source=generator&amp;theme=0">
+                        <iframe title="Muhammad Azri — Spotify playlist"
+                            src="https://open.spotify.com/embed/playlist/1pjgd9XuxpME7aRqe9WPxe?utm_source=generator&amp;theme=0"
+                            width="100%" height="352" frameborder="0" allowfullscreen
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+                    </div>
                 </div>
             </div>
         </section>
