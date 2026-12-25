@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 25 Dec 2026, 22:22 (MYT) |
-| **Total commits** | 130 |
+| **Last update** | 25 Dec 2026, 22:32 (MYT) |
+| **Total commits** | 131 |
 | **Active days** | 11 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Fri, 25 Dec 2026 | 5 | 🧱 Content / Layout (2), 🐛 Fix (2), 🖼️ Assets (1) |
+| Fri, 25 Dec 2026 | 6 | 🧱 Content / Layout (3), 🐛 Fix (2), 🖼️ Assets (1) |
 | Tue, 22 Dec 2026 | 2 | 🎨 Styling (1), 🧱 Content / Layout (1) |
 | Mon, 21 Dec 2026 | 5 | 🧱 Content / Layout (5) |
 | Sat, 19 Dec 2026 | 4 | 🧱 Content / Layout (4) |
@@ -31,6 +31,7 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 22:32 | 🧱 Content / Layout | feat: add industry talks section | [`67d3778`](https://github.com/azridalimi/azridalimi.github.io/commit/67d3778eabf8153d7f54e04d6540c9a8531d0041) |
 | 22:22 | 🐛 Fix | fix: use OpenStreetMap tiles without API key | [`804ac5e`](https://github.com/azridalimi/azridalimi.github.io/commit/804ac5e4737293620a48f50882bf4e57d24bceba) |
 | 22:16 | 🖼️ Assets | fix: update image sources and project links for accuracy | [`af1e9a6`](https://github.com/azridalimi/azridalimi.github.io/commit/af1e9a68cdb07e2de0c3b6002454b795d53e850e) |
 | 21:55 | 🐛 Fix | fix: remove exposed Mapbox token and use CARTO tiles | [`ea6a34b`](https://github.com/azridalimi/azridalimi.github.io/commit/ea6a34b7068809f63ea7d2cfbc5e985d21ef7f88) |
