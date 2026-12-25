@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 25 Dec 2026, 23:10 (MYT) |
-| **Total commits** | 135 |
+| **Last update** | 25 Dec 2026, 23:25 (MYT) |
+| **Total commits** | 136 |
 | **Active days** | 11 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Fri, 25 Dec 2026 | 10 | 🧱 Content / Layout (3), 🐛 Fix (3), 🖼️ Assets (2), 🎨 Styling (2) |
+| Fri, 25 Dec 2026 | 11 | 🧱 Content / Layout (3), 🐛 Fix (3), 🖼️ Assets (3), 🎨 Styling (2) |
 | Tue, 22 Dec 2026 | 2 | 🎨 Styling (1), 🧱 Content / Layout (1) |
 | Mon, 21 Dec 2026 | 5 | 🧱 Content / Layout (5) |
 | Sat, 19 Dec 2026 | 4 | 🧱 Content / Layout (4) |
@@ -31,6 +31,7 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 23:25 | 🖼️ Assets | style: use transparent WhatsApp logo in navbar | [`ade958f`](https://github.com/azridalimi/azridalimi.github.io/commit/ade958fc85ea99f328032dc36a6ae1ce0c08bbc1) |
 | 23:10 | 🐛 Fix | fix: remove external Spotify playback button | [`407fab0`](https://github.com/azridalimi/azridalimi.github.io/commit/407fab076ad1f93b07ea0c046c1eca7786149853) |
 | 23:05 | 🎨 Styling | feat: add Spotify playback controls and dark theme | [`6464550`](https://github.com/azridalimi/azridalimi.github.io/commit/6464550fc1b8cc211584863a7b28b8eb581ca991) |
 | 22:54 | 🖼️ Assets | style: refresh footer glass and partner logos | [`829bcb9`](https://github.com/azridalimi/azridalimi.github.io/commit/829bcb9799957c49e4e4cc9132d54dc3f97a4887) |
