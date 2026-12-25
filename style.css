@@ -856,7 +856,6 @@ html[lang="ta"] .contact-card h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); lett
 
 .music-card { padding: 14px; }
 .music-card iframe { display: block; border: 0; border-radius: 12px; }
-.music-autoplay-hint { margin: 12px 6px 0; color: var(--muted); font-size: 0.85rem; }
 
 /* =========================================================
    FOOTER (GLASS SURFACE & LOGOS)

@@ -89,7 +89,6 @@ window.I18N = {
         'ct.title': "Let's Connect",
         'ct.sub': 'Open to internships, collaborations and conversations about data, AI and sustainable tech.',
         'mu.title': 'Music', 'mu.sub': 'The playlist that keeps my pipelines flowing.',
-        'mu.autoplayHint': 'If playback doesn’t start, press Play in Spotify. Browsers may block autoplay until you interact.',
         'ft.partners': 'Supported by & affiliated with'
     },
 
@@ -177,7 +176,6 @@ window.I18N = {
         'ct.title': 'Jom Berhubung',
         'ct.sub': 'Terbuka untuk latihan industri, kolaborasi dan perbualan tentang data, AI dan teknologi lestari.',
         'mu.title': 'Muzik', 'mu.sub': 'Senarai main yang memastikan saluran data saya terus mengalir.',
-        'mu.autoplayHint': 'Jika muzik tidak bermula, tekan Play dalam Spotify. Pelayar mungkin menyekat autoplay sehingga anda berinteraksi.',
         'ft.partners': 'Disokong oleh & bergabung dengan'
     },
 
@@ -265,7 +263,6 @@ window.I18N = {
         'ct.title': '保持联系',
         'ct.sub': '欢迎实习、合作，以及关于数据、AI 与可持续技术的交流。',
         'mu.title': '音乐', 'mu.sub': '让我的数据管道持续流动的歌单。',
-        'mu.autoplayHint': '如果音乐没有自动播放，请点击 Spotify 中的播放按钮。浏览器可能会在您交互前阻止自动播放。',
         'ft.partners': '支持与合作机构'
     },
 
@@ -353,7 +350,6 @@ window.I18N = {
         'ct.title': 'தொடர்பில் இருப்போம்',
         'ct.sub': 'உள்ளகப் பயிற்சி, கூட்டுப்பணி மற்றும் தரவு, AI, நிலையான தொழில்நுட்பம் பற்றிய உரையாடல்களுக்குத் தயார்.',
         'mu.title': 'இசை', 'mu.sub': 'என் தரவு குழாய்களைத் தொடர்ந்து ஓட வைக்கும் பாடல் பட்டியல்.',
-        'mu.autoplayHint': 'இசை தொடங்கவில்லை என்றால், Spotify-இல் Play-ஐ அழுத்தவும். நீங்கள் தொடர்பு கொள்ளும் வரை உலாவி தானியக்கத்தைத் தடுக்கலாம்.',
         'ft.partners': 'ஆதரவு & இணைந்த நிறுவனங்கள்'
     }
 };
