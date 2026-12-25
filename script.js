@@ -404,36 +404,14 @@
 
         const fallbackIframe = $('iframe', embed);
         const spotifyUrl = embed.dataset.spotifyUrl;
-        const toggle = $('#musicToggle');
-        if (!fallbackIframe || !spotifyUrl || !toggle) return;
-
-        let controller;
-        let isPlaying = false;
-        const updateToggle = playing => {
-            isPlaying = playing;
-            const key = playing ? 'mu.pause' : 'mu.play';
-            toggle.dataset.i18n = key;
-            toggle.textContent = t(key);
-            toggle.setAttribute('aria-pressed', String(playing));
-        };
-
-        toggle.addEventListener('click', () => {
-            if (!controller) return;
-            if (isPlaying) controller.pause();
-            else controller.resume();
-        });
+        if (!fallbackIframe || !spotifyUrl) return;
 
         window.onSpotifyIframeApiReady = IFrameAPI => {
             IFrameAPI.createController(embed, {
                 url: spotifyUrl,
                 width: '100%',
                 height: '352'
-            }, embedController => {
-                controller = embedController;
-                toggle.disabled = false;
-                controller.addListener('playback_update', event => {
-                    updateToggle(!event.data.isPaused);
-                });
+            }, controller => {
                 controller.addListener('ready', () => {
                     const player = $('.music-card iframe');
                     if (player) player.title = fallbackIframe.title;
