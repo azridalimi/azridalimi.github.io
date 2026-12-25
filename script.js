@@ -225,11 +225,10 @@
         }
 
         function addTileLayer(targetMap) {
-            const cartoUrl = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-            L.tileLayer(cartoUrl, {
-                subdomains: 'abcd',
+            const tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+            L.tileLayer(tileUrl, {
                 maxZoom: 19,
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>'
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'
             }).addTo(targetMap);
         }
 
