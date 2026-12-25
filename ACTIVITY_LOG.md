@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 25 Dec 2026, 22:54 (MYT) |
-| **Total commits** | 133 |
+| **Last update** | 25 Dec 2026, 23:05 (MYT) |
+| **Total commits** | 134 |
 | **Active days** | 11 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Fri, 25 Dec 2026 | 8 | 🧱 Content / Layout (3), 🐛 Fix (2), 🖼️ Assets (2), 🎨 Styling (1) |
+| Fri, 25 Dec 2026 | 9 | 🧱 Content / Layout (3), 🐛 Fix (2), 🖼️ Assets (2), 🎨 Styling (2) |
 | Tue, 22 Dec 2026 | 2 | 🎨 Styling (1), 🧱 Content / Layout (1) |
 | Mon, 21 Dec 2026 | 5 | 🧱 Content / Layout (5) |
 | Sat, 19 Dec 2026 | 4 | 🧱 Content / Layout (4) |
@@ -31,6 +31,7 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 23:05 | 🎨 Styling | feat: add Spotify playback controls and dark theme | [`6464550`](https://github.com/azridalimi/azridalimi.github.io/commit/6464550fc1b8cc211584863a7b28b8eb581ca991) |
 | 22:54 | 🖼️ Assets | style: refresh footer glass and partner logos | [`829bcb9`](https://github.com/azridalimi/azridalimi.github.io/commit/829bcb9799957c49e4e4cc9132d54dc3f97a4887) |
 | 22:42 | 🎨 Styling | style: stack industry talks with shared reflection | [`9273342`](https://github.com/azridalimi/azridalimi.github.io/commit/927334209f6b6780ed94fae63b54ba7382ec14df) |
 | 22:32 | 🧱 Content / Layout | feat: add industry talks section | [`67d3778`](https://github.com/azridalimi/azridalimi.github.io/commit/67d3778eabf8153d7f54e04d6540c9a8531d0041) |
