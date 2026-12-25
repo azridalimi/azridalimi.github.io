@@ -203,9 +203,8 @@
         }));
     }
 
-    /* ---------- Journey map (Leaflet + Mapbox) ---------- */
+    /* ---------- Journey map (Leaflet) ---------- */
     const JourneyMap = (() => {
-        const MAPBOX_TOKEN = '***REMOVED***';
         const stops = [
             { name: 'SMK Ungku Aziz', loc: 'j1.loc', pop: 'j1.pop', ll: [3.7676, 100.9859] },
             { name: 'Kolej Matrikulasi Perak (KMPk)', loc: 'j2.loc', pop: 'j2.pop', ll: [4.4718, 101.1687] },
@@ -227,30 +226,11 @@
 
         function addTileLayer(targetMap) {
             const cartoUrl = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-
-            const mapboxLayer = L.tileLayer(
-                `https://api.mapbox.com/styles/v1/mapbox/dark-v11/tiles/512/{z}/{x}/{y}@2x?access_token=${encodeURIComponent(MAPBOX_TOKEN)}`,
-                {
-                    tileSize: 512,
-                    zoomOffset: -1,
-                    maxZoom: 19,
-                    attribution: '&copy; <a href="https://www.mapbox.com/" target="_blank" rel="noopener noreferrer">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'
-                }
-            );
-
-            let switchedToFallback = false;
-            mapboxLayer.on('tileerror', () => {
-                if (switchedToFallback) return;
-                switchedToFallback = true;
-                targetMap.removeLayer(mapboxLayer);
-                L.tileLayer(cartoUrl, {
-                    subdomains: 'abcd',
-                    maxZoom: 19,
-                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>'
-                }).addTo(targetMap);
-            });
-
-            mapboxLayer.addTo(targetMap);
+            L.tileLayer(cartoUrl, {
+                subdomains: 'abcd',
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>'
+            }).addTo(targetMap);
         }
 
         function init() {
