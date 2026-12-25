@@ -848,57 +848,66 @@ html[lang="ta"] .contact-card h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); lett
 .music-card iframe { display: block; border: 0; border-radius: 12px; }
 
 /* =========================================================
-   FOOTER (SHARP & CLEAN LOGOS)
+   FOOTER (GLASS SURFACE & LOGOS)
    ========================================================= */
 .footer {
     margin-top: 80px;
-    padding: 48px 0 36px;
-    background: linear-gradient(180deg, rgba(5, 16, 10, 0.5), rgba(4, 12, 8, 0.92));
-    border-top: 1px solid var(--border);
+    padding: 52px 0 36px;
+    background: linear-gradient(180deg, rgba(172, 180, 188, .22), rgba(104, 113, 122, .34));
+    border-top: 1px solid rgba(255, 255, 255, .26);
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
 }
 .footer-label {
     text-align: center;
     font-size: 0.82rem;
-    color: var(--faint);
-    margin-bottom: 26px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 24px;
 }
 .logo-strip {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 28px 44px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    gap: 16px;
+    align-items: stretch;
 }
-.logo-strip img {
-    height: 44px;
-    width: auto;
-    max-width: 160px;
+.logo-tile {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 88px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, .58);
+    border-radius: 14px;
+    background: rgba(245, 247, 248, .88);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .14);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+}
+.logo-tile:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, .96);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+}
+.logo-tile img {
+    display: block;
+    width: 100%;
+    max-width: 150px;
+    height: 58px;
     object-fit: contain;
-    opacity: 0.95;
-    transition: opacity .25s ease, transform .25s ease;
 }
-.logo-strip img:hover {
-    opacity: 1;
-    transform: translateY(-3px) scale(1.04);
-}
-
-/* Removed blurry drop-shadow so logos stay crisp */
-.logo-glow,
-.logo-glow:hover {
-    filter: none;
-}
-
-/* Blend for logos exported on dark/black backgrounds */
-.logo-blend { mix-blend-mode: screen; }
-@supports not (mix-blend-mode: screen) { .logo-blend { mix-blend-mode: normal; } }
+.logo-tile img.logo-img--crop { object-fit: cover; }
 
 .footer-divider {
     margin: 34px auto 20px;
     max-width: 520px;
     border: 0;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid rgba(255, 255, 255, .28);
 }
-.footer-copy { text-align: center; font-size: 0.82rem; color: var(--faint); }
+.footer-copy { text-align: center; font-size: 0.82rem; color: var(--muted); }
 
 /* =========================================================
    REVEAL ANIMATION
@@ -934,8 +943,9 @@ html[lang="ta"] .contact-card h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); lett
     .deck { --spread: 22px; }
     .deck-card { height: 500px; }
     .deck-media { height: 165px; }
-    .logo-strip { gap: 22px 28px; }
-    .logo-strip img { height: 34px; max-width: 120px; }
+    .logo-strip { gap: 12px; }
+    .logo-tile { min-height: 80px; padding: 10px; }
+    .logo-tile img { height: 52px; max-width: 136px; }
 }
 
 @media (max-width: 760px) {
