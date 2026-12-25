@@ -611,10 +611,13 @@ html[lang="ta"] .deck-desc { font-size: 0.84rem; line-height: 1.7; }
    ========================================================= */
 .talk-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
 }
 .talk-card {
+    display: grid;
+    grid-template-columns: minmax(220px, 34%) minmax(0, 1fr);
+    align-items: stretch;
     overflow: hidden;
     transition: transform .3s ease, border-color .3s ease;
 }
@@ -622,21 +625,41 @@ html[lang="ta"] .deck-desc { font-size: 0.84rem; line-height: 1.7; }
 .talk-poster {
     display: grid;
     place-items: center;
-    height: clamp(330px, 38vw, 480px);
-    padding: 12px;
+    min-width: 0;
+    min-height: 340px;
+    padding: 18px;
     background: linear-gradient(145deg, rgba(5, 18, 38, .92), rgba(8, 24, 16, .96));
 }
 .talk-poster img {
-    width: 100%;
-    height: 100%;
+    display: block;
+    max-width: 100%;
+    max-height: 460px;
+    width: auto;
+    height: auto;
     object-fit: contain;
     border-radius: 8px;
 }
-.talk-body { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 26px; }
+.talk-body {
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 28px clamp(22px, 4vw, 52px);
+}
 .talk-meta { font-size: .78rem; font-weight: 600; color: var(--green); }
 .talk-body h3 { font-size: 1.2rem; font-weight: 700; }
 .talk-speaker { color: var(--text); font-size: .92rem; font-weight: 600; }
 .talk-desc { color: var(--muted); font-size: .92rem; }
+.talk-reflection {
+    margin-top: 24px;
+    padding: 24px clamp(22px, 4vw, 40px);
+    border-left: 3px solid var(--mint);
+    border-radius: 0 14px 14px 0;
+    background: rgba(183, 228, 199, .06);
+}
+.talk-reflection-label { color: var(--mint); font-size: 1.05rem; font-weight: 700; }
+.talk-reflection-text { max-width: 900px; margin-top: 10px; color: var(--muted); font-size: .95rem; line-height: 1.7; }
 .talk-link {
     align-self: flex-start;
     margin-top: 4px;
@@ -905,8 +928,6 @@ html[lang="ta"] .contact-card h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); lett
 
 @media (max-width: 600px) {
     .awards { grid-template-columns: 1fr; }
-    .talk-grid { grid-template-columns: 1fr; }
-    .talk-poster { height: min(125vw, 480px); }
     .course-card { grid-template-columns: 1fr; gap: 6px; padding: 20px; }
     .contact-card { padding: 40px 22px; }
     .contact-btns .btn { flex: 1 1 100%; }
@@ -915,6 +936,13 @@ html[lang="ta"] .contact-card h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); lett
     .deck-media { height: 165px; }
     .logo-strip { gap: 22px 28px; }
     .logo-strip img { height: 34px; max-width: 120px; }
+}
+
+@media (max-width: 760px) {
+    .talk-card { grid-template-columns: minmax(0, 1fr); }
+    .talk-poster { height: clamp(280px, 100vw, 420px); min-height: 0; }
+    .talk-poster img { width: 100%; height: 100%; max-height: none; }
+    .talk-body { padding: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

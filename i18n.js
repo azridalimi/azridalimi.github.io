@@ -59,6 +59,8 @@ window.I18N = {
         'talks.t2.speaker': 'Muhammad Haziq Norazmi · Manager, Analytics Engineering, OR Technologies Sdn Bhd',
         'talks.t2.desc': 'Using the Retail360 case study, the talk outlined an eight-stage analytics engineering lifecycle—from engagement and discovery through validation and closure—and stressed understanding the business need before building a data solution.',
         'talks.t2.alt': 'ORTECH industry talk poster featuring Muhammad Haziq',
+        'talks.reflectionTitle': 'My Reflection',
+        'talks.reflectionText': 'Over the next three years of studying Data Engineering at UTM, I hope to stay committed to my coursework and assignments and make the most of every learning opportunity. These two talks reminded me to think creatively, understand real needs before building a solution, and check that my work is useful and reliable. I will carry these lessons into my studies and projects as I work towards becoming a capable data engineer.',
         'talks.report': 'Read the assignment report ↗',
 
         'hl.title': 'Highlights & Achievements', 'hl.sub': 'Milestones, recognition and live telemetry.',
@@ -144,6 +146,8 @@ window.I18N = {
         'talks.t2.speaker': 'Muhammad Haziq Norazmi · Pengurus, Kejuruteraan Analitik, OR Technologies Sdn Bhd',
         'talks.t2.desc': 'Melalui kajian kes Retail360, syarahan ini menghuraikan kitar hayat kejuruteraan analitik lapan peringkat—daripada memahami keperluan hingga pengesahan dan penutupan—serta menekankan kepentingan memahami masalah perniagaan sebelum membina penyelesaian data.',
         'talks.t2.alt': 'Poster syarahan industri ORTECH bersama Muhammad Haziq',
+        'talks.reflectionTitle': 'Refleksi Saya',
+        'talks.reflectionText': 'Sepanjang tiga tahun pengajian Kejuruteraan Data di UTM, saya berharap dapat terus komited terhadap kerja kursus dan tugasan serta memanfaatkan setiap peluang pembelajaran. Kedua-dua syarahan ini mengingatkan saya supaya berfikir secara kreatif, memahami keperluan sebenar sebelum membina penyelesaian, dan memastikan hasil kerja saya berguna serta boleh dipercayai. Saya akan menerapkan pengajaran ini dalam pengajian dan projek untuk menjadi jurutera data yang berkebolehan.',
         'talks.report': 'Baca laporan tugasan ↗',
 
         'hl.title': 'Sorotan & Pencapaian', 'hl.sub': 'Pencapaian, pengiktirafan dan telemetri langsung.',
@@ -229,6 +233,8 @@ window.I18N = {
         'talks.t2.speaker': 'Muhammad Haziq Norazmi · OR Technologies Sdn Bhd 分析工程经理',
         'talks.t2.desc': '通过 Retail360 案例，讲座介绍了从需求沟通与探索到验证和结项的八阶段分析工程生命周期，并强调在构建数据方案前先理解业务需求。',
         'talks.t2.alt': 'Muhammad Haziq 主讲的 ORTECH 行业讲座海报',
+        'talks.reflectionTitle': '我的感想',
+        'talks.reflectionText': '在 UTM 学习数据工程的未来三年里，我希望认真投入课程学习和作业，并珍惜每一次学习机会。这两场讲座提醒我，要创造性地思考、在构建方案前先理解真实需求，并确认成果实用且可靠。我会把这些收获运用到学习和项目中，逐步成长为一名出色的数据工程师。',
         'talks.report': '阅读课程作业报告 ↗',
 
         'hl.title': '亮点与成就', 'hl.sub': '里程碑、荣誉与实时数据。',
@@ -314,6 +320,8 @@ window.I18N = {
         'talks.t2.speaker': 'Muhammad Haziq Norazmi · OR Technologies Sdn Bhd பகுப்பாய்வு பொறியியல் மேலாளர்',
         'talks.t2.desc': 'Retail360 வழக்குக் களத்தைப் பயன்படுத்தி, தேவையைப் புரிந்துகொள்வது முதல் சரிபார்ப்பு மற்றும் நிறைவு வரை எட்டு கட்ட பகுப்பாய்வு பொறியியல் வாழ்க்கைச் சுழற்சியை உரை விளக்கியது; தரவுத் தீர்வை உருவாக்கும் முன் வணிகத் தேவையைப் புரிந்துகொள்வதன் முக்கியத்துவத்தையும் வலியுறுத்தியது.',
         'talks.t2.alt': 'Muhammad Haziq வழங்கும் ORTECH தொழில்துறை உரையின் சுவரொட்டி',
+        'talks.reflectionTitle': 'எனது சிந்தனை',
+        'talks.reflectionText': 'UTM-இல் தரவு பொறியியல் படிக்கும் அடுத்த மூன்று ஆண்டுகளில், பாடப்பணிகள் மற்றும் ஒப்படைப்புகளில் தொடர்ந்து அர்ப்பணிப்புடன் இருந்து ஒவ்வொரு கற்றல் வாய்ப்பையும் சிறப்பாகப் பயன்படுத்த விரும்புகிறேன். இந்த இரண்டு உரைகளும் ஆக்கப்பூர்வமாகச் சிந்திக்கவும், தீர்வை உருவாக்குவதற்கு முன் உண்மையான தேவையைப் புரிந்துகொள்ளவும், எனது பணி பயனுள்ளதாகவும் நம்பகமாகவும் உள்ளதா என உறுதிப்படுத்தவும் நினைவூட்டின. திறமையான தரவு பொறியாளராக வளர இந்தப் பாடங்களை எனது படிப்பிலும் திட்டங்களிலும் பயன்படுத்துவேன்.',
         'talks.report': 'பாடப்பணி அறிக்கையைப் படிக்க ↗',
 
         'hl.title': 'சிறப்பம்சங்கள் & சாதனைகள்', 'hl.sub': 'மைல்கற்கள், அங்கீகாரம் மற்றும் நேரடித் தரவு.',
