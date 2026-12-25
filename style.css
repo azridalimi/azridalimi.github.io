@@ -405,8 +405,9 @@ html[lang="ta"] .hero-bio { font-size: 0.98rem; line-height: 1.8; }
 .hero-portrait { margin: 0; justify-self: center; width: min(420px, 100%); }
 .portrait-frame {
     position: relative;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
     overflow: hidden;
+    border: 1px solid var(--border);
     border-radius: 28px;
     background:
         radial-gradient(circle at 50% 38%, rgba(82, 183, 136, 0.45), transparent 62%),
@@ -855,6 +856,7 @@ html[lang="ta"] .contact-card h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); lett
 
 .music-card { padding: 14px; }
 .music-card iframe { display: block; border: 0; border-radius: 12px; }
+.music-autoplay-hint { margin: 12px 6px 0; color: var(--muted); font-size: 0.85rem; }
 
 /* =========================================================
    FOOTER (GLASS SURFACE & LOGOS)
@@ -945,6 +947,7 @@ html[lang="ta"] .contact-card h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); lett
 }
 
 @media (max-width: 600px) {
+    .hero-portrait { width: min(260px, 75vw); }
     .awards { grid-template-columns: 1fr; }
     .course-card { grid-template-columns: 1fr; gap: 6px; padding: 20px; }
     .contact-card { padding: 40px 22px; }
