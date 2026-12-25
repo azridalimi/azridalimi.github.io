@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 25 Dec 2026, 23:37 (MYT) |
-| **Total commits** | 138 |
+| **Last update** | 25 Dec 2026, 23:43 (MYT) |
+| **Total commits** | 140 |
 | **Active days** | 11 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Fri, 25 Dec 2026 | 13 | 🧱 Content / Layout (3), 🐛 Fix (4), 🖼️ Assets (3), 🎨 Styling (2), 📝 Docs (1) |
+| Fri, 25 Dec 2026 | 15 | 🧱 Content / Layout (3), 🐛 Fix (4), 🖼️ Assets (3), 🎨 Styling (2), 📝 Docs (2), 🗑️ Cleanup (1) |
 | Tue, 22 Dec 2026 | 2 | 🎨 Styling (1), 🧱 Content / Layout (1) |
 | Mon, 21 Dec 2026 | 5 | 🧱 Content / Layout (5) |
 | Sat, 19 Dec 2026 | 4 | 🧱 Content / Layout (4) |
@@ -31,6 +31,8 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 23:43 | 📝 Docs | Merge remote activity log update | [`9962299`](https://github.com/azridalimi/azridalimi.github.io/commit/9962299323da3645136638ebc39b4f212f1a4e9e) |
+| 23:43 | 🗑️ Cleanup | Remove Spotify autoplay helper text | [`fc6eb4b`](https://github.com/azridalimi/azridalimi.github.io/commit/fc6eb4b653fb87afe7f8db6ea69438b5cee10416) |
 | 23:37 | 📝 Docs | Merge remote activity log update | [`c9d52f2`](https://github.com/azridalimi/azridalimi.github.io/commit/c9d52f22e542f8d43ccc29abc430dd2f8c74b562) |
 | 23:36 | 🐛 Fix | Fix mobile hero portrait and Spotify autoplay guidance | [`ac69170`](https://github.com/azridalimi/azridalimi.github.io/commit/ac691707e3a6f6d3337e3bfad208dd5bf4380c2a) |
 | 23:25 | 🖼️ Assets | style: use transparent WhatsApp logo in navbar | [`ade958f`](https://github.com/azridalimi/azridalimi.github.io/commit/ade958fc85ea99f328032dc36a6ae1ce0c08bbc1) |
