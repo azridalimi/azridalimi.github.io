@@ -7,7 +7,7 @@
 window.I18N = {
     en: {
         'meta.title': 'Muhammad Azri · Data Engineering @ UTM',
-        'nav.about': 'About', 'nav.project': 'Project', 'nav.coursework': 'Coursework', 'nav.highlights': 'Highlights',
+        'nav.about': 'About', 'nav.project': 'Project', 'nav.coursework': 'Coursework', 'nav.talks': 'Talks', 'nav.highlights': 'Highlights',
         'nav.journey': 'Journey', 'nav.contact': 'Contact', 'nav.music': 'Music', 'nav.menu': 'Open menu',
         'lang.label': 'Change language',
 
@@ -49,6 +49,18 @@ window.I18N = {
         'cw.discrete': 'Discrete Structures · Memorise ↗', 'cw.topic7': 'Topic 07 Web ↗',
         'cw.video': 'Presentation Video (YouTube) ↗', 'cw.assign': 'Assignment Repo ↗', 'cw.memoRepo': 'Memorise Notes Repo ↗',
 
+        'talks.title': 'Industry Talks', 'talks.sub': 'Reflections from two SCST1133 sessions with academic and industry speakers.',
+        'talks.t1.meta': 'SCST1133 · 3 November 2026', 'talks.t1.title': 'Creative Thinking',
+        'talks.t1.speaker': 'Dr Zahari Othman · Director, Centre for Teaching Thinking and Innovation (CenT-TI)',
+        'talks.t1.desc': 'The session explored critical, creative, mathematical and scientific thinking, and how higher-order thinking skills support problem-solving in computer science and data engineering.',
+        'talks.t1.alt': 'Creative Thinking industry talk poster featuring Dr Zahari Othman',
+        'talks.t2.meta': 'SCST1133 · 24 November 2026 · 10:15 AM',
+        'talks.t2.title': 'From Business Problems to Data Solutions',
+        'talks.t2.speaker': 'Muhammad Haziq Norazmi · Manager, Analytics Engineering, OR Technologies Sdn Bhd',
+        'talks.t2.desc': 'Using the Retail360 case study, the talk outlined an eight-stage analytics engineering lifecycle—from engagement and discovery through validation and closure—and stressed understanding the business need before building a data solution.',
+        'talks.t2.alt': 'ORTECH industry talk poster featuring Muhammad Haziq',
+        'talks.report': 'Read the assignment report ↗',
+
         'hl.title': 'Highlights & Achievements', 'hl.sub': 'Milestones, recognition and live telemetry.',
         'hl.m1': 'CGPA · KMPk', 'hl.m2': 'Scholarship Fund 2025', 'hl.m3': 'MYSO Special Award', 'hl.m4': 'Telemetry Auto-Refresh',
         'a1.tag': 'International · 2026', 'a1.title': 'MYSO Special Award — AeroVision Smart Farm',
@@ -80,7 +92,7 @@ window.I18N = {
 
     ms: {
         'meta.title': 'Muhammad Azri · Kejuruteraan Data @ UTM',
-        'nav.about': 'Tentang', 'nav.project': 'Projek', 'nav.coursework': 'Kerja Kursus', 'nav.highlights': 'Sorotan',
+        'nav.about': 'Tentang', 'nav.project': 'Projek', 'nav.coursework': 'Kerja Kursus', 'nav.talks': 'Syarahan', 'nav.highlights': 'Sorotan',
         'nav.journey': 'Perjalanan', 'nav.contact': 'Hubungi', 'nav.music': 'Muzik', 'nav.menu': 'Buka menu',
         'lang.label': 'Tukar bahasa',
 
@@ -122,6 +134,18 @@ window.I18N = {
         'cw.discrete': 'Discrete Structures · Memorise ↗', 'cw.topic7': 'Web Topik 07 ↗',
         'cw.video': 'Video Pembentangan (YouTube) ↗', 'cw.assign': 'Repo Tugasan ↗', 'cw.memoRepo': 'Repo Nota Memorise ↗',
 
+        'talks.title': 'Syarahan Industri', 'talks.sub': 'Refleksi daripada dua sesi SCST1133 bersama penceramah akademik dan industri.',
+        'talks.t1.meta': 'SCST1133 · 3 November 2026', 'talks.t1.title': 'Pemikiran Kreatif',
+        'talks.t1.speaker': 'Dr Zahari Othman · Pengarah, Centre for Teaching Thinking and Innovation (CenT-TI)',
+        'talks.t1.desc': 'Sesi ini meneroka pemikiran kritis, kreatif, matematik dan saintifik, serta cara kemahiran berfikir aras tinggi membantu penyelesaian masalah dalam sains komputer dan kejuruteraan data.',
+        'talks.t1.alt': 'Poster syarahan industri Pemikiran Kreatif bersama Dr Zahari Othman',
+        'talks.t2.meta': 'SCST1133 · 24 November 2026 · 10:15 pagi',
+        'talks.t2.title': 'Daripada Masalah Perniagaan kepada Penyelesaian Data',
+        'talks.t2.speaker': 'Muhammad Haziq Norazmi · Pengurus, Kejuruteraan Analitik, OR Technologies Sdn Bhd',
+        'talks.t2.desc': 'Melalui kajian kes Retail360, syarahan ini menghuraikan kitar hayat kejuruteraan analitik lapan peringkat—daripada memahami keperluan hingga pengesahan dan penutupan—serta menekankan kepentingan memahami masalah perniagaan sebelum membina penyelesaian data.',
+        'talks.t2.alt': 'Poster syarahan industri ORTECH bersama Muhammad Haziq',
+        'talks.report': 'Baca laporan tugasan ↗',
+
         'hl.title': 'Sorotan & Pencapaian', 'hl.sub': 'Pencapaian, pengiktirafan dan telemetri langsung.',
         'hl.m1': 'CGPA · KMPk', 'hl.m2': 'Dana Biasiswa 2025', 'hl.m3': 'Anugerah Khas MYSO', 'hl.m4': 'Kemas Kini Auto Telemetri',
         'a1.tag': 'Antarabangsa · 2026', 'a1.title': 'Anugerah Khas MYSO — AeroVision Smart Farm',
@@ -153,7 +177,7 @@ window.I18N = {
 
     zh: {
         'meta.title': 'Muhammad Azri · UTM 数据工程',
-        'nav.about': '关于', 'nav.project': '项目', 'nav.coursework': '课程', 'nav.highlights': '亮点',
+        'nav.about': '关于', 'nav.project': '项目', 'nav.coursework': '课程', 'nav.talks': '行业讲座', 'nav.highlights': '亮点',
         'nav.journey': '历程', 'nav.contact': '联系', 'nav.music': '音乐', 'nav.menu': '打开菜单',
         'lang.label': '切换语言',
 
@@ -195,6 +219,18 @@ window.I18N = {
         'cw.discrete': 'Discrete Structures · Memorise ↗', 'cw.topic7': '第 07 主题网页 ↗',
         'cw.video': '演示视频（YouTube）↗', 'cw.assign': '作业仓库 ↗', 'cw.memoRepo': '记忆笔记仓库 ↗',
 
+        'talks.title': '行业讲座', 'talks.sub': '回顾 SCST1133 两场由学术界与业界讲者带来的分享。',
+        'talks.t1.meta': 'SCST1133 · 2026年11月3日', 'talks.t1.title': '创造性思维',
+        'talks.t1.speaker': 'Dr Zahari Othman · 教学思维与创新中心（CenT-TI）主任',
+        'talks.t1.desc': '讲座探讨批判性、创造性、数学与科学思维，以及高阶思维能力如何帮助解决计算机科学和数据工程问题。',
+        'talks.t1.alt': 'Dr Zahari Othman 创造性思维行业讲座海报',
+        'talks.t2.meta': 'SCST1133 · 2026年11月24日 · 上午10:15',
+        'talks.t2.title': '从业务问题到数据解决方案',
+        'talks.t2.speaker': 'Muhammad Haziq Norazmi · OR Technologies Sdn Bhd 分析工程经理',
+        'talks.t2.desc': '通过 Retail360 案例，讲座介绍了从需求沟通与探索到验证和结项的八阶段分析工程生命周期，并强调在构建数据方案前先理解业务需求。',
+        'talks.t2.alt': 'Muhammad Haziq 主讲的 ORTECH 行业讲座海报',
+        'talks.report': '阅读课程作业报告 ↗',
+
         'hl.title': '亮点与成就', 'hl.sub': '里程碑、荣誉与实时数据。',
         'hl.m1': 'CGPA · KMPk', 'hl.m2': '奖学金 2025', 'hl.m3': 'MYSO 特别奖', 'hl.m4': '数据自动刷新',
         'a1.tag': '国际 · 2026', 'a1.title': 'MYSO 特别奖 — AeroVision Smart Farm',
@@ -226,7 +262,7 @@ window.I18N = {
 
     ta: {
         'meta.title': 'Muhammad Azri · UTM தரவு பொறியியல்',
-        'nav.about': 'அறிமுகம்', 'nav.project': 'திட்டங்கள்', 'nav.coursework': 'பாடநெறிகள்', 'nav.highlights': 'சிறப்பம்சங்கள்',
+        'nav.about': 'அறிமுகம்', 'nav.project': 'திட்டங்கள்', 'nav.coursework': 'பாடநெறிகள்', 'nav.talks': 'தொழில்துறை உரைகள்', 'nav.highlights': 'சிறப்பம்சங்கள்',
         'nav.journey': 'பயணம்', 'nav.contact': 'தொடர்பு', 'nav.music': 'இசை', 'nav.menu': 'மெனுவைத் திற',
         'lang.label': 'மொழியை மாற்று',
 
@@ -267,6 +303,18 @@ window.I18N = {
         'cw.notes': 'ஊடாடும் குறிப்புகள் ↗', 'cw.memo': 'Memorise SCSE1013 ↗', 'cw.repo': 'நிரலாக்கக் களஞ்சியம் ↗',
         'cw.discrete': 'Discrete Structures · Memorise ↗', 'cw.topic7': 'தலைப்பு 07 இணையம் ↗',
         'cw.video': 'விளக்கக்காட்சி வீடியோ (YouTube) ↗', 'cw.assign': 'ஒப்படைப்புக் களஞ்சியம் ↗', 'cw.memoRepo': 'மனப்பாடக் குறிப்புகள் களஞ்சியம் ↗',
+
+        'talks.title': 'தொழில்துறை உரைகள்', 'talks.sub': 'SCST1133 பாடத்தின் கல்வி மற்றும் தொழில்துறை பேச்சாளர்களுடனான இரண்டு அமர்வுகளின் கண்ணோட்டம்.',
+        'talks.t1.meta': 'SCST1133 · 3 நவம்பர் 2026', 'talks.t1.title': 'படைப்புச் சிந்தனை',
+        'talks.t1.speaker': 'Dr Zahari Othman · கற்பித்தல் சிந்தனை மற்றும் புத்தாக்க மையத்தின் (CenT-TI) இயக்குநர்',
+        'talks.t1.desc': 'விமர்சன, படைப்பாற்றல், கணித மற்றும் அறிவியல் சிந்தனைகளையும், கணினி அறிவியல் மற்றும் தரவு பொறியியல் சிக்கல்களைத் தீர்க்க உயர் நிலைச் சிந்தனைத் திறன்கள் எவ்வாறு உதவுகின்றன என்பதையும் இந்த உரை ஆராய்ந்தது.',
+        'talks.t1.alt': 'Dr Zahari Othman வழங்கும் படைப்புச் சிந்தனை தொழில்துறை உரையின் சுவரொட்டி',
+        'talks.t2.meta': 'SCST1133 · 24 நவம்பர் 2026 · காலை 10:15',
+        'talks.t2.title': 'வணிகச் சிக்கல்களிலிருந்து தரவுத் தீர்வுகள் வரை',
+        'talks.t2.speaker': 'Muhammad Haziq Norazmi · OR Technologies Sdn Bhd பகுப்பாய்வு பொறியியல் மேலாளர்',
+        'talks.t2.desc': 'Retail360 வழக்குக் களத்தைப் பயன்படுத்தி, தேவையைப் புரிந்துகொள்வது முதல் சரிபார்ப்பு மற்றும் நிறைவு வரை எட்டு கட்ட பகுப்பாய்வு பொறியியல் வாழ்க்கைச் சுழற்சியை உரை விளக்கியது; தரவுத் தீர்வை உருவாக்கும் முன் வணிகத் தேவையைப் புரிந்துகொள்வதன் முக்கியத்துவத்தையும் வலியுறுத்தியது.',
+        'talks.t2.alt': 'Muhammad Haziq வழங்கும் ORTECH தொழில்துறை உரையின் சுவரொட்டி',
+        'talks.report': 'பாடப்பணி அறிக்கையைப் படிக்க ↗',
 
         'hl.title': 'சிறப்பம்சங்கள் & சாதனைகள்', 'hl.sub': 'மைல்கற்கள், அங்கீகாரம் மற்றும் நேரடித் தரவு.',
         'hl.m1': 'CGPA · KMPk', 'hl.m2': 'புலமைப்பரிசில் நிதி 2025', 'hl.m3': 'MYSO சிறப்பு விருது', 'hl.m4': 'தானியங்கி தரவுப் புதுப்பிப்பு',

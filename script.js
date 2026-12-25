@@ -389,7 +389,7 @@
 
     /* ---------- Scroll reveal ---------- */
     function initReveal() {
-        const targets = $$('.section-head, .course-card, .metric, .award, .telemetry, .tl-card, .contact-card, .music-card, .logo-strip');
+        const targets = $$('.section-head, .course-card, .talk-card, .metric, .award, .telemetry, .tl-card, .contact-card, .music-card, .logo-strip');
         targets.forEach(el => el.classList.add('reveal'));
         const io = new IntersectionObserver(entries => entries.forEach(en => {
             if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
