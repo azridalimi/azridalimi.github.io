@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCST1133 Quick Notes & Quiz — Topics 07 & 10</title>
+  <meta name="description" content="Simple revision notes, interactive flashcards, and high-probability quiz practice for SCST1133 Topic 07 (Career Opportunities & Industry Talk) and Topic 10 (Data Acquisition & Ingestion).">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f6;
+      --text: #181c24;
+      --muted: #5a6475;
+      --border: #dfe3eb;
+      --accent: #2563eb;
+      --accent-soft: #e8f0fe;
+      --accent-2: #0d9488;
+      --accent-2-soft: #e6f7f5;
+      --good: #15803d;
+      --good-soft: #e8f8ee;
+      --bad: #b91c1c;
+      --bad-soft: #fdecec;
+      --warn: #b45309;
+      --warn-soft: #fef6e6;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1218;
+      --surface: #171c26;
+      --surface-alt: #1f2633;
+      --text: #edf1f7;
+      --muted: #98a2b3;
+      --border: #2a3342;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-2: #2dd4bf;
+      --accent-2-soft: rgba(45, 212, 191, 0.13);
+      --good: #4ade80;
+      --good-soft: rgba(74, 222, 128, 0.13);
+      --bad: #f87171;
+      --bad-soft: rgba(248, 113, 113, 0.13);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.13);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12em 0.38em;
+      border-radius: 5px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--surface-alt); border-color: var(--muted); }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.primary:hover { filter: brightness(0.95); }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 24px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 68ch;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .chip.t7 { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+    .chip.t10 { background: var(--accent-2-soft); border-color: transparent; color: var(--accent-2); }
+
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); background: var(--surface-alt); }
+    .tab-btn.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--surface);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .search-input {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      min-width: 220px;
+      flex: 0 1 280px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 12px;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .card li { margin-bottom: 6px; }
+    .card li:last-child { margin-bottom: 0; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 4px;
+    }
+
+    .flow-step {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .flow-step.hi {
+      background: var(--accent-2-soft);
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+
+    .flow-arrow { color: var(--muted); font-weight: 700; }
+
+    .callout {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-soft);
+      border-left: 3px solid var(--warn);
+      font-size: 0.89rem;
+    }
+
+    /* Flashcards */
+    .flash-stage {
+      perspective: 1000px;
+      margin: 12px 0 16px;
+    }
+
+    .flashcard {
+      width: 100%;
+      min-height: 240px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(.22,.61,.36,1);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped { transform: rotateY(180deg); }
+
+    .flash-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .flash-face.back {
+      transform: rotateY(180deg);
+      background: var(--surface-alt);
+    }
+
+    .flash-label {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .flash-topic {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+    }
+
+    .flash-text {
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      font-weight: 600;
+      max-width: 58ch;
+      margin: 12px 0;
+    }
+
+    .flash-hint {
+      position: absolute;
+      bottom: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .flash-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Quiz */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      flex: 1 1 180px;
+      min-width: 120px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-q {
+      margin: 8px 0 12px;
+      font-weight: 650;
+      font-size: 0.98rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-btn.correct {
+      background: var(--good-soft);
+      border-color: var(--good);
+      color: var(--good);
+      font-weight: 600;
+    }
+
+    .opt-btn.wrong {
+      background: var(--bad-soft);
+      border-color: var(--bad);
+      color: var(--bad);
+    }
+
+    .quiz-fb {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .quiz-fb.show { display: block; }
+    .quiz-fb.ok { background: var(--good-soft); color: var(--good); }
+    .quiz-fb.no { background: var(--bad-soft); color: var(--bad); }
+
+    .score-banner {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .score-banner.show { display: block; }
+    .score-banner h3 { margin: 0 0 6px; font-size: 1.25rem; }
+    .score-banner p { margin: 0 0 12px; color: var(--muted); }
+
+    .empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      display: none;
+    }
+
+    footer {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 18px 36px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media print {
+      .topbar, .mode-tabs, .controls-row, #panel-flash, #panel-quiz, footer { display: none !important; }
+      #panel-notes { display: block !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">DE</span>
+        <span>SCST1133 · Topics 07 &amp; 10 Revision</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn" href="index.html">Portfolio</a>
+        <button class="btn" id="print-btn" type="button">Print</button>
+        <button class="btn" id="theme-btn" type="button" aria-label="Toggle theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="hero-eyebrow">Data Engineering Ecosystem · Quiz Prep</p>
+      <h1>Simple Notes &amp; High-Probability Quiz</h1>
+      <p>Fast, focused revision sheet for <strong>Topic 07 (Career Opportunities &amp; Industry Talk)</strong> and <strong>Topic 10 (Data Acquisition &amp; Ingestion)</strong>. Review the notes, flip flashcards, and test yourself with instant explanations.</p>
+      <div class="chips">
+        <span class="chip t7">Topic 07 · Careers &amp; Talks</span>
+        <span class="chip t10">Topic 10 · Acquisition &amp; Ingestion</span>
+        <span class="chip">13 Quiz Questions</span>
+        <span class="chip">12 Flashcards</span>
+      </div>
+    </section>
+
+    <nav class="mode-tabs" role="tablist" aria-label="Study modes">
+      <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="notes">Notes</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="quiz">Quiz (13)</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="flash">Flashcards</button>
+    </nav>
+
+    <!-- NOTES PANEL -->
+    <section class="panel active" id="panel-notes">
+      <div class="controls-row">
+        <div class="filter-group" id="notes-filter">
+          <button class="pill-btn active" type="button" data-filter="all">All Topics</button>
+          <button class="pill-btn" type="button" data-filter="t7">Topic 07</button>
+          <button class="pill-btn" type="button" data-filter="t10">Topic 10</button>
+        </div>
+        <input class="search-input" id="notes-search" type="search" placeholder="Search notes (e.g. CDC, STAR, Kafka)…">
+      </div>
+
+      <div id="notes-list">
+        <h2 class="section-title" data-topic="t7"><span class="chip t7">Topic 07</span> Career Opportunities &amp; Industry Talk</h2>
+
+        <article class="card note-card" data-topic="t7">
+          <h3>1. Key Data Roles — Who Does What?</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Role</th><th>Core Question / Job</th><th>Typical Output</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Data Engineer</strong></td><td><em>"Is the data available and reliable?"</em> Builds &amp; maintains pipelines.</td><td>Pipelines, tables, platforms</td></tr>
+                <tr><td><strong>Analytics Engineer</strong></td><td>Turns raw warehouse tables into clean, tested, documented models.</td><td>Trusted models (e.g. dbt)</td></tr>
+                <tr><td><strong>Data Analyst</strong></td><td><em>"What happened and why?"</em> Queries &amp; visualises historical data.</td><td>Reports, insights, dashboards</td></tr>
+                <tr><td><strong>BI Developer</strong></td><td>Designs reporting solutions &amp; dashboards for operations/managers.</td><td>Dashboards &amp; BI reports</td></tr>
+                <tr><td><strong>Data Scientist</strong></td><td><em>"What is likely to happen?"</em> Statistics &amp; ML for prediction.</td><td>Predictive models, forecasts</td></tr>
+                <tr><td><strong>ML Engineer</strong></td><td>Deploys, monitors &amp; scales ML models in production (<strong>MLOps</strong>).</td><td>Production ML systems</td></tr>
+                <tr><td><strong>Data Architect</strong></td><td>Designs organisation-wide data blueprint, standards &amp; integration.</td><td>Architecture &amp; standards</td></tr>
+                <tr><td><strong>DBA</strong></td><td>Installs, tunes, backs up &amp; secures operational databases.</td><td>Healthy, recoverable DBs</td></tr>
+                <tr><td><strong>Data Steward</strong></td><td>Protects quality, definitions, privacy &amp; compliance across <strong>all stages</strong>.</td><td>Governance &amp; access rules</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card note-card" data-topic="t7">
+          <h3>2. Skills, Job Market &amp; Salaries (Malaysia)</h3>
+          <ul>
+            <li><strong>WEF Future of Jobs 2025:</strong> <em>Big Data Specialist</em> is among the fastest-growing jobs to 2030. <strong>AI increases</strong> demand for data engineers because AI depends on clean, well-governed data.</li>
+            <li><strong>T-Shaped Professional:</strong> <strong>Broad knowledge</strong> across many areas (top of T) + <strong>deep skill</strong> in 1–2 areas (stem of T).</li>
+            <li><strong>Core Starter Stack:</strong> <strong>SQL</strong> (in almost every job ad), <strong>Python</strong>, <strong>Git</strong>, data modelling, ETL/ELT, and cloud basics.</li>
+            <li><strong>Reading Salaries Critically:</strong> Check <strong>sample size</strong> (e.g. 7 postings = <em>indicative only</em>), date, and source. Prefer <strong>median</strong> over average. Remember: <strong>advertised ≠ actual</strong> and <strong>gross ≠ take-home</strong> (before EPF, SOCSO, tax).</li>
+          </ul>
+        </article>
+
+        <article class="card note-card" data-topic="t7">
+          <h3>3. Industry Talks, Portfolio &amp; Interviews</h3>
+          <ul>
+            <li><strong>Talk 1 — Creative Thinking (Dr. Zahari Othman):</strong> <strong>Higher-order thinking</strong> (analysing, evaluating, creating) separates problem-solvers from instruction-followers and is not replaced by AI.</li>
+            <li><strong>Talk 2 — ORTECH (Muhammad Haziq):</strong> <strong>Understand the business problem before choosing technology</strong>, state assumptions clearly, and plan end-to-end delivery.</li>
+            <li><strong>GitHub Profile README:</strong> Introduces you and links to top projects at the top of your profile. <em>Never publish passwords, IC, or matric numbers.</em></li>
+            <li><strong>STAR Interview Method:</strong> <strong>S</strong>ituation → <strong>T</strong>ask → <strong>A</strong>ction → <strong>R</strong>esult.</li>
+          </ul>
+        </article>
+
+        <h2 class="section-title" data-topic="t10"><span class="chip t10">Topic 10</span> Data Acquisition &amp; Ingestion</h2>
+
+        <article class="card note-card" data-topic="t10">
+          <h3>1. Acquisition vs. Ingestion &amp; Data Shapes</h3>
+          <div class="flow">
+            <span class="flow-step">Generation (Acquisition)</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step hi">Ingestion (1st DE-controlled stage)</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">Storage</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">Transform</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-step">Serving</span>
+          </div>
+          <ul>
+            <li><strong>Collection (Topic 4):</strong> Gathering primary data from people (surveys, interviews), often once per study.</li>
+            <li><strong>Data Acquisition:</strong> Capturing/obtaining raw data from sources (sensors, APIs, scraping, third-party datasets).</li>
+            <li><strong>Data Ingestion:</strong> Transporting, routing &amp; landing data reliably into a lake, lakehouse, or warehouse.</li>
+            <li><strong>Data Types:</strong> <strong>Structured</strong> (SQL tables) · <strong>Semi-structured</strong> (JSON, XML — flexible keys/nested) · <strong>Unstructured</strong> (images, PDFs, audio, video).</li>
+          </ul>
+        </article>
+
+        <article class="card note-card" data-topic="t10">
+          <h3>2. Batch vs. Streaming &amp; Movement Patterns</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Concept</th><th>How It Works</th><th>Key Exam Point</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Batch</strong></td><td>Scheduled chunks of <strong>bounded</strong> data (minutes–days).</td><td>Simpler &amp; cheaper (payroll, monthly bills, grades).</td></tr>
+                <tr><td><strong>Streaming</strong></td><td>Continuous <strong>unbounded</strong> events (ms–seconds).</td><td>Use when <strong>late data loses value</strong> (fraud, live bus GPS).</td></tr>
+                <tr><td><strong>Micro-batch</strong></td><td>Small batches every few seconds/minutes.</td><td>Sits between batch and true streaming.</td></tr>
+                <tr><td><strong>Full Load</strong></td><td>Copies the whole table every run.</td><td>Simple, but slow/expensive on large tables.</td></tr>
+                <tr><td><strong>Incremental Load</strong></td><td>Copies only new/changed rows using a <strong>watermark</strong> (<code>updated_at</code>).</td><td>Fast &amp; cheap, <strong>but misses deleted rows</strong>.</td></tr>
+                <tr><td><strong>CDC</strong></td><td>Reads DB <strong>transaction log / WAL</strong> (Debezium, Netflix DBLog).</td><td>Captures inserts, updates <strong>&amp; deletes</strong> with low DB load.</td></tr>
+                <tr><td><strong>Push / Pull / Poll</strong></td><td>Source sends (webhook) / platform reads / platform checks repeatedly.</td><td>Webhook = <strong>Push</strong>.</td></tr>
+                <tr><td><strong>ETL vs. ELT</strong></td><td>Transform before load vs. load raw then transform in target.</td><td>ELT keeps raw data for replay inside cloud platforms.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card note-card" data-topic="t10">
+          <h3>3. APIs, Kafka &amp; Four Reliability Guarantees</h3>
+          <ul>
+            <li><strong>APIs &amp; Scraping Ethics:</strong> Use an <strong>official API or open-data download first</strong> before scraping. HTTP <code>429</code> = <em>Too Many Requests</em> (rate limit → wait/back off &amp; retry).</li>
+            <li><strong>Kafka Basics:</strong> <strong>Producer</strong> publishes events → <strong>Broker / Topic</strong> stores ordered stream → <strong>Consumer</strong> reads &amp; saves its <strong>offset</strong>. IoT often uses <strong>MQTT</strong>.</li>
+            <li><strong>Idempotency:</strong> Re-running a job gives the same result — <strong>prevents duplicates</strong> (unique key + <em>upsert</em>).</li>
+            <li><strong>Schema Contracts:</strong> <strong>Schema Registry</strong> detects <strong>schema drift</strong> (e.g. a renamed or removed column).</li>
+            <li><strong>Checkpointing &amp; DLQ:</strong> <strong>Watermarks</strong> (batch) and <strong>offsets</strong> (stream) prevent gaps; a <strong>Dead-Letter Queue (DLQ)</strong> isolates bad records so they don't block the pipeline.</li>
+            <li><strong>Backpressure:</strong> Buffers/throttles spikes in <strong>asynchronous</strong> pipelines (tightly coupled <strong>synchronous</strong> pipelines stall &amp; rerun from start).</li>
+          </ul>
+          <div class="callout"><strong>Failure-handling loop:</strong> Retry (with exponential back-off) → Dead-letter queue (DLQ) → Checkpoint (offset / watermark).</div>
+        </article>
+
+        <article class="card note-card" data-topic="t10">
+          <h3>4. Architectures &amp; Real-World Case Studies</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Architecture</th><th>Design</th><th>Trade-off</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Lambda</strong></td><td><strong>Batch layer</strong> (history) + <strong>Speed layer</strong> (live) merged in <strong>Serving layer</strong>.</td><td>Accurate &amp; fast, but <strong>duplicate logic</strong> in 2 paths.</td></tr>
+                <tr><td><strong>Kappa</strong></td><td><strong>One streaming backbone</strong>; replays retained event log for history.</td><td>One code path, but needs long log retention.</td></tr>
+                <tr><td><strong>Medallion</strong></td><td><strong>Bronze</strong> (immutable raw) → <strong>Silver</strong> (cleaned) → <strong>Gold</strong> (aggregated/ready).</td><td>Clear quality stages &amp; replay; more storage.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:12px 0 0;font-size:0.9rem;"><strong>Cases to recognise:</strong> <strong>LinkedIn</strong> (Kafka) · <strong>Netflix</strong> (CDC via DBLog) · <strong>Twitter/X</strong> (2023 free API shut-off risk) · <strong>Clearview AI</strong> (fined for face scraping) · <strong>data.gov.my GTFS</strong> (Malaysia live bus/train stream) · <strong>PADU</strong> (integrating ~400 agencies).</p>
+        </article>
+      </div>
+
+      <div class="empty" id="notes-empty">No notes match your search. Try a shorter keyword.</div>
+    </section>
+
+    <!-- QUIZ PANEL -->
+    <section class="panel" id="panel-quiz">
+      <div class="controls-row">
+        <div class="filter-group" id="quiz-filter">
+          <button class="pill-btn active" type="button" data-filter="all">All (13)</button>
+          <button class="pill-btn" type="button" data-filter="t7">Topic 07 (5)</button>
+          <button class="pill-btn" type="button" data-filter="t10">Topic 10 (8)</button>
+        </div>
+        <button class="btn" id="quiz-reset" type="button">Restart Quiz</button>
+      </div>
+
+      <div class="quiz-meta">
+        <span><strong id="quiz-progress-text">0 / 13</strong> answered</span>
+        <div class="progress-bar"><div class="progress-fill" id="quiz-progress-fill"></div></div>
+        <span>Score: <strong id="quiz-score">0</strong></span>
+      </div>
+
+      <div class="score-banner" id="score-banner">
+        <h3 id="score-heading">Nice work!</h3>
+        <p id="score-detail"></p>
+        <button class="btn primary" id="retry-btn" type="button">Try Again</button>
+      </div>
+
+      <div id="quiz-list"></div>
+    </section>
+
+    <!-- FLASHCARDS PANEL -->
+    <section class="panel" id="panel-flash">
+      <div class="controls-row">
+        <div class="filter-group" id="flash-filter">
+          <button class="pill-btn active" type="button" data-filter="all">All (12)</button>
+          <button class="pill-btn" type="button" data-filter="t7">Topic 07</button>
+          <button class="pill-btn" type="button" data-filter="t10">Topic 10</button>
+        </div>
+        <button class="btn" id="flash-shuffle" type="button">Shuffle</button>
+      </div>
+
+      <div class="flash-stage">
+        <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flip flashcard">
+          <div class="flash-face front">
+            <span class="flash-label">Question / Term</span>
+            <span class="chip flash-topic" id="flash-topic-chip">Topic 07</span>
+            <div class="flash-text" id="flash-front"></div>
+            <span class="flash-hint">Click card or press Space to reveal answer</span>
+          </div>
+          <div class="flash-face back">
+            <span class="flash-label">Answer</span>
+            <span class="chip flash-topic" id="flash-topic-chip-back">Topic 07</span>
+            <div class="flash-text" id="flash-back"></div>
+            <span class="flash-hint">Click card to flip back</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flash-nav">
+        <button class="btn" id="flash-prev" type="button">← Previous</button>
+        <span style="font-size:0.9rem;color:var(--muted);font-weight:600;" id="flash-counter">1 / 12</span>
+        <button class="btn primary" id="flash-next" type="button">Next →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>SCST1133 · Data Engineering Ecosystem · Revision Sheet</span>
+    <span>
+      Sources:
+      <a href="https://drshahizan.github.io/scst1133/topic-07/index.html" target="_blank" rel="noopener">Topic 07</a> ·
+      <a href="https://drshahizan.github.io/scst1133/topic-10/index.html" target="_blank" rel="noopener">Topic 10</a>
+    </span>
+  </footer>
+
+  <script>
+    const quizData = [
+      {
+        topic: "t7",
+        q: "A manager asks: 'Why did sales drop last month?' Which role usually answers this?",
+        opts: ["Data Engineer", "Data Analyst", "ML Engineer", "Database Administrator"],
+        ans: 1,
+        fb: "Explaining what happened and why through queries and dashboards is the core of the Data Analyst role."
+      },
+      {
+        topic: "t7",
+        q: "What does it mean to be a 'T-shaped' data professional?",
+        opts: [
+          "Knowing only technical coding skills",
+          "Broad knowledge across many areas plus deep skill in 1–2 areas",
+          "Working exclusively in two companies",
+          "Holding a management title"
+        ],
+        ans: 1,
+        fb: "The top bar of the T represents breadth; the vertical stem represents depth."
+      },
+      {
+        topic: "t7",
+        q: "A salary report claims Data Engineers earn RM 9,500 based on only 7 job postings. What should you conclude?",
+        opts: [
+          "It is guaranteed actual take-home pay",
+          "It is only indicative because the sample size is very small",
+          "It applies equally to every state in Malaysia",
+          "It is more reliable than a sample of 300 postings"
+        ],
+        ans: 1,
+        fb: "Small samples give indicative figures only. Always check source, date, sample size, and remember gross advertised pay ≠ net take-home."
+      },
+      {
+        topic: "t7",
+        q: "Which key lesson from the ORTECH industry talk applies to any data career?",
+        opts: [
+          "Pick the newest technology first",
+          "Understand the business problem before choosing a technology",
+          "Skip planning to save time",
+          "Avoid stating assumptions"
+        ],
+        ans: 1,
+        fb: "ORTECH stressed starting from the business problem and user needs before selecting tools."
+      },
+      {
+        topic: "t7",
+        q: "In the STAR interview method, what does 'A' stand for — and how does AI affect data engineering?",
+        opts: [
+          "Assessment; AI replaces data engineers",
+          "Analysis; AI removes the need for SQL",
+          "Action; AI increases demand for clean, well-governed data",
+          "Answer; AI only affects data analysts"
+        ],
+        ans: 2,
+        fb: "STAR = Situation, Task, Action, Result. AI systems depend on reliable, governed data pipelines."
+      },
+      {
+        topic: "t10",
+        q: "Which statement best separates data acquisition from data ingestion?",
+        opts: [
+          "Acquisition builds charts; ingestion deletes old tables",
+          "Acquisition obtains/captures raw data; ingestion transports and lands it reliably in the platform",
+          "They are exact synonyms for designing a survey",
+          "Ingestion always happens before data is created"
+        ],
+        ans: 1,
+        fb: "Acquisition happens at generation; ingestion is the first lifecycle stage a data engineer controls."
+      },
+      {
+        topic: "t10",
+        q: "What advantage does log-based CDC have over a timestamp-based (updated_at) incremental load?",
+        opts: [
+          "CDC only works with CSV files",
+          "CDC captures deleted rows from the transaction log (WAL)",
+          "CDC requires no database at all",
+          "CDC locks all production tables during every read"
+        ],
+        ans: 1,
+        fb: "Timestamp watermarks miss deletes, while CDC reads inserts, updates, and deletes straight from the transaction log."
+      },
+      {
+        topic: "t10",
+        q: "Which scenario strictly needs streaming ingestion rather than nightly batch ingestion?",
+        opts: [
+          "Monthly employee payroll",
+          "End-of-semester grade reports",
+          "Detecting credit card fraud before approval",
+          "Annual financial summary"
+        ],
+        ans: 2,
+        fb: "Choose streaming when late data loses its value — a fraud alert after approval is too late."
+      },
+      {
+        topic: "t10",
+        q: "A payment gateway sends a webhook to your server, and an external API returns HTTP 429. What are they?",
+        opts: [
+          "Pull ingestion; Page Not Found",
+          "Push ingestion; Too Many Requests (rate limit exceeded)",
+          "Full load; Server Success",
+          "Web scraping; Unauthorized"
+        ],
+        ans: 1,
+        fb: "Webhooks are Push (source initiates on an event). HTTP 429 means rate limit hit — pause/back off and retry."
+      },
+      {
+        topic: "t10",
+        q: "Why should ingestion loads be idempotent, and where should a repeatedly failing malformed record go?",
+        opts: [
+          "To make queries prettier; send to Gold layer",
+          "So re-runs don't create duplicates; isolate in a Dead-Letter Queue (DLQ)",
+          "To avoid using keys; delete it silently",
+          "To encrypt data; send back to the browser"
+        ],
+        ans: 1,
+        fb: "Idempotency (e.g. upsert) prevents duplicates on retry. A DLQ keeps one bad record from blocking the rest of the pipeline."
+      },
+      {
+        topic: "t10",
+        q: "Which pair correctly matches each checkpoint mechanism to its pipeline type?",
+        opts: [
+          "Offset = Batch incremental load; Watermark = Kafka stream",
+          "Watermark = Batch incremental load; Offset = Kafka stream",
+          "Both are only used in web scraping",
+          "Both store API passwords"
+        ],
+        ans: 1,
+        fb: "Watermarks track batch incremental progress (e.g. last updated_at); offsets track a streaming consumer's position in a partition."
+      },
+      {
+        topic: "t10",
+        q: "Which architecture uses a single streaming backbone + log replay, and which Medallion layer holds cleaned data?",
+        opts: [
+          "Lambda; Bronze",
+          "Kappa; Silver",
+          "Kappa; Gold",
+          "ETL; Raw"
+        ],
+        ans: 1,
+        fb: "Kappa eliminates Lambda's duplicate batch/speed logic by replaying one stream log. Medallion: Bronze (raw) → Silver (clean) → Gold (aggregated)."
+      },
+      {
+        topic: "t10",
+        q: "JSON from an API is what data type, and what is the most responsible first choice for getting website data?",
+        opts: [
+          "Structured; scrape as fast as possible",
+          "Semi-structured; use the official API or open-data download first",
+          "Unstructured; ignore Terms of Use",
+          "Metadata only; copy manually every day"
+        ],
+        ans: 1,
+        fb: "JSON has flexible/nested keys (semi-structured). Official APIs/open data (e.g. data.gov.my) are reliable and respect terms & privacy."
+      }
+    ];
+
+    const flashData = [
+      { topic: "t7", q: "Data Engineer vs Data Analyst vs Data Scientist", a: "DE: Is data available & reliable? (pipelines) · DA: What happened & why? (reports) · DS: What is likely to happen? (models)" },
+      { topic: "t7", q: "T-Shaped Professional", a: "Broad knowledge across many areas (top of T) + deep skill in 1–2 core areas (stem of T)." },
+      { topic: "t7", q: "STAR Interview Method", a: "Situation · Task · Action · Result" },
+      { topic: "t7", q: "ORTECH Industry Talk Main Lesson", a: "Understand the business problem and user needs first before choosing any technology." },
+      { topic: "t7", q: "Why prefer Median over Average for salaries?", a: "Median (middle sorted value) is less distorted by extreme outliers. Also check sample size & gross vs net." },
+      { topic: "t10", q: "Data Acquisition vs Data Ingestion", a: "Acquisition captures/obtains raw data at generation; Ingestion transports & lands it reliably in the platform." },
+      { topic: "t10", q: "Incremental Load vs CDC", a: "Incremental uses a watermark (updated_at) and misses deletes. CDC reads the transaction log (WAL) to capture inserts, updates & deletes." },
+      { topic: "t10", q: "HTTP Status Code 429", a: "Too Many Requests — API rate limit exceeded. Wait/exponentially back off and retry." },
+      { topic: "t10", q: "Idempotency", a: "Running the same job once or multiple times gives the exact same result (prevents duplicates on retry, e.g. upsert)." },
+      { topic: "t10", q: "Dead-Letter Queue (DLQ)", a: "Separate holding store for malformed/failing records so they don't block the rest of the pipeline." },
+      { topic: "t10", q: "Lambda vs Kappa Architecture", a: "Lambda = Batch + Speed layers merged in Serving (duplicate logic). Kappa = Single stream backbone; replay log for history." },
+      { topic: "t10", q: "Medallion Layers (Bronze / Silver / Gold)", a: "Bronze = immutable raw · Silver = cleaned & conformed · Gold = aggregated, analytics-ready." }
+    ];
+
+    // Theme toggle
+    const themeBtn = document.getElementById("theme-btn");
+    const savedTheme = localStorage.getItem("scst1133-theme");
+    if (savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeBtn.textContent = "Light";
+    }
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("scst1133-theme", "light");
+        themeBtn.textContent = "Dark";
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("scst1133-theme", "dark");
+        themeBtn.textContent = "Light";
+      }
+    });
+
+    document.getElementById("print-btn").addEventListener("click", () => window.print());
+
+    // Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = {
+      notes: document.getElementById("panel-notes"),
+      quiz: document.getElementById("panel-quiz"),
+      flash: document.getElementById("panel-flash")
+    };
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        Object.entries(panels).forEach(([k, el]) => el.classList.toggle("active", k === target));
+      });
+    });
+
+    // Notes filter + search
+    let notesFilter = "all";
+    const notesSearch = document.getElementById("notes-search");
+    const notesEmpty = document.getElementById("notes-empty");
+
+    function updateNotes() {
+      const q = notesSearch.value.trim().toLowerCase();
+      let shownCards = 0;
+      document.querySelectorAll(".note-card").forEach(card => {
+        const okTopic = notesFilter === "all" || card.dataset.topic === notesFilter;
+        const okText = !q || card.textContent.toLowerCase().includes(q);
+        const show = okTopic && okText;
+        card.style.display = show ? "" : "none";
+        if (show) shownCards++;
+      });
+      document.querySelectorAll(".section-title").forEach(h => {
+        const t = h.dataset.topic;
+        const hasVisible = [...document.querySelectorAll(`.note-card[data-topic="${t}"]`)]
+          .some(c => c.style.display !== "none");
+        h.style.display = hasVisible ? "" : "none";
+      });
+      notesEmpty.style.display = shownCards === 0 ? "block" : "none";
+    }
+
+    document.querySelectorAll("#notes-filter .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#notes-filter .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        notesFilter = btn.dataset.filter;
+        updateNotes();
+      });
+    });
+    notesSearch.addEventListener("input", updateNotes);
+
+    // Quiz
+    let quizFilter = "all";
+    let answeredMap = new Map();
+    const quizList = document.getElementById("quiz-list");
+    const quizProgressText = document.getElementById("quiz-progress-text");
+    const quizProgressFill = document.getElementById("quiz-progress-fill");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const scoreBanner = document.getElementById("score-banner");
+    const scoreHeading = document.getElementById("score-heading");
+    const scoreDetail = document.getElementById("score-detail");
+
+    function currentQuizItems() {
+      return quizData
+        .map((item, idx) => ({ ...item, idx }))
+        .filter(item => quizFilter === "all" || item.topic === quizFilter);
+    }
+
+    function updateQuizStats() {
+      const items = currentQuizItems();
+      const total = items.length;
+      let done = 0, correct = 0;
+      items.forEach(it => {
+        if (answeredMap.has(it.idx)) {
+          done++;
+          if (answeredMap.get(it.idx) === it.ans) correct++;
+        }
+      });
+      quizProgressText.textContent = `${done} / ${total}`;
+      quizProgressFill.style.width = total ? `${(done / total) * 100}%` : "0%";
+      quizScoreEl.textContent = String(correct);
+
+      if (done === total && total > 0) {
+        const pct = Math.round((correct / total) * 100);
+        scoreHeading.textContent = pct >= 85 ? `Ready for the quiz! ${correct}/${total} (${pct}%)` :
+          pct >= 65 ? `Good progress! ${correct}/${total} (${pct}%)` :
+          `Keep reviewing — ${correct}/${total} (${pct}%)`;
+        scoreDetail.textContent = pct >= 85
+          ? "Strong grasp of both roles, patterns, reliability, and architectures."
+          : "Check the red explanations below and flip the flashcards once more.";
+        scoreBanner.classList.add("show");
+      } else {
+        scoreBanner.classList.remove("show");
+      }
+    }
+
+    function renderQuiz() {
+      quizList.innerHTML = "";
+      const items = currentQuizItems();
+      items.forEach((item, displayIndex) => {
+        const card = document.createElement("article");
+        card.className = "quiz-card";
+        const tagClass = item.topic === "t7" ? "t7" : "t10";
+        const tagLabel = item.topic === "t7" ? "Topic 07" : "Topic 10";
+
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:0.78rem;font-weight:700;color:var(--muted);">QUESTION ${displayIndex + 1}</span>
+            <span class="chip ${tagClass}">${tagLabel}</span>
+          </div>
+          <p class="quiz-q">${item.q}</p>
+          <div class="options"></div>
+          <div class="quiz-fb"></div>
+        `;
+
+        const optWrap = card.querySelector(".options");
+        const fb = card.querySelector(".quiz-fb");
+        const picked = answeredMap.has(item.idx) ? answeredMap.get(item.idx) : null;
+
+        item.opts.forEach((optText, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = optText;
+
+          if (picked !== null) {
+            btn.disabled = true;
+            if (oIdx === item.ans) btn.classList.add("correct");
+            else if (oIdx === picked) btn.classList.add("wrong");
+          } else {
+            btn.addEventListener("click", () => {
+              answeredMap.set(item.idx, oIdx);
+              renderQuiz();
+            });
+          }
+          optWrap.appendChild(btn);
+        });
+
+        if (picked !== null) {
+          const ok = picked === item.ans;
+          fb.className = `quiz-fb show ${ok ? "ok" : "no"}`;
+          fb.textContent = (ok ? "Correct! " : "Review: ") + item.fb;
+        }
+
+        quizList.appendChild(card);
+      });
+      updateQuizStats();
+    }
+
+    document.querySelectorAll("#quiz-filter .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#quiz-filter .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        quizFilter = btn.dataset.filter;
+        renderQuiz();
+      });
+    });
+
+    function resetQuiz() {
+      currentQuizItems().forEach(it => answeredMap.delete(it.idx));
+      renderQuiz();
+    }
+    document.getElementById("quiz-reset").addEventListener("click", resetQuiz);
+    document.getElementById("retry-btn").addEventListener("click", resetQuiz);
+    renderQuiz();
+
+    // Flashcards
+    let flashFilter = "all";
+    let deck = [...flashData];
+    let flashIdx = 0;
+
+    const flashcardEl = document.getElementById("flashcard");
+    const flashFront = document.getElementById("flash-front");
+    const flashBack = document.getElementById("flash-back");
+    const flashCounter = document.getElementById("flash-counter");
+    const chipFront = document.getElementById("flash-topic-chip");
+    const chipBack = document.getElementById("flash-topic-chip-back");
+
+    function applyFlashFilter() {
+      deck = flashData.filter(c => flashFilter === "all" || c.topic === flashFilter);
+      flashIdx = 0;
+      renderFlash();
+    }
+
+    function renderFlash() {
+      flashcardEl.classList.remove("flipped");
+      const item = deck[flashIdx];
+      const cls = item.topic === "t7" ? "chip flash-topic t7" : "chip flash-topic t10";
+      const lbl = item.topic === "t7" ? "Topic 07" : "Topic 10";
+      chipFront.className = cls;
+      chipFront.textContent = lbl;
+      chipBack.className = cls;
+      chipBack.textContent = lbl;
+      flashFront.textContent = item.q;
+      flashBack.textContent = item.a;
+      flashCounter.textContent = `${flashIdx + 1} / ${deck.length}`;
+    }
+
+    flashcardEl.addEventListener("click", () => flashcardEl.classList.toggle("flipped"));
+    flashcardEl.addEventListener("keydown", e => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        flashcardEl.classList.toggle("flipped");
+      }
+    });
+    document.getElementById("flash-prev").addEventListener("click", () => {
+      flashIdx = (flashIdx - 1 + deck.length) % deck.length;
+      renderFlash();
+    });
+    document.getElementById("flash-next").addEventListener("click", () => {
+      flashIdx = (flashIdx + 1) % deck.length;
+      renderFlash();
+    });
+    document.getElementById("flash-shuffle").addEventListener("click", () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      flashIdx = 0;
+      renderFlash();
+    });
+    document.querySelectorAll("#flash-filter .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#flash-filter .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        flashFilter = btn.dataset.filter;
+        applyFlashFilter();
+      });
+    });
+    renderFlash();
+  </script>
+</body>
+</html>
