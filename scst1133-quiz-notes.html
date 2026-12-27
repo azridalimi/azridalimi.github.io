@@ -833,6 +833,24 @@
       line-height: 1.45;
     }
 
+    .quiz-q-bm {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.42;
+    }
+
+    .quiz-fb-bm {
+      display: block;
+      margin-top: 4px;
+      opacity: 0.92;
+      font-style: italic;
+      font-size: 0.84rem;
+    }
+
     .options {
       display: grid;
       gap: 8px;
@@ -1567,6 +1585,23 @@
             </div>
           </div>
         </details>
+
+        <!-- KAMUS UTM JB (BM) INSIDE NOTES -->
+        <div class="section-head" data-topic="kamus-notes">
+          <span class="chip cheat">Kamus BM</span>
+          <h2>14. Term Tak Common — Penerangan Santai Student UTM JB</h2>
+        </div>
+
+        <details class="note-card accent-warn" data-topic="both" id="notes-kamus-card" open>
+          <summary class="note-summary">
+            <span class="note-summary-left"><span class="chip cheat">18 Term BM</span> Analogi Kampus UTM JB, Kolej, e-Learning &amp; Skudai</span>
+            <span class="chev">▾</span>
+          </summary>
+          <div class="note-body">
+            <p style="margin:0 0 12px;">Penerangan ringkas dalam <strong>Bahasa Melayu</strong> supaya senang faham &amp; ingat term teknikal masa kuiz. Bila anda tapis <em>Topic 07</em> atau <em>Topic 10</em> (atau guna kotak carian di atas), senarai di bawah ikut ditapis sekali!</p>
+            <div class="kamus-grid" id="notes-kamus-grid"></div>
+          </div>
+        </details>
       </div>
 
       <div class="empty" id="notes-empty">No notes matched your search. Try a shorter keyword like <code>CDC</code>, <code>API</code>, or <code>STAR</code>.</div>
@@ -1582,6 +1617,11 @@
           <button class="pill-btn bad-pill" type="button" data-filter="wrong" id="wrong-filter-btn">Wrong Only (0)</button>
         </div>
         <div class="filter-group">
+          <div class="filter-group" id="quiz-lang">
+            <button class="pill-btn active" type="button" data-lang="both">EN+BM</button>
+            <button class="pill-btn" type="button" data-lang="en">EN</button>
+            <button class="pill-btn" type="button" data-lang="bm">BM</button>
+          </div>
           <button class="btn" id="quiz-shuffle" type="button">Shuffle</button>
           <button class="btn" id="quiz-reset" type="button">Restart</button>
         </div>
@@ -1691,20 +1731,25 @@
       {
         topic: "t7",
         q: "Which role mainly builds and maintains pipelines that make data available and reliable?",
+        qBm: "Peranan manakah yang utamanya membina dan menyelenggara pipeline supaya data sentiasa tersedia dan boleh dipercayai?",
         opts: ["Data Analyst", "Data Engineer", "Data Scientist", "BI Developer"],
         ans: 1,
-        fb: "Data Engineers build and maintain systems that collect, move, clean and store data reliably."
+        fb: "Data Engineers build and maintain systems that collect, move, clean and store data reliably.",
+        fbBm: "Data Engineer membina & jaga sistem yang kumpul, pindah, bersih dan simpan data dengan stabil."
       },
       {
         topic: "t7",
         q: "A manager asks, 'Why did sales drop last month?' Which role usually answers this?",
+        qBm: "Seorang pengurus bertanya, 'Kenapa jualan turun bulan lepas?' Peranan manakah yang biasanya menjawab soalan ini?",
         opts: ["Data Analyst", "Database Administrator", "ML Engineer", "Data Architect"],
         ans: 0,
-        fb: "Explaining what happened and why through reports and dashboards is the core of the Data Analyst role."
+        fb: "Explaining what happened and why through reports and dashboards is the core of the Data Analyst role.",
+        fbBm: "Menjelaskan apa yang berlaku dan sebabnya melalui laporan & dashboard ialah tugas utama Data Analyst."
       },
       {
         topic: "t7",
         q: "What is the main focus of an Analytics Engineer?",
+        qBm: "Apakah fokus utama seorang Analytics Engineer?",
         opts: [
           "Backing up physical server hard drives",
           "Turning raw warehouse tables into clean, tested, documented models for analysis",
@@ -1712,11 +1757,13 @@
           "Negotiating office leases"
         ],
         ans: 1,
-        fb: "Analytics Engineers sit between Data Engineers and Analysts, shaping trusted warehouse models (e.g. using dbt)."
+        fb: "Analytics Engineers sit between Data Engineers and Analysts, shaping trusted warehouse models (e.g. using dbt).",
+        fbBm: "Analytics Engineer berada di tengah antara DE dan Analyst — membentuk model data warehouse yang bersih, diuji & didokumenkan (contoh: dbt)."
       },
       {
         topic: "t7",
         q: "What does a Machine Learning Engineer focus on compared to a Data Scientist?",
+        qBm: "Apakah fokus utama Machine Learning Engineer berbanding Data Scientist?",
         opts: [
           "Designing quarterly Excel charts",
           "Deploying, monitoring and scaling models in production (MLOps)",
@@ -1724,18 +1771,22 @@
           "Manually entering invoice records"
         ],
         ans: 1,
-        fb: "ML Engineers put trained models into production and keep them running reliably."
+        fb: "ML Engineers put trained models into production and keep them running reliably.",
+        fbBm: "ML Engineer deploy model yang dah dilatih ke sistem sebenar (production) dan pantau supaya kekal stabil (MLOps)."
       },
       {
         topic: "t7",
         q: "Which role protects data quality, definitions, privacy and compliance across EVERY stage of the data?",
+        qBm: "Peranan manakah yang menjaga kualiti, definisi, privasi dan pematuhan undang-undang data pada SETIAP peringkat?",
         opts: ["BI Developer", "Data Steward / Governance", "Junior Analyst", "Web Designer"],
         ans: 1,
-        fb: "Data Governance / Data Steward operates horizontally across every stage of the data lifecycle."
+        fb: "Data Governance / Data Steward operates horizontally across every stage of the data lifecycle.",
+        fbBm: "Data Steward / Governance berfungsi merentas semua peringkat kitar hayat data."
       },
       {
         topic: "t7",
         q: "What does a 'T-shaped' data professional have?",
+        qBm: "Apakah ciri seorang profesional data yang 'T-shaped'?",
         opts: [
           "Only programming skills and zero communication skills",
           "Broad knowledge across many areas plus deep skill in one or two areas",
@@ -1743,11 +1794,13 @@
           "Only a management title"
         ],
         ans: 1,
-        fb: "The top bar of the T is breadth across disciplines; the stem is deep expertise in 1–2 areas."
+        fb: "The top bar of the T is breadth across disciplines; the stem is deep expertise in 1–2 areas.",
+        fbBm: "Palang atas T = tahu asas banyak bidang; tiang T = pakar mendalam dalam 1–2 bidang teras."
       },
       {
         topic: "t7",
         q: "After reaching Senior level (5–8 years), which two career tracks typically open up?",
+        qBm: "Selepas mencapai tahap Senior (5–8 tahun), apakah dua laluan kerjaya utama yang biasanya terbuka?",
         opts: [
           "Student track and Intern track",
           "Technical track (Staff/Principal/Architect) and Management track (Manager/Head of Data)",
@@ -1755,11 +1808,13 @@
           "Sales track and Marketing track"
         ],
         ans: 1,
-        fb: "Senior professionals can grow deeper technically (Staff/Architect) or lead people and strategy (Management)."
+        fb: "Senior professionals can grow deeper technically (Staff/Architect) or lead people and strategy (Management).",
+        fbBm: "Boleh berkembang secara teknikal (Staff/Principal/Architect) atau pengurusan pasukan (Manager/Head of Data)."
       },
       {
         topic: "t7",
         q: "A salary report quotes RM 9,500 for Data Engineers based on 7 job postings. What should you conclude?",
+        qBm: "Laporan gaji menyatakan Data Engineer bergaji RM 9,500 berdasarkan hanya 7 iklan kerja. Apakah kesimpulan yang paling tepat?",
         opts: [
           "It is guaranteed actual take-home pay",
           "It is only indicative because the sample size is very small",
@@ -1767,11 +1822,13 @@
           "It is more accurate than a report with 300 postings"
         ],
         ans: 1,
-        fb: "Small samples give indicative figures only. Also check date, source, median vs average, and gross vs net pay."
+        fb: "Small samples give indicative figures only. Also check date, source, median vs average, and gross vs net pay.",
+        fbBm: "Sampel kecil hanya bersifat anggaran/indikatif. Semak juga tarikh, sumber, median vs purata, dan gaji kasar vs bersih."
       },
       {
         topic: "t7",
         q: "Why is the MEDIAN salary usually preferred over the average salary when reading guides?",
+        qBm: "Mengapa gaji MEDIAN biasanya lebih diutamakan berbanding purata (average) dalam laporan gaji?",
         opts: [
           "It is always higher than the average",
           "It is less distorted by extreme high or low outlier values",
@@ -1779,11 +1836,13 @@
           "It only counts fresh graduates"
         ],
         ans: 1,
-        fb: "The median is the middle sorted value, so a few unusually high salaries will not skew it."
+        fb: "The median is the middle sorted value, so a few unusually high salaries will not skew it.",
+        fbBm: "Median ialah nilai tengah — tidak mudah terpengaruh oleh segelintir gaji yang terlalu tinggi atau terlalu rendah (outlier)."
       },
       {
         topic: "t7",
         q: "Which lesson came from the ORTECH industry talk (Muhammad Haziq)?",
+        qBm: "Apakah pengajaran utama daripada ceramah industri ORTECH (Muhammad Haziq)?",
         opts: [
           "Choose the newest hyped technology first",
           "Understand the business problem before choosing a technology",
@@ -1791,11 +1850,13 @@
           "Never state assumptions when data is missing"
         ],
         ans: 1,
-        fb: "ORTECH stressed framing the business problem first, stating assumptions, and planning end-to-end delivery."
+        fb: "ORTECH stressed framing the business problem first, stating assumptions, and planning end-to-end delivery.",
+        fbBm: "ORTECH menekankan supaya fahami masalah bisnes dulu sebelum pilih teknologi, nyatakan andaian & rancang dengan teratur."
       },
       {
         topic: "t7",
         q: "What is the main purpose of a GitHub profile README, and what must you NEVER put in it?",
+        qBm: "Apakah tujuan utama README profil GitHub, dan apakah yang TIDAK BOLEH diletakkan di dalamnya?",
         opts: [
           "Store passwords; avoid adding project links",
           "Introduce you and your projects at the top; never publish passwords, IC or matric numbers",
@@ -1803,11 +1864,13 @@
           "Hide all your repositories from employers"
         ],
         ans: 1,
-        fb: "A profile README showcases your intro and work safely — keep personal/private credentials out of public repos."
+        fb: "A profile README showcases your intro and work safely — keep personal/private credentials out of public repos.",
+        fbBm: "README profil perkenalkan diri & projek anda — jangan sesekali dedah password, no. IC atau no. matrik secara umum."
       },
       {
         topic: "t7",
         q: "In the STAR interview method what does 'A' stand for — and what does WEF 2025 say about AI & Big Data?",
+        qBm: "Dalam kaedah temuduga STAR, apakah maksud 'A' — dan apa dapatan WEF 2025 tentang AI & Big Data?",
         opts: [
           "Assessment; AI eliminates data engineering",
           "Action; Big Data & AI skills are among the fastest-growing to 2030",
@@ -1815,13 +1878,15 @@
           "Answer; AI only affects designers"
         ],
         ans: 1,
-        fb: "STAR = Situation, Task, Action, Result. AI increases the need for clean, well-governed data pipelines."
+        fb: "STAR = Situation, Task, Action, Result. AI increases the need for clean, well-governed data pipelines.",
+        fbBm: "STAR = Situation, Task, Action, Result. AI sebenarnya meningkatkan keperluan terhadap data yang bersih & terurus."
       },
 
       // TOPIC 10 (18 questions)
       {
         topic: "t10",
         q: "Which statement best separates data acquisition from data ingestion?",
+        qBm: "Pernyataan manakah yang paling tepat membezakan 'data acquisition' dengan 'data ingestion'?",
         opts: [
           "Acquisition builds dashboards; ingestion deletes raw data",
           "Acquisition obtains/captures raw data; ingestion transports and lands it reliably in the platform",
@@ -1829,18 +1894,22 @@
           "Ingestion happens before data is generated"
         ],
         ans: 1,
-        fb: "Acquisition happens at generation; ingestion is the first lifecycle stage a data engineer controls."
+        fb: "Acquisition happens at generation; ingestion is the first lifecycle stage a data engineer controls.",
+        fbBm: "Acquisition = dapatkan/rekod data mentah di sumber. Ingestion = angkut & simpan masuk ke platform (peringkat pertama dikawal DE)."
       },
       {
         topic: "t10",
         q: "JSON returned by a REST API is best classified as which type of data?",
+        qBm: "Data JSON yang dipulangkan oleh REST API paling tepat dikelaskan sebagai jenis data apa?",
         opts: ["Structured data", "Semi-structured data", "Unstructured data", "Metadata only"],
         ans: 1,
-        fb: "JSON has keys/values with a flexible, possibly nested shape (which often needs flattening)."
+        fb: "JSON has keys/values with a flexible, possibly nested shape (which often needs flattening).",
+        fbBm: "JSON ada pasangan key/value dengan struktur fleksibel & boleh bersarang (nested), jadi ia data separa berstruktur."
       },
       {
         topic: "t10",
         q: "Which scenario strictly needs streaming ingestion rather than nightly batch ingestion?",
+        qBm: "Senario manakah yang WAJIB menggunakan streaming ingestion berbanding batch waktu malam?",
         opts: [
           "Monthly employee payroll",
           "End-of-semester grade reports",
@@ -1848,11 +1917,13 @@
           "Annual financial report"
         ],
         ans: 2,
-        fb: "If late data loses value (a fraud alert after payment is approved), streaming is required."
+        fb: "If late data loses value (a fraud alert after payment is approved), streaming is required.",
+        fbBm: "Kalau data lambat sudah tak berguna (contoh: amaran penipuan kad selepas bayaran diluluskan), streaming diperlukan."
       },
       {
         topic: "t10",
         q: "What is 'unbounded' data in data engineering?",
+        qBm: "Apakah maksud data 'unbounded' (tiada sempadan) dalam kejuruteraan data?",
         opts: [
           "A CSV file with 100 rows from last month",
           "A continuous stream of events with no planned end (e.g. toll transactions)",
@@ -1860,18 +1931,22 @@
           "Data deleted after 24 hours"
         ],
         ans: 1,
-        fb: "Bounded data has a clear start and end (one day of sales); unbounded data flows continuously."
+        fb: "Bounded data has a clear start and end (one day of sales); unbounded data flows continuously.",
+        fbBm: "Data bounded ada mula & tamat jelas; data unbounded mengalir berterusan 24/7 tanpa penghujung tetap (contoh: tol Skudai)."
       },
       {
         topic: "t10",
         q: "What does an incremental load normally rely on to copy only new or changed rows?",
+        qBm: "Apakah yang biasanya digunakan oleh 'incremental load' untuk menyalin baris baharu atau berubah sahaja?",
         opts: ["Deleting the destination table", "A watermark such as an updated_at timestamp", "Printing the table to PDF", "Random sampling"],
         ans: 1,
-        fb: "A watermark records how far the previous incremental load reached."
+        fb: "A watermark records how far the previous incremental load reached.",
+        fbBm: "Watermark (penanda seperti updated_at) merekod sampai mana proses muat naik terakhir berhenti."
       },
       {
         topic: "t10",
         q: "What key advantage does log-based Change Data Capture (CDC) have over timestamp-based incremental loads?",
+        qBm: "Apakah kelebihan utama CDC berasaskan log berbanding incremental load berasaskan timestamp?",
         opts: [
           "It requires no database at all",
           "It captures deleted rows from the transaction log (WAL) with low source load",
@@ -1879,11 +1954,13 @@
           "It locks production tables during reads"
         ],
         ans: 1,
-        fb: "Timestamp watermarks miss deletes; CDC reads inserts, updates and deletes straight from the DB log (e.g. Debezium, Netflix DBLog)."
+        fb: "Timestamp watermarks miss deletes; CDC reads inserts, updates and deletes straight from the DB log (e.g. Debezium, Netflix DBLog).",
+        fbBm: "Watermark timestamp terlepas rekod yang dipadam (delete); CDC baca terus dari log transaksi (WAL) dengan beban minimum."
       },
       {
         topic: "t10",
         q: "In ELT (as opposed to ETL), where do data transformations take place?",
+        qBm: "Dalam proses ELT (berbanding ETL), di manakah transformasi data dilakukan?",
         opts: [
           "Before extraction on the user's phone",
           "Inside the target data warehouse or lakehouse after loading raw data",
@@ -1891,18 +1968,22 @@
           "They are never performed"
         ],
         ans: 1,
-        fb: "ELT loads raw data first and transforms it using scalable cloud compute (BigQuery, Snowflake, Databricks)."
+        fb: "ELT loads raw data first and transforms it using scalable cloud compute (BigQuery, Snowflake, Databricks).",
+        fbBm: "ELT muat masuk data mentah dahulu, kemudian transform di dalam warehouse/lakehouse cloud."
       },
       {
         topic: "t10",
         q: "A payment gateway triggers a webhook to your server when a sale completes. This is an example of:",
+        qBm: "Payment gateway menghantar webhook ke server anda sebaik bayaran selesai. Ini ialah contoh:",
         opts: ["Pull ingestion", "Push ingestion", "Full load", "Web scraping"],
         ans: 1,
-        fb: "In Push ingestion, the source system initiates the HTTP request immediately when an event happens."
+        fb: "In Push ingestion, the source system initiates the HTTP request immediately when an event happens.",
+        fbBm: "Dalam Push ingestion, sumber yang menghantar data secara automatik bila sesuatu kejadian berlaku."
       },
       {
         topic: "t10",
         q: "An API responds with HTTP status code 429. What does it mean and how should your pipeline respond?",
+        qBm: "Sebuah API memulangkan kod status HTTP 429. Apakah maksudnya dan bagaimana pipeline patut bertindak?",
         opts: [
           "Success — stop retrying",
           "Not Found — delete the endpoint",
@@ -1910,11 +1991,13 @@
           "Server error — scrape the HTML immediately"
         ],
         ans: 2,
-        fb: "429 means you hit the rate limit. Use exponential back-off before retrying."
+        fb: "429 means you hit the rate limit. Use exponential back-off before retrying.",
+        fbBm: "429 bermaksud had permintaan (rate limit) dicapai — tunggu sekejap secara berperingkat (exponential back-off) lalu cuba semula."
       },
       {
         topic: "t10",
         q: "Why is cursor-based pagination preferred over offset pagination for frequently updated APIs?",
+        qBm: "Mengapa cursor-based pagination lebih digemari berbanding offset pagination untuk API yang kerap dikemas kini?",
         opts: [
           "It encrypts the JSON automatically",
           "It uses a token pointing to the next set so results stay accurate when new rows arrive",
@@ -1922,32 +2005,40 @@
           "It returns all rows in one giant page"
         ],
         ans: 1,
-        fb: "With offset pagination, newly inserted records can shift pages and cause skipped or duplicate rows."
+        fb: "With offset pagination, newly inserted records can shift pages and cause skipped or duplicate rows.",
+        fbBm: "Offset pagination boleh terskip atau berulang rekod bila data baharu masuk; cursor guna token penanda yang kekal tepat."
       },
       {
         topic: "t10",
         q: "In Apache Kafka, which component reads events from a topic and tracks its position using an offset?",
+        qBm: "Dalam Apache Kafka, komponen manakah yang membaca event daripada topik dan menyimpan kedudukannya guna offset?",
         opts: ["Producer", "Consumer", "Watermark", "Bastion host"],
         ans: 1,
-        fb: "Producers publish to topics on brokers; Consumers subscribe, read, and save their offset."
+        fb: "Producers publish to topics on brokers; Consumers subscribe, read, and save their offset.",
+        fbBm: "Producer menghantar ke topik; Consumer membaca & menyimpan nombor posisi bacaan terakhir (offset)."
       },
       {
         topic: "t10",
         q: "Which lightweight publish-subscribe protocol is designed specifically for IoT devices on unreliable networks?",
+        qBm: "Protokol publish-subscribe ringan manakah yang direka khas untuk peranti IoT di rangkaian tidak stabil?",
         opts: ["SFTP", "MQTT", "HTML", "CSS"],
         ans: 1,
-        fb: "MQTT is built for low-power IoT sensors sending frequent small messages."
+        fb: "MQTT is built for low-power IoT sensors sending frequent small messages.",
+        fbBm: "MQTT sangat sesuai untuk sensor IoT berkuasa rendah yang menghantar mesej kecil secara berterusan."
       },
       {
         topic: "t10",
         q: "A source database silently renames a column from 'price' to 'unit_price'. What is this called?",
+        qBm: "Database sumber menukar nama kolum daripada 'price' kepada 'unit_price' tanpa amaran. Apakah istilah untuk keadaan ini?",
         opts: ["Schema drift", "Idempotency", "Backpressure", "Pagination"],
         ans: 0,
-        fb: "Schema drift is an unexpected structural change in source data; a Schema Registry helps catch it."
+        fb: "Schema drift is an unexpected structural change in source data; a Schema Registry helps catch it.",
+        fbBm: "Schema drift ialah perubahan struktur data tanpa amaran; Schema Registry membantu mengesannya awal."
       },
       {
         topic: "t10",
         q: "Why should ingestion loads be idempotent?",
+        qBm: "Mengapa proses muat masuk data (ingestion) mesti bersifat 'idempotent'?",
         opts: [
           "To make API keys public",
           "So re-running a failed job does not create duplicate records",
@@ -1955,32 +2046,40 @@
           "To disable primary keys"
         ],
         ans: 1,
-        fb: "Idempotent operations (e.g. upsert with a unique key) produce the same outcome whether run once or many times."
+        fb: "Idempotent operations (e.g. upsert with a unique key) produce the same outcome whether run once or many times.",
+        fbBm: "Supaya bila job gagal dijalankan semula, tidak berlaku rekod berulang/duplicate (contoh guna upsert dengan kunci unik)."
       },
       {
         topic: "t10",
         q: "A corrupted record keeps failing after multiple retries. Where should it be routed so the pipeline doesn't stall?",
+        qBm: "Satu rekod rosak terus gagal walaupun dah dicuba semula banyak kali. Ke manakah ia patut dihantar supaya pipeline tak tersekat?",
         opts: ["The Gold layer", "A Dead-Letter Queue (DLQ)", "The production BI dashboard", "Silently dropped with no log"],
         ans: 1,
-        fb: "A DLQ isolates failing records for later inspection so valid data keeps flowing."
+        fb: "A DLQ isolates failing records for later inspection so valid data keeps flowing.",
+        fbBm: "DLQ mengasingkan rekod rosak untuk semakan kemudian supaya data lain yang sah tetap mengalir lancar."
       },
       {
         topic: "t10",
         q: "Which architecture uses a single streaming backbone and replays the retained log to reprocess history?",
+        qBm: "Seni bina manakah yang guna satu tulang belakang streaming sahaja dan main semula (replay) log untuk proses data lama?",
         opts: ["Lambda architecture", "Kappa architecture", "Medallion architecture", "Synchronous ETL"],
         ans: 1,
-        fb: "Kappa avoids Lambda's duplicate batch + speed codebase by keeping one streaming log for replay."
+        fb: "Kappa avoids Lambda's duplicate batch + speed codebase by keeping one streaming log for replay.",
+        fbBm: "Kappa mengelakkan duplikasi kod batch + speed seperti dalam Lambda dengan mengekalkan satu log streaming untuk replay."
       },
       {
         topic: "t10",
         q: "In a Medallion lakehouse architecture, which layer holds cleaned and conformed data?",
+        qBm: "Dalam seni bina lakehouse Medallion, lapisan manakah yang menyimpan data yang sudah dibersihkan dan diseragamkan?",
         opts: ["Bronze layer", "Silver layer", "Gold layer", "Quarantine layer"],
         ans: 1,
-        fb: "Bronze = immutable raw · Silver = cleaned & conformed · Gold = aggregated & analytics-ready."
+        fb: "Bronze = immutable raw · Silver = cleaned & conformed · Gold = aggregated & analytics-ready.",
+        fbBm: "Bronze = mentah asal · Silver = bersih & seragam · Gold = diagregat & sedia untuk analisis/dashboard."
       },
       {
         topic: "t10",
         q: "Which Malaysian law specifically governs data sharing between federal public sector agencies (in force 28 April 2025)?",
+        qBm: "Undang-undang Malaysia manakah yang mengawal perkongsian data antara agensi sektor awam persekutuan (berkuat kuasa 28 April 2025)?",
         opts: [
           "Copyright Act 1987",
           "Data Sharing Act 2025",
@@ -1988,7 +2087,8 @@
           "Road Transport Act 1987"
         ],
         ans: 1,
-        fb: "The Data Sharing Act 2025 regulates sharing across federal public agencies (alongside PDPA 2010/2024 for personal data)."
+        fb: "The Data Sharing Act 2025 regulates sharing across federal public agencies (alongside PDPA 2010/2024 for personal data).",
+        fbBm: "Akta Perkongsian Data 2025 (Data Sharing Act 2025) mengawal perkongsian data antara agensi persekutuan."
       }
     ];
 
@@ -2126,6 +2226,7 @@
     const letters = ["A", "B", "C", "D"];
     let quizOrder = quizData.map((_, i) => i);
     let quizFilter = "all";
+    let quizLang = "both";
     let retrySet = null;
     let answeredMap = new Map();
 
@@ -2221,12 +2322,18 @@
         const tagClass = item.topic === "t7" ? "t7" : "t10";
         const tagLabel = item.topic === "t7" ? "Topic 07" : "Topic 10";
 
+        const qHtml = quizLang === "en"
+          ? `${item.q}`
+          : quizLang === "bm"
+          ? `${item.qBm}`
+          : `${item.q}<span class="quiz-q-bm">${item.qBm}</span>`;
+
         card.innerHTML = `
           <div class="quiz-top">
             <span class="quiz-num">Question ${displayIndex + 1} of ${items.length}</span>
             <span class="chip ${tagClass}">${tagLabel}</span>
           </div>
-          <p class="quiz-q">${item.q}</p>
+          <p class="quiz-q">${qHtml}</p>
           <div class="options"></div>
           <div class="quiz-fb"></div>
         `;
@@ -2256,7 +2363,15 @@
         if (picked !== null) {
           const ok = picked === item.ans;
           fb.className = `quiz-fb show ${ok ? "ok" : "no"}`;
-          fb.textContent = (ok ? "✓ Correct! " : "✕ Review: ") + item.fb;
+          const prefixEn = ok ? "✓ Correct! " : "✕ Review: ";
+          const prefixBm = ok ? "✓ Betul! " : "✕ Semak semula: ";
+          if (quizLang === "en") {
+            fb.textContent = prefixEn + item.fb;
+          } else if (quizLang === "bm") {
+            fb.textContent = prefixBm + item.fbBm;
+          } else {
+            fb.innerHTML = `${prefixEn}${item.fb}<span class="quiz-fb-bm">${prefixBm}${item.fbBm}</span>`;
+          }
         }
 
         quizList.appendChild(card);
@@ -2270,6 +2385,15 @@
         btn.classList.add("active");
         retrySet = null;
         quizFilter = btn.dataset.filter;
+        renderQuiz();
+      });
+    });
+
+    document.querySelectorAll("#quiz-lang .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#quiz-lang .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        quizLang = btn.dataset.lang;
         renderQuiz();
       });
     });
@@ -2515,6 +2639,47 @@
     const kamusSearch = document.getElementById("kamus-search");
     const kamusEmpty = document.getElementById("kamus-empty");
 
+    const notesKamusGrid = document.getElementById("notes-kamus-grid");
+
+    function createKamusCard(item) {
+      const card = document.createElement("article");
+      card.className = `kamus-card ${item.topic === "t7" ? "accent-t7" : "accent-t10"}`;
+      const tagClass = item.topic === "t7" ? "t7" : "t10";
+      const tagLabel = item.topic === "t7" ? "Topik 07" : "Topik 10";
+      card.innerHTML = `
+        <div class="kamus-head">
+          <h3 class="kamus-term">${item.term}</h3>
+          <span class="chip ${tagClass}">${tagLabel}</span>
+        </div>
+        <p class="kamus-def">${item.def}</p>
+        <div class="kamus-utm">
+          <strong>Analogi Student UTM JB</strong>
+          ${item.utm}
+        </div>
+      `;
+      return card;
+    }
+
+    function renderNotesKamus() {
+      if (!notesKamusGrid) return;
+      const q = notesSearch.value.trim().toLowerCase();
+      const filtered = kamusData.filter(item => {
+        const okTopic = notesFilter === "all" || item.topic === notesFilter;
+        const okText = !q ||
+          item.term.toLowerCase().includes(q) ||
+          item.def.toLowerCase().includes(q) ||
+          item.utm.toLowerCase().includes(q);
+        return okTopic && okText;
+      });
+      notesKamusGrid.innerHTML = "";
+      filtered.forEach(item => notesKamusGrid.appendChild(createKamusCard(item)));
+      const head = document.querySelector('.section-head[data-topic="kamus-notes"]');
+      const card = document.getElementById("notes-kamus-card");
+      const show = filtered.length > 0;
+      if (head) head.style.display = show ? "" : "none";
+      if (card) card.style.display = show ? "" : "none";
+    }
+
     function renderKamus() {
       const q = kamusSearch.value.trim().toLowerCase();
       const filtered = kamusData.filter(item => {
@@ -2527,24 +2692,7 @@
       });
 
       kamusGrid.innerHTML = "";
-      filtered.forEach(item => {
-        const card = document.createElement("article");
-        card.className = `kamus-card ${item.topic === "t7" ? "accent-t7" : "accent-t10"}`;
-        const tagClass = item.topic === "t7" ? "t7" : "t10";
-        const tagLabel = item.topic === "t7" ? "Topik 07" : "Topik 10";
-        card.innerHTML = `
-          <div class="kamus-head">
-            <h3 class="kamus-term">${item.term}</h3>
-            <span class="chip ${tagClass}">${tagLabel}</span>
-          </div>
-          <p class="kamus-def">${item.def}</p>
-          <div class="kamus-utm">
-            <strong>Analogi Student UTM JB</strong>
-            ${item.utm}
-          </div>
-        `;
-        kamusGrid.appendChild(card);
-      });
+      filtered.forEach(item => kamusGrid.appendChild(createKamusCard(item)));
       kamusEmpty.style.display = filtered.length === 0 ? "block" : "none";
     }
 
@@ -2557,7 +2705,12 @@
       });
     });
     kamusSearch.addEventListener("input", renderKamus);
+    notesSearch.addEventListener("input", renderNotesKamus);
+    document.querySelectorAll("#notes-filter .pill-btn").forEach(btn => {
+      btn.addEventListener("click", renderNotesKamus);
+    });
     renderKamus();
+    renderNotesKamus();
   </script>
 </body>
 </html>
