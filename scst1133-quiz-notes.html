@@ -1065,6 +1065,68 @@
       .flashcard { min-height: 250px; }
     }
 
+    .kamus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 13px;
+    }
+
+    .kamus-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .kamus-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .kamus-card.accent-t7 { border-top: 3px solid var(--t7); }
+    .kamus-card.accent-t10 { border-top: 3px solid var(--t10); }
+
+    .kamus-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kamus-term {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 750;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .kamus-def {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--text-soft);
+    }
+
+    .kamus-utm {
+      margin-top: auto;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      font-size: 0.84rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .kamus-utm strong {
+      color: var(--t10);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 2px;
+    }
+
     @media print {
       #scroll-progress, .topbar, .mode-bar, .controls-row, #panel-flash, #panel-quiz, #top-btn, footer { display: none !important; }
       body { background: #fff; }
@@ -1131,6 +1193,9 @@
         </button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="flash">
           Flashcards <span class="tab-count">22</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="kamus">
+          Kamus UTM (BM) <span class="tab-count">18</span>
         </button>
       </nav>
     </div>
@@ -1585,6 +1650,28 @@
         <button class="btn primary" id="flash-next" type="button">Next →</button>
       </div>
     </section>
+
+    <!-- ==================== KAMUS UTM (BM) PANEL ==================== -->
+    <section class="panel" id="panel-kamus">
+      <div class="callout indigo" style="margin-top:0;margin-bottom:16px;">
+        <strong>Kamus Santai Student UTM JB (BM):</strong> Penerangan mudah untuk term teknikal yang jarang dengar — guna contoh harian sekitar kampus Skudai, kolej, e-Learning, HEP &amp; Johor Bahru supaya senang ingat masa kuiz!
+      </div>
+
+      <div class="controls-row">
+        <div class="filter-group" id="kamus-filter">
+          <button class="pill-btn active" type="button" data-filter="all">Semua (18)</button>
+          <button class="pill-btn" type="button" data-filter="t7">Topik 07 (5)</button>
+          <button class="pill-btn t10-pill" type="button" data-filter="t10">Topik 10 (13)</button>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input class="search-input" id="kamus-search" type="search" placeholder="Cari term (cth. CDC, DLQ, Offset, Median)…">
+        </div>
+      </div>
+
+      <div class="kamus-grid" id="kamus-grid"></div>
+      <div class="empty" id="kamus-empty">Tiada term yang sepadan. Cuba kata kunci lain.</div>
+    </section>
   </main>
 
   <button id="top-btn" type="button" aria-label="Back to top">↑</button>
@@ -1970,7 +2057,8 @@
     const panels = {
       notes: document.getElementById("panel-notes"),
       quiz: document.getElementById("panel-quiz"),
-      flash: document.getElementById("panel-flash")
+      flash: document.getElementById("panel-flash"),
+      kamus: document.getElementById("panel-kamus")
     };
     function switchTab(target) {
       tabBtns.forEach(b => {
@@ -2242,6 +2330,10 @@
         .map(({ i }) => i);
       flashIdx = 0;
       renderFlash();
+      });
+    });
+    kamusSearch.addEventListener("input", renderKamus);
+    renderKamus();
     }
 
     function renderFlash() {
@@ -2273,24 +2365,44 @@
       } else if (e.key === "ArrowRight") {
         flashIdx = (flashIdx + 1) % deck.length;
         renderFlash();
+      });
+    });
+    kamusSearch.addEventListener("input", renderKamus);
+    renderKamus();
       } else if (e.key === "ArrowLeft") {
         flashIdx = (flashIdx - 1 + deck.length) % deck.length;
         renderFlash();
+      });
+    });
+    kamusSearch.addEventListener("input", renderKamus);
+    renderKamus();
       }
     });
     document.getElementById("flash-prev").addEventListener("click", () => {
       flashIdx = (flashIdx - 1 + deck.length) % deck.length;
       renderFlash();
+      });
+    });
+    kamusSearch.addEventListener("input", renderKamus);
+    renderKamus();
     });
     document.getElementById("flash-next").addEventListener("click", () => {
       flashIdx = (flashIdx + 1) % deck.length;
       renderFlash();
+      });
+    });
+    kamusSearch.addEventListener("input", renderKamus);
+    renderKamus();
     });
     flashMasterBtn.addEventListener("click", () => {
       const dataIdx = deck[flashIdx];
       if (mastered.has(dataIdx)) mastered.delete(dataIdx);
       else mastered.add(dataIdx);
       renderFlash();
+      });
+    });
+    kamusSearch.addEventListener("input", renderKamus);
+    renderKamus();
     });
     document.getElementById("flash-shuffle").addEventListener("click", () => {
       for (let i = deck.length - 1; i > 0; i--) {
@@ -2299,6 +2411,10 @@
       }
       flashIdx = 0;
       renderFlash();
+      });
+    });
+    kamusSearch.addEventListener("input", renderKamus);
+    renderKamus();
     });
     document.querySelectorAll("#flash-filter .pill-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -2309,6 +2425,167 @@
       });
     });
     renderFlash();
+
+    // Kamus UTM JB (BM)
+    const kamusData = [
+      {
+        topic: "t7",
+        term: "T-Shaped Skills",
+        def: "Pengetahuan luas merentas banyak bidang (palang atas huruf T) + kepakaran mendalam dalam 1–2 bidang teras (tiang huruf T).",
+        utm: "Macam student FC UTM: asas web, networking & database semua tahu sikit (senang sembang satu team), tapi bila masuk SQL & Python memang betul-betul padu."
+      },
+      {
+        topic: "t7",
+        term: "Median vs Average (Gaji)",
+        def: "Median ialah nilai tengah apabila angka disusun; tidak mudah 'menipu' bila ada nilai terlalu tinggi atau rendah berbanding purata (average).",
+        utm: "Kalau 5 kawan sekolej (KTC/KDOJ) bajet makan RM15 sehari tapi ada sorang anak dato belanja RM500, average jadi RM112 (pelik!), sedangkan median tetap RM15 — lagi realistik."
+      },
+      {
+        topic: "t7",
+        term: "Analytics Engineer (dbt)",
+        def: "Role yang tukar jadual data mentah dalam warehouse jadi model data yang bersih, diuji dan didokumenkan supaya analyst boleh terus guna.",
+        utm: "Macam AJK Data kelab kat UTM yg kemaskan Google Sheet mentah peserta (buang nama duplicate, betulkan ejaan fakulti) sebelum serah kat Presiden buat laporan."
+      },
+      {
+        topic: "t7",
+        term: "MLOps",
+        def: "Amalan untuk deploy, pantau (monitor) dan kekalkan model Machine Learning supaya berjalan stabil dalam sistem sebenar.",
+        utm: "Bukan setakat buat model AI siap masa present PSM/FYP je — MLOps ni jaga supaya model tu sentiasa hidup, laju & tepat bila 10,000 user guna serentak."
+      },
+      {
+        topic: "t7",
+        term: "Data Steward / Governance",
+        def: "Individu/pasukan yang jaga kualiti, definisi, privasi, akses dan pematuhan undang-undang data di semua peringkat.",
+        utm: "Macam Setiausaha & Biro Disiplin kolej/HEP yang tentukan siapa boleh tengok senarai no. IC atau rekod pelajar, serta pastikan semua borang ikut format rasmi."
+      },
+      {
+        topic: "t10",
+        term: "Data Acquisition vs Ingestion",
+        def: "Acquisition = dapatkan/rekod data mentah dari sumber. Ingestion = angkut & simpan data tu dengan selamat ke dalam platform data.",
+        utm: "Acquisition macam student scan QR kehadiran kat pintu Dewan Sultan Iskandar. Ingestion ialah proses hantar rekod scan tu masuk terus ke sistem UTMMy/database tanpa hilang."
+      },
+      {
+        topic: "t10",
+        term: "Bounded vs Unbounded Data",
+        def: "Bounded = data yang ada mula & tamat yang jelas. Unbounded = aliran data berterusan tanpa penghujung tetap.",
+        utm: "Bounded macam senarai pelajar daftar kursus Semester 1 (tutup tarikh, habis). Unbounded macam transaksi Touch 'n Go kat tol Skudai / CIQ JB yang jalan 24 jam tak berhenti."
+      },
+      {
+        topic: "t10",
+        term: "Watermark (Incremental Load)",
+        def: "Penanda nilai terakhir (contoh: tarikh updated_at) supaya pipeline hanya salin rekod baru atau berubah sahaja.",
+        utm: "Macam bookmark kat slide kuliah Dr. Shahizan — esok nak ulang kaji cuma sambung dari slide terakhir, tak payah baca balik dari page 1."
+      },
+      {
+        topic: "t10",
+        term: "Change Data Capture (CDC) & WAL",
+        def: "Teknik baca log transaksi database (Write-Ahead Log) untuk kesan insert, update DAN delete tanpa bebankan sistem utama.",
+        utm: "Macam buku log pak guard kat pintu pagar UTM (atau resit bank): setiap perubahan & rekod padam (keluar/delete) tercatat terus, tak payah semak semua bilik satu-satu."
+      },
+      {
+        topic: "t10",
+        term: "Idempotency (Idempotent)",
+        def: "Operasi yang bagi hasil yang sama walaupun dijalankan sekali atau berkali-kali — elak data berulang (duplicate).",
+        utm: "Macam masa Wi-Fi kolej slow & kita tertekan butang Submit e-Learning 3 kali. Kalau sistem tu idempotent, fail tetap masuk sekali je, tak jadi 3 submission."
+      },
+      {
+        topic: "t10",
+        term: "Schema Drift",
+        def: "Perubahan struktur data sumber tanpa amaran (contoh: nama kolum ditukar atau jenis data nombor jadi teks).",
+        utm: "Macam borang Google Form kelab yang tiba-tiba tukar tajuk kolum 'No_Matrik' jadi 'ID_Pelajar' tanpa bagitahu — skrip auto kita terus error sebab cari kolum lama!"
+      },
+      {
+        topic: "t10",
+        term: "Dead-Letter Queue (DLQ)",
+        def: "Tempat simpanan berasingan untuk rekod rosak/gagal berulang kali supaya tak menyekat aliran data lain.",
+        utm: "Macam bakul 'Borang Tak Lengkap' kat kaunter HEP. Borang rosak letak tepi untuk semak nanti, supaya barisan pelajar lain yang borang lengkap boleh jalan laju."
+      },
+      {
+        topic: "t10",
+        term: "Backpressure",
+        def: "Mekanisme perlahan/tampan (buffer) aliran data bila trafik mencanak supaya sistem atau sumber tak tumbang.",
+        utm: "Macam polis trafik/palang kat jalan Skudai atau pintu masuk FESKO bila sesak — kawal kemasukan sikit-sikit supaya jalan kat dalam tak jem teruk."
+      },
+      {
+        topic: "t10",
+        term: "Offset (dalam Kafka)",
+        def: "Nombor kedudukan mesej terakhir yang telah dibaca oleh consumer dalam sesuatu topik/partition.",
+        utm: "Macam penanda episod & minit terakhir kat Netflix (atau nombor giliran Klinik Kesihatan UTM). Kalau sistem terpadam, bila hidup balik dia sambung tepat kat nombor tu."
+      },
+      {
+        topic: "t10",
+        term: "Cursor-based Pagination",
+        def: "Kaedah tarik data API secara berperingkat guna token penanda posisi, bukan nombor muka surat (offset).",
+        utm: "Macam penanda 'sambung lepas nama Ali' berbanding 'buka page 3'. Kalau ada pelajar baru daftar masuk kat page 1, penanda cursor tak buat kita terskip atau terbaca dua kali."
+      },
+      {
+        topic: "t10",
+        term: "Webhook (Push) vs Polling",
+        def: "Push/Webhook = sumber hantar data terus bila ada kejadian. Polling = sistem kita semak sumber berulang kali.",
+        utm: "Webhook macam notification WhatsApp grup kelas yg terus bunyi bila ada mesej masuk. Polling macam kita asyik refresh UTMMy setiap 5 minit nak tengok markah kuiz keluar ke belum."
+      },
+      {
+        topic: "t10",
+        term: "Lambda vs Kappa Architecture",
+        def: "Lambda guna 2 laluan (Batch + Speed). Kappa guna 1 laluan streaming sahaja & ulang main (replay) log lama bila perlu.",
+        utm: "Lambda macam urus 2 fail kerja (satu kira penuh malam, satu kira live — penat nak maintain dua). Kappa guna 1 aliran je; nak kira semula cuma rewind rekod lama."
+      },
+      {
+        topic: "t10",
+        term: "Medallion (Bronze → Silver → Gold)",
+        def: "Susunan lapisan simpanan lakehouse: Bronze (mentah asal), Silver (dibersihkan & diseragamkan), Gold (siap untuk dashboard).",
+        utm: "Macam buat assignment data UTM: Bronze = fail raw baru download dari data.gov.my, Silver = dah buang null/dup & betulkan tarikh, Gold = graf cantik siap present depan pensyarah!"
+      }
+    ];
+
+    let kamusFilter = "all";
+    const kamusGrid = document.getElementById("kamus-grid");
+    const kamusSearch = document.getElementById("kamus-search");
+    const kamusEmpty = document.getElementById("kamus-empty");
+
+    function renderKamus() {
+      const q = kamusSearch.value.trim().toLowerCase();
+      const filtered = kamusData.filter(item => {
+        const okTopic = kamusFilter === "all" || item.topic === kamusFilter;
+        const okText = !q ||
+          item.term.toLowerCase().includes(q) ||
+          item.def.toLowerCase().includes(q) ||
+          item.utm.toLowerCase().includes(q);
+        return okTopic && okText;
+      });
+
+      kamusGrid.innerHTML = "";
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = `kamus-card ${item.topic === "t7" ? "accent-t7" : "accent-t10"}`;
+        const tagClass = item.topic === "t7" ? "t7" : "t10";
+        const tagLabel = item.topic === "t7" ? "Topik 07" : "Topik 10";
+        card.innerHTML = `
+          <div class="kamus-head">
+            <h3 class="kamus-term">${item.term}</h3>
+            <span class="chip ${tagClass}">${tagLabel}</span>
+          </div>
+          <p class="kamus-def">${item.def}</p>
+          <div class="kamus-utm">
+            <strong>Analogi Student UTM JB</strong>
+            ${item.utm}
+          </div>
+        `;
+        kamusGrid.appendChild(card);
+      });
+      kamusEmpty.style.display = filtered.length === 0 ? "block" : "none";
+    }
+
+    document.querySelectorAll("#kamus-filter .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#kamus-filter .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        kamusFilter = btn.dataset.filter;
+        renderKamus();
+      });
+    });
+    kamusSearch.addEventListener("input", renderKamus);
+    renderKamus();
   </script>
 </body>
 </html>
