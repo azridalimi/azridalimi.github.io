@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 27 Dec 2026, 16:02 (MYT) |
-| **Total commits** | 145 |
+| **Last update** | 27 Dec 2026, 16:06 (MYT) |
+| **Total commits** | 146 |
 | **Active days** | 12 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Sun, 27 Dec 2026 | 5 | 🧱 Content / Layout (3), 📝 Docs (1), 🐛 Fix (1) |
+| Sun, 27 Dec 2026 | 6 | 🧱 Content / Layout (4), 📝 Docs (1), 🐛 Fix (1) |
 | Fri, 25 Dec 2026 | 15 | 🧱 Content / Layout (3), 🐛 Fix (4), 🖼️ Assets (3), 🎨 Styling (2), 📝 Docs (2), 🗑️ Cleanup (1) |
 | Tue, 22 Dec 2026 | 2 | 🎨 Styling (1), 🧱 Content / Layout (1) |
 | Mon, 21 Dec 2026 | 5 | 🧱 Content / Layout (5) |
@@ -32,6 +32,7 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 16:06 | 🧱 Content / Layout | Add inline BM UTM JB extra notes inside each subtopic section | [`9f86f81`](https://github.com/azridalimi/azridalimi.github.io/commit/9f86f81da3a7d5d24b7e3273e4e680b52de5517e) |
 | 16:02 | 🧱 Content / Layout | Include Kamus BM in Notes and add bilingual EN/BM quiz mode | [`66bb38f`](https://github.com/azridalimi/azridalimi.github.io/commit/66bb38fb959daf5be0d4a10649a2cecf2c8428bd) |
 | 15:56 | 🐛 Fix | Fix JS syntax error preventing buttons from working | [`b80773f`](https://github.com/azridalimi/azridalimi.github.io/commit/b80773ffbece07db56cf38e8b9e3caa9416177d1) |
 | 15:50 | 📝 Docs | Add Kamus UTM JB (BM) tab with 18 student-friendly term analogies | [`a30bb68`](https://github.com/azridalimi/azridalimi.github.io/commit/a30bb68625efe46ba46abbbe903c47aa1d239795) |
