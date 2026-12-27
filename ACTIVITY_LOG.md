@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 27 Dec 2026, 15:21 (MYT) |
-| **Total commits** | 142 |
+| **Last update** | 27 Dec 2026, 15:50 (MYT) |
+| **Total commits** | 143 |
 | **Active days** | 12 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Sun, 27 Dec 2026 | 2 | 🧱 Content / Layout (2) |
+| Sun, 27 Dec 2026 | 3 | 🧱 Content / Layout (2), 📝 Docs (1) |
 | Fri, 25 Dec 2026 | 15 | 🧱 Content / Layout (3), 🐛 Fix (4), 🖼️ Assets (3), 🎨 Styling (2), 📝 Docs (2), 🗑️ Cleanup (1) |
 | Tue, 22 Dec 2026 | 2 | 🎨 Styling (1), 🧱 Content / Layout (1) |
 | Mon, 21 Dec 2026 | 5 | 🧱 Content / Layout (5) |
@@ -32,6 +32,7 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 15:50 | 📝 Docs | Add Kamus UTM JB (BM) tab with 18 student-friendly term analogies | [`a30bb68`](https://github.com/azridalimi/azridalimi.github.io/commit/a30bb68625efe46ba46abbbe903c47aa1d239795) |
 | 15:21 | 🧱 Content / Layout | Upgrade SCST1133 notes UI, add 30 quiz Qs and 22 flashcards | [`e87fa04`](https://github.com/azridalimi/azridalimi.github.io/commit/e87fa0443f553a5a583610bc2825f25e81a72334) |
 | 14:54 | 🧱 Content / Layout | Add SCST1133 Topics 07 & 10 revision notes and quiz page | [`5849103`](https://github.com/azridalimi/azridalimi.github.io/commit/5849103010c15666a6656fa56e0dc0262be0a841) |
 
