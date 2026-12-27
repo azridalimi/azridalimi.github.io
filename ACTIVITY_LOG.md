@@ -5,14 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 25 Dec 2026, 23:43 (MYT) |
-| **Total commits** | 140 |
-| **Active days** | 11 |
+| **Last update** | 27 Dec 2026, 14:54 (MYT) |
+| **Total commits** | 141 |
+| **Active days** | 12 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
+| Sun, 27 Dec 2026 | 1 | 🧱 Content / Layout (1) |
 | Fri, 25 Dec 2026 | 15 | 🧱 Content / Layout (3), 🐛 Fix (4), 🖼️ Assets (3), 🎨 Styling (2), 📝 Docs (2), 🗑️ Cleanup (1) |
 | Tue, 22 Dec 2026 | 2 | 🎨 Styling (1), 🧱 Content / Layout (1) |
 | Mon, 21 Dec 2026 | 5 | 🧱 Content / Layout (5) |
@@ -26,6 +27,12 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | Tue, 20 Oct 2026 | 19 | 📝 Docs (2), 🧱 Content / Layout (9), 🖼️ Assets (6), 🎨 Styling (1), 🗑️ Cleanup (1) |
 
 ## 🕒 Full timeline (newest first)
+
+### Sunday, 27 December 2026
+
+| Time | Type | Change | Commit |
+|---|---|---|---|
+| 14:54 | 🧱 Content / Layout | Add SCST1133 Topics 07 & 10 revision notes and quiz page | [`5849103`](https://github.com/azridalimi/azridalimi.github.io/commit/5849103010c15666a6656fa56e0dc0262be0a841) |
 
 ### Friday, 25 December 2026
 
