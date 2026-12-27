@@ -2330,10 +2330,6 @@
         .map(({ i }) => i);
       flashIdx = 0;
       renderFlash();
-      });
-    });
-    kamusSearch.addEventListener("input", renderKamus);
-    renderKamus();
     }
 
     function renderFlash() {
@@ -2365,44 +2361,24 @@
       } else if (e.key === "ArrowRight") {
         flashIdx = (flashIdx + 1) % deck.length;
         renderFlash();
-      });
-    });
-    kamusSearch.addEventListener("input", renderKamus);
-    renderKamus();
       } else if (e.key === "ArrowLeft") {
         flashIdx = (flashIdx - 1 + deck.length) % deck.length;
         renderFlash();
-      });
-    });
-    kamusSearch.addEventListener("input", renderKamus);
-    renderKamus();
       }
     });
     document.getElementById("flash-prev").addEventListener("click", () => {
       flashIdx = (flashIdx - 1 + deck.length) % deck.length;
       renderFlash();
-      });
-    });
-    kamusSearch.addEventListener("input", renderKamus);
-    renderKamus();
     });
     document.getElementById("flash-next").addEventListener("click", () => {
       flashIdx = (flashIdx + 1) % deck.length;
       renderFlash();
-      });
-    });
-    kamusSearch.addEventListener("input", renderKamus);
-    renderKamus();
     });
     flashMasterBtn.addEventListener("click", () => {
       const dataIdx = deck[flashIdx];
       if (mastered.has(dataIdx)) mastered.delete(dataIdx);
       else mastered.add(dataIdx);
       renderFlash();
-      });
-    });
-    kamusSearch.addEventListener("input", renderKamus);
-    renderKamus();
     });
     document.getElementById("flash-shuffle").addEventListener("click", () => {
       for (let i = deck.length - 1; i > 0; i--) {
@@ -2411,10 +2387,6 @@
       }
       flashIdx = 0;
       renderFlash();
-      });
-    });
-    kamusSearch.addEventListener("input", renderKamus);
-    renderKamus();
     });
     document.querySelectorAll("#flash-filter .pill-btn").forEach(btn => {
       btn.addEventListener("click", () => {
