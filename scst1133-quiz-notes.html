@@ -731,6 +731,40 @@
       border-left-color: var(--t7);
     }
 
+    .extra-bm {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px dashed var(--t10-border);
+      border-left: 4px solid var(--t10);
+      font-size: 0.87rem;
+      color: var(--text-soft);
+    }
+
+    .extra-bm-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--t10);
+      margin-bottom: 6px;
+    }
+
+    .extra-bm ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+
+    .extra-bm li {
+      margin-bottom: 5px;
+      line-height: 1.5;
+    }
+    .extra-bm li:last-child { margin-bottom: 0; }
+
     /* Career Ladder */
     .ladder {
       display: grid;
@@ -1285,6 +1319,14 @@
                 </tbody>
               </table>
             </div>
+            <div class="extra-bm">
+              <div class="extra-bm-title">Extra Note (BM · Analogi Student UTM JB)</div>
+              <ul>
+                <li><strong>Analytics Engineer (dbt):</strong> Macam AJK Data kelab kat UTM yang kemaskan fail Google Sheet mentah peserta (buang nama duplicate, betulkan ejaan fakulti) sebelum bagi kat Presiden buat laporan.</li>
+                <li><strong>MLOps (ML Engineer):</strong> Bukan setakat latih model AI sampai siap untuk PSM/FYP, tapi jaga supaya model tu sentiasa hidup, laju &amp; tak <em>crash</em> bila ramai orang guna serentak.</li>
+                <li><strong>Data Steward / Governance:</strong> Macam Setiausaha &amp; Biro Disiplin kolej/HEP yang tentukan siapa boleh akses senarai no. IC atau rekod pelajar serta pastikan format borang sentiasa sama.</li>
+              </ul>
+            </div>
           </div>
         </details>
 
@@ -1301,6 +1343,12 @@
               <li><strong>WEF Future of Jobs 2025:</strong> <em>Big data specialists</em> &amp; <em>AI/ML</em> are among the fastest-growing roles/skills to 2030.</li>
               <li><strong>Will AI replace Data Engineers?</strong> <strong>No.</strong> AI speeds up boilerplate/SQL, but <strong>increases</strong> the need for clean, well-governed data pipelines and human judgement.</li>
             </ul>
+            <div class="extra-bm">
+              <div class="extra-bm-title">Extra Note (BM · Analogi Student UTM JB)</div>
+              <ul>
+                <li><strong>T-Shaped Skills:</strong> Macam student FC UTM — asas web, networking &amp; database semua tahu sikit (senang sembang satu team projek), tapi bila masuk <strong>SQL &amp; Python</strong> memang betul-betul padu &amp; mendalam.</li>
+              </ul>
+            </div>
           </div>
         </details>
 
@@ -1354,6 +1402,12 @@
               <li><strong>Prefer median</strong> (middle sorted value) over average so extreme outliers don't skew the number.</li>
               <li><strong>Advertised ≠ actual</strong> salary, and <strong>gross ≠ take-home</strong> (before EPF, SOCSO, income tax).</li>
             </ul>
+            <div class="extra-bm">
+              <div class="extra-bm-title">Extra Note (BM · Analogi Student UTM JB)</div>
+              <ul>
+                <li><strong>Median vs Average:</strong> Kalau 5 kawan sekolej (KTC/KDOJ) bajet makan RM15 sehari tapi ada sorang anak dato belanja RM500, <em>average</em> naik jadi RM112 (pelik!), sedangkan <strong>median</strong> (nilai tengah) tetap RM15 — jauh lebih realistik.</li>
+              </ul>
+            </div>
           </div>
         </details>
 
@@ -1413,6 +1467,12 @@
               </table>
             </div>
             <div class="callout teal"><strong>5 questions before ingesting:</strong> Source/owner · Format · Frequency &amp; latency · Volume · Permission (laws/ethics). Never overload operational source systems!</div>
+            <div class="extra-bm">
+              <div class="extra-bm-title">Extra Note (BM · Analogi Student UTM JB)</div>
+              <ul>
+                <li><strong>Data Acquisition vs Ingestion:</strong> <em>Acquisition</em> macam student scan QR kehadiran kat pintu Dewan Sultan Iskandar. <em>Ingestion</em> ialah proses hantar rekod scan tu masuk terus ke sistem UTMMy/database dengan selamat tanpa hilang.</li>
+              </ul>
+            </div>
           </div>
         </details>
 
@@ -1463,6 +1523,15 @@
               </table>
             </div>
             <div class="callout"><strong>Decision rule:</strong> Ask <em>"What is the cost of the data being late?"</em> Don't pick streaming just because it sounds modern — pick the simplest pattern that meets the SLA.</div>
+            <div class="extra-bm">
+              <div class="extra-bm-title">Extra Note (BM · Analogi Student UTM JB)</div>
+              <ul>
+                <li><strong>Bounded vs Unbounded Data:</strong> <em>Bounded</em> macam senarai pelajar daftar kursus satu sem (ada mula &amp; tamat). <em>Unbounded</em> macam transaksi Touch 'n Go kat tol Skudai / CIQ JB yang jalan 24/7 tak berhenti.</li>
+                <li><strong>Watermark (Incremental Load):</strong> Macam <em>bookmark</em> kat slide kuliah Dr. Shahizan — esok baca sambung dari muka surat terakhir, tak payah ulang dari page 1.</li>
+                <li><strong>Change Data Capture (CDC) &amp; WAL:</strong> Macam buku log pak guard kat pintu pagar UTM — bukan je catat pelajar masuk/update bilik, tapi <strong>tahu bila rekod dipadam (delete)</strong> tanpa kacau sistem utama.</li>
+                <li><strong>Webhook (Push) vs Polling:</strong> <em>Webhook</em> macam grup WhatsApp kelas yang terus bunyi bila ada mesej masuk. <em>Polling</em> macam kita asyik <em>refresh</em> UTMMy setiap 5 minit nak tengok markah kuiz keluar ke belum.</li>
+              </ul>
+            </div>
           </div>
         </details>
 
@@ -1486,6 +1555,12 @@
               <li><strong>Crawling vs. Scraping:</strong> <strong>Crawling</strong> follows links to <em>discover</em> pages; <strong>Scraping</strong> <em>extracts</em> data from HTML (fragile to <strong>layout drift</strong>).</li>
               <li><strong>Responsible Scraping:</strong> Check <strong>official API / open data first</strong>, inspect terms &amp; <code>robots.txt</code>, use <strong>politeness delays</strong>, never commit API keys to public code. <em>"Publicly visible" ≠ "free to collect and reuse."</em></li>
             </ul>
+            <div class="extra-bm">
+              <div class="extra-bm-title">Extra Note (BM · Analogi Student UTM JB)</div>
+              <ul>
+                <li><strong>Cursor-based Pagination:</strong> Macam penanda <em>"sambung lepas nama Ali"</em> berbanding <em>"buka page 3"</em>. Kalau ada pelajar baru daftar masuk kat page 1, penanda cursor tak buat kita terskip atau terbaca dua kali.</li>
+              </ul>
+            </div>
           </div>
         </details>
 
@@ -1511,6 +1586,12 @@
                 </ul>
               </li>
             </ul>
+            <div class="extra-bm">
+              <div class="extra-bm-title">Extra Note (BM · Analogi Student UTM JB)</div>
+              <ul>
+                <li><strong>Offset (Kafka):</strong> Macam tanda episod &amp; minit terakhir kat Netflix (atau nombor giliran Klinik Kesihatan UTM). Kalau sistem terpadam, bila hidup balik dia sambung tepat kat mesej seterusnya.</li>
+              </ul>
+            </div>
           </div>
         </details>
 
@@ -1532,6 +1613,15 @@
               <li><strong>Backpressure:</strong> Buffers/throttles spikes so traffic doesn't overwhelm consumers or source APIs.</li>
               <li><strong>Sync vs. Async:</strong> <em>Synchronous</em> stages wait for each other (failure often restarts everything). <em>Asynchronous</em> uses a stream as a <strong>shock absorber</strong> — only failed events retry.</li>
             </ul>
+            <div class="extra-bm">
+              <div class="extra-bm-title">Extra Note (BM · Analogi Student UTM JB)</div>
+              <ul>
+                <li><strong>Idempotency:</strong> Macam Wi-Fi kolej slow &amp; kita tertekan butang <em>Submit</em> e-Learning 3 kali — kalau sistem idempotent, assignment tetap masuk <strong>sekali je</strong>, tak jadi duplicate.</li>
+                <li><strong>Schema Drift:</strong> Macam borang Google Form kelab tiba-tiba tukar tajuk kolum <code>No_Matrik</code> jadi <code>ID_Pelajar</code> tanpa bagitahu — skrip auto terus <em>error</em>!</li>
+                <li><strong>Dead-Letter Queue (DLQ):</strong> Macam bakul <em>"Borang Tak Lengkap"</em> kat kaunter HEP. Borang rosak letak tepi untuk semak nanti supaya barisan pelajar lain tak tersekat.</li>
+                <li><strong>Backpressure:</strong> Macam polis trafik/palang kat tol Skudai atau pintu masuk FESKO bila sesak — kawal aliran sikit-sikit supaya sistem kat dalam tak jem atau <em>crash</em>.</li>
+              </ul>
+            </div>
           </div>
         </details>
 
@@ -1557,6 +1647,13 @@
             </div>
             <p style="margin:10px 0 6px;"><strong>6 Quality Checks at Ingestion:</strong> 1) <strong>Schema</strong> (column types) · 2) <strong>Completeness</strong> (row count) · 3) <strong>Nulls</strong> (required fields) · 4) <strong>Uniqueness</strong> (no duplicate IDs) · 5) <strong>Validity</strong> (allowed range) · 6) <strong>Freshness</strong> (recent enough). Failing records go to <strong>Quarantine</strong> (never silently deleted). Store <strong>metadata</strong> for debugging &amp; lineage.</p>
             <p style="margin:0;"><strong>Tool Categories:</strong> Managed ELT (Fivetran, Airbyte, Stitch) · Streaming (Kafka, Kinesis, Pub/Sub, Event Hubs) · CDC (Debezium, GoldenGate) · Data flow (NiFi) · Orchestration (Airflow, Dagster, Prefect) · Code (Python/SQL).</p>
+            <div class="extra-bm">
+              <div class="extra-bm-title">Extra Note (BM · Analogi Student UTM JB)</div>
+              <ul>
+                <li><strong>Lambda vs Kappa:</strong> <em>Lambda</em> macam urus 2 fail kerja (satu kira penuh malam, satu kira live — penat nak maintain dua kod). <em>Kappa</em> guna 1 aliran je; nak kira semula cuma <em>rewind</em> rekod lama.</li>
+                <li><strong>Medallion (Bronze → Silver → Gold):</strong> Macam buat assignment data UTM — <strong>Bronze</strong>: fail raw baru download dari <code>data.gov.my</code>, <strong>Silver</strong>: dah buang null/dup &amp; kemas tarikh, <strong>Gold</strong>: graf cantik siap bentang depan pensyarah!</li>
+              </ul>
+            </div>
           </div>
         </details>
 
@@ -1586,22 +1683,6 @@
           </div>
         </details>
 
-        <!-- KAMUS UTM JB (BM) INSIDE NOTES -->
-        <div class="section-head" data-topic="kamus-notes">
-          <span class="chip cheat">Kamus BM</span>
-          <h2>14. Term Tak Common — Penerangan Santai Student UTM JB</h2>
-        </div>
-
-        <details class="note-card accent-warn" data-topic="both" id="notes-kamus-card" open>
-          <summary class="note-summary">
-            <span class="note-summary-left"><span class="chip cheat">18 Term BM</span> Analogi Kampus UTM JB, Kolej, e-Learning &amp; Skudai</span>
-            <span class="chev">▾</span>
-          </summary>
-          <div class="note-body">
-            <p style="margin:0 0 12px;">Penerangan ringkas dalam <strong>Bahasa Melayu</strong> supaya senang faham &amp; ingat term teknikal masa kuiz. Bila anda tapis <em>Topic 07</em> atau <em>Topic 10</em> (atau guna kotak carian di atas), senarai di bawah ikut ditapis sekali!</p>
-            <div class="kamus-grid" id="notes-kamus-grid"></div>
-          </div>
-        </details>
       </div>
 
       <div class="empty" id="notes-empty">No notes matched your search. Try a shorter keyword like <code>CDC</code>, <code>API</code>, or <code>STAR</code>.</div>
