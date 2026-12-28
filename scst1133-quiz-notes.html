@@ -1349,6 +1349,151 @@
       color: var(--bad);
     }
 
+    /* ==================== UI MOMENTS HYPE MOTION GRAPHICS ==================== */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .streak-pill.hot {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.38);
+    }
+    .streak-pill.bump {
+      animation: springPop 0.42s cubic-bezier(.34,1.56,.64,1);
+    }
+
+    .hype-toast {
+      position: fixed;
+      left: 50%;
+      top: 76px;
+      transform: translate(-50%, -12px) scale(0.86);
+      z-index: 95;
+      pointer-events: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0C1020 0%, #416CE8 58%, #736BF1 100%);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 12px 30px rgba(115, 107, 241, 0.38);
+      opacity: 0;
+      animation: hypeFloat 0.95s cubic-bezier(.22,.61,.36,1) forwards;
+    }
+
+    @keyframes hypeFloat {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.82); }
+      18% { opacity: 1; transform: translate(-50%, -2px) scale(1.06); }
+      32% { opacity: 1; transform: translate(-50%, 0px) scale(1); }
+      82% { opacity: 1; transform: translate(-50%, -6px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -18px) scale(0.95); }
+    }
+
+    @keyframes springPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.18) rotate(-2deg); }
+      68% { transform: scale(0.96) rotate(1deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    @keyframes cardGlowOk {
+      0% { transform: scale(0.985); box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.38); }
+      45% { transform: scale(1.012); box-shadow: 0 0 0 10px rgba(21, 128, 61, 0); }
+      100% { transform: scale(1); box-shadow: var(--shadow); }
+    }
+
+    @keyframes codeShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-8px); }
+      38% { transform: translateX(7px); }
+      58% { transform: translateX(-5px); }
+      78% { transform: translateX(3px); }
+    }
+
+    .quiz-card.answered-ok.fx-ok { animation: cardGlowOk 0.55s cubic-bezier(.22,.61,.36,1); }
+    .quiz-card.answered-no.fx-no { animation: codeShake 0.42s cubic-bezier(.36,.07,.19,.97); }
+    .opt-btn.correct.fx-ok { animation: springPop 0.42s cubic-bezier(.34,1.56,.64,1); }
+    .fib-input.no.fx-no { animation: codeShake 0.4s cubic-bezier(.36,.07,.19,.97); }
+
+    .spark-ring {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 3px solid var(--t7);
+      pointer-events: none;
+      z-index: 91;
+      transform: translate(-50%, -50%) scale(0.4);
+      animation: ringExpand 0.56s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes ringExpand {
+      0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.4); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(3.4); }
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, #736BF1 0%, #839AFE 35%, #9EB6FE 50%, #416CE8 75%, #736BF1 100%);
+      background-size: 220% 100%;
+      animation: waveShimmer 2.8s linear infinite;
+    }
+    @keyframes waveShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
+    }
+
+    .floating-xp {
+      position: fixed;
+      pointer-events: none;
+      z-index: 94;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--good);
+      text-shadow: 0 2px 10px rgba(21, 128, 61, 0.25);
+      animation: xpRise 0.85s cubic-bezier(.22,.61,.36,1) forwards;
+    }
+    @keyframes xpRise {
+      0% { opacity: 0; transform: translate(-50%, 4px) scale(0.75); }
+      25% { opacity: 1; transform: translate(-50%, -12px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -46px) scale(0.95); }
+    }
+
+    .btn:active, .pill-btn:active, .tab-btn:active, .opt-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progress-fill, .streak-pill.bump, .hype-toast, .spark-ring, .floating-xp,
+      .quiz-card.answered-ok.fx-ok, .quiz-card.answered-no.fx-no, .opt-btn.correct.fx-ok, .fib-input.no.fx-no {
+        animation: none !important;
+        transition: none !important;
+      }
+      #fx-canvas { display: none; }
+    }
+
     @media print {
       #scroll-progress, .topbar, .mode-bar, .controls-row, #panel-flash, #panel-quiz, #top-btn, footer { display: none !important; }
       body { background: #fff; }
@@ -1359,6 +1504,7 @@
 </head>
 <body>
   <div id="scroll-progress"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
   <header class="topbar">
     <div class="topbar-inner">
@@ -1370,6 +1516,8 @@
         </span>
       </div>
       <div class="top-actions">
+        <span class="streak-pill" id="streak-pill" title="Current correct answer streak">🔥 <span id="streak-num">0</span></span>
+        <button class="btn" id="sfx-btn" type="button" aria-label="Toggle sound effects" title="Toggle sound effects">🔊</button>
         <a class="btn" href="index.html">← Portfolio</a>
         <button class="btn" id="print-btn" type="button">Print</button>
         <button class="btn" id="theme-btn" type="button" aria-label="Toggle theme">🌙 Dark</button>
@@ -3050,6 +3198,183 @@
       { topic: "t10", q: "Medallion Layers (Bronze / Silver / Gold)", a: "Bronze = immutable raw · Silver = cleaned & conformed · Gold = aggregated, analytics-ready." }
     ];
 
+    // ==================== UI MOMENTS HYPE ENGINE ====================
+    let streak = 0;
+    let lastQuizFx = null;
+    let lastFibFx = null;
+    let sfxEnabled = localStorage.getItem("scst1133-sfx") !== "off";
+    const sfxBtn = document.getElementById("sfx-btn");
+    const streakPill = document.getElementById("streak-pill");
+    const streakNum = document.getElementById("streak-num");
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hypeLines = ["PADU!", "MANTAP!", "SOLID!", "BETUL!", "GENIUS!", "ON FIRE!"];
+
+    function syncSfxBtn() {
+      sfxBtn.textContent = sfxEnabled ? "🔊" : "🔇";
+      sfxBtn.title = sfxEnabled ? "Sound ON (click to mute)" : "Sound OFF (click to unmute)";
+    }
+    syncSfxBtn();
+    sfxBtn.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      localStorage.setItem("scst1133-sfx", sfxEnabled ? "on" : "off");
+      syncSfxBtn();
+      if (sfxEnabled) playChime(true, 1);
+    });
+
+    let audioCtx = null;
+    function playChime(ok, curStreak) {
+      if (!sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (ok) {
+          const boost = Math.min(curStreak, 8) * 28;
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25 + boost, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99 + boost, now + 0.11);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.11, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(160, now + 0.18);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.08, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        }
+      } catch (_) {}
+    }
+
+    function updateStreakUI() {
+      streakNum.textContent = String(streak);
+      streakPill.classList.toggle("hot", streak >= 3);
+      streakPill.classList.remove("bump");
+      void streakPill.offsetWidth;
+      if (streak > 0) streakPill.classList.add("bump");
+    }
+
+    function spawnRing(x, y) {
+      if (reducedMotion) return;
+      const ring = document.createElement("div");
+      ring.className = "spark-ring";
+      ring.style.left = `${x}px`;
+      ring.style.top = `${y}px`;
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 600);
+    }
+
+    function spawnXp(x, y, text) {
+      if (reducedMotion) return;
+      const el = document.createElement("div");
+      el.className = "floating-xp";
+      el.textContent = text;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 900);
+    }
+
+    function showHypeToast(text) {
+      const old = document.querySelector(".hype-toast");
+      if (old) old.remove();
+      const t = document.createElement("div");
+      t.className = "hype-toast";
+      t.textContent = text;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 1000);
+    }
+
+    const fxCanvas = document.getElementById("fx-canvas");
+    const fxCtx = fxCanvas ? fxCanvas.getContext("2d") : null;
+    let particles = [];
+    let fxRaf = null;
+    const fxColors = ["#736BF1", "#839AFE", "#9EB6FE", "#BFD5FE", "#4ade80", "#facc15", "#fb7185"];
+
+    function resizeFx() {
+      if (!fxCanvas) return;
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeFx);
+    resizeFx();
+
+    function launchConfetti(x, y, count = 22) {
+      if (!fxCtx || reducedMotion) return;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const speed = 3.2 + Math.random() * 6.5;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3.6,
+          size: 4 + Math.random() * 5,
+          color: fxColors[Math.floor(Math.random() * fxColors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.28,
+          life: 1,
+          shape: Math.random() > 0.4 ? "rect" : "circle"
+        });
+      }
+      if (!fxRaf) stepFx();
+    }
+
+    function stepFx() {
+      if (!fxCtx) return;
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      particles = particles.filter(p => p.life > 0.02);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.22;
+        p.vx *= 0.985;
+        p.rot += p.vrot;
+        p.life -= 0.018;
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, p.life);
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rot);
+        fxCtx.fillStyle = p.color;
+        if (p.shape === "rect") fxCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+        else { fxCtx.beginPath(); fxCtx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2); fxCtx.fill(); }
+        fxCtx.restore();
+      });
+      if (particles.length) fxRaf = requestAnimationFrame(stepFx);
+      else {
+        fxRaf = null;
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      }
+    }
+
+    function triggerHype(x, y, isGrand, customLabel) {
+      streak++;
+      updateStreakUI();
+      playChime(true, streak);
+      spawnRing(x, y);
+      const isMilestone = streak > 0 && (streak === 3 || streak === 5 || streak % 5 === 0);
+      launchConfetti(x, y, isGrand || isMilestone ? 42 : 18);
+      const word = customLabel || hypeLines[Math.floor(Math.random() * hypeLines.length)];
+      spawnXp(x, y - 6, "+1 ✨");
+      if (isMilestone) showHypeToast(`🔥 ${streak} STREAK! ${word}`);
+      else if (customLabel) showHypeToast(customLabel);
+    }
+
+    function triggerWrong() {
+      streak = 0;
+      updateStreakUI();
+      playChime(false, 0);
+    }
+
     // Reading progress & back to top
     const scrollProgress = document.getElementById("scroll-progress");
     const topBtn = document.getElementById("top-btn");
@@ -3263,7 +3588,8 @@
       items.forEach((item, displayIndex) => {
         const picked = answeredMap.has(item.idx) ? answeredMap.get(item.idx) : null;
         const card = document.createElement("article");
-        card.className = "quiz-card" + (picked !== null ? (picked === item.ans ? " answered-ok" : " answered-no") : "");
+        const fxClass = lastQuizFx && lastQuizFx.idx === item.idx ? (lastQuizFx.ok ? " fx-ok" : " fx-no") : "";
+        card.className = "quiz-card" + (picked !== null ? (picked === item.ans ? " answered-ok" : " answered-no") : "") + fxClass;
         const tagClass = item.topic === "t7" ? "t7" : "t10";
         const tagLabel = item.topic === "t7" ? "Topic 07" : "Topic 10";
 
@@ -3301,9 +3627,23 @@
             if (origIdx === item.ans) btn.classList.add("correct");
             else if (origIdx === picked) btn.classList.add("wrong");
           } else {
-            btn.addEventListener("click", () => {
+            btn.addEventListener("click", (ev) => {
               answeredMap.set(item.idx, origIdx);
+              const isOk = origIdx === item.ans;
+              lastQuizFx = { idx: item.idx, ok: isOk };
+              const rect = btn.getBoundingClientRect();
+              if (isOk) {
+                triggerHype(rect.left + rect.width / 2, rect.top + rect.height / 2, false);
+              } else {
+                triggerWrong();
+              }
               renderQuiz();
+              if (quizFilter === "all" && answeredMap.size === quizData.length) {
+                const totalCorrect = [...answeredMap.entries()].filter(([i, p]) => p === quizData[i].ans).length;
+                if (totalCorrect / quizData.length >= 0.7) {
+                  setTimeout(() => launchConfetti(window.innerWidth / 2, window.innerHeight * 0.28, 70), 220);
+                }
+              }
             });
           }
           optWrap.appendChild(btn);
@@ -3326,6 +3666,7 @@
         quizList.appendChild(card);
       });
       updateQuizStats();
+      lastQuizFx = null;
     }
 
     document.querySelectorAll("#quiz-filter .pill-btn").forEach(btn => {
@@ -3446,10 +3787,15 @@
       flashIdx = (flashIdx + 1) % deck.length;
       renderFlash();
     });
-    flashMasterBtn.addEventListener("click", () => {
+    flashMasterBtn.addEventListener("click", (ev) => {
       const dataIdx = deck[flashIdx];
-      if (mastered.has(dataIdx)) mastered.delete(dataIdx);
-      else mastered.add(dataIdx);
+      if (mastered.has(dataIdx)) {
+        mastered.delete(dataIdx);
+      } else {
+        mastered.add(dataIdx);
+        const rect = flashMasterBtn.getBoundingClientRect();
+        triggerHype(rect.left + rect.width / 2, rect.top + rect.height / 2, false, "Mastered! +1");
+      }
       renderFlash();
     });
     document.getElementById("flash-shuffle").addEventListener("click", () => {
@@ -4104,6 +4450,11 @@
       const st = fibState.get(idx) || { val: "" };
       const ok = isFibCorrect(item, st.val);
       fibState.set(idx, { ...st, checked: true, ok, revealed: st.revealed || false });
+      lastFibFx = { idx, ok };
+      const inp = document.querySelector(`.fib-input[data-idx="${idx}"]`);
+      const rect = inp ? inp.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+      if (ok) triggerHype(rect.left + rect.width / 2, rect.top + rect.height / 2, false);
+      else triggerWrong();
       renderFib();
     }
 
@@ -4113,7 +4464,8 @@
       items.forEach((item, displayIdx) => {
         const st = fibState.get(item.idx) || { val: "", checked: false, ok: false, revealed: false };
         const card = document.createElement("article");
-        card.className = "quiz-card" + (st.checked ? (st.ok ? " answered-ok" : " answered-no") : "");
+        const fibFx = lastFibFx && lastFibFx.idx === item.idx ? (lastFibFx.ok ? " fx-ok" : " fx-no") : "";
+        card.className = "quiz-card" + (st.checked ? (st.ok ? " answered-ok" : " answered-no") : "") + fibFx;
         const tagClass = item.topic === "t7" ? "t7" : "t10";
         const tagLabel = item.topic === "t7" ? "Topic 07" : "Topic 10";
 
@@ -4175,6 +4527,7 @@
       });
       renderFibBank();
       updateFibStats();
+      lastFibFx = null;
     }
 
     document.querySelectorAll("#fib-filter .pill-btn").forEach(btn => {
