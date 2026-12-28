@@ -1534,6 +1534,33 @@
       color: #fff;
     }
 
+    mark.kw {
+      background: linear-gradient(120deg, rgba(191, 213, 254, 0.72) 0%, rgba(158, 182, 254, 0.55) 100%);
+      color: #0C1020;
+      padding: 0.04em 0.3em;
+      border-radius: 5px;
+      font-weight: 650;
+    }
+    [data-theme="dark"] mark.kw {
+      background: rgba(115, 107, 241, 0.30);
+      color: #F5F9FE;
+    }
+    .kamus-en {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.48;
+      padding-left: 9px;
+      border-left: 2px solid var(--cw-mist);
+    }
+    .kamus-en b.lang-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--t10);
+      margin-right: 4px;
+    }
+
     @media print {
       #scroll-progress, .topbar, .mode-bar, .controls-row, #panel-flash, #panel-quiz, #top-btn, footer { display: none !important; }
       body { background: #fff; }
@@ -2434,9 +2461,16 @@
           <button class="pill-btn" type="button" data-filter="t7">Topik 07 (5)</button>
           <button class="pill-btn t10-pill" type="button" data-filter="t10">Topik 10 (13)</button>
         </div>
-        <div class="search-wrap">
-          <span class="search-icon">⌕</span>
-          <input class="search-input" id="kamus-search" type="search" placeholder="Cari term (cth. CDC, DLQ, Offset, Median)…">
+        <div class="filter-group">
+          <div class="filter-group" id="kamus-lang">
+            <button class="pill-btn active" type="button" data-lang="both">BM+EN</button>
+            <button class="pill-btn" type="button" data-lang="bm">BM</button>
+            <button class="pill-btn" type="button" data-lang="en">EN</button>
+          </div>
+          <div class="search-wrap" style="min-width:190px;flex:0 1 240px;">
+            <span class="search-icon">⌕</span>
+            <input class="search-input" id="kamus-search" type="search" placeholder="Cari term (CDC, DLQ, SQL)…">
+          </div>
         </div>
       </div>
 
@@ -4171,6 +4205,66 @@
 
     const notesKamusGrid = document.getElementById("notes-kamus-grid");
 
+    const kamusEnMap = {
+      "Data Pipeline": "A set of <mark class=\"kw\">automated steps</mark> that pulls data from somewhere, cleans it up, and moves it safely to where people can use it.",
+      "Database vs Warehouse vs Lake vs Lakehouse": "<mark class=\"kw\">Database</mark> runs daily apps. <mark class=\"kw\">Warehouse</mark> stores neat tables for reports. <mark class=\"kw\">Data Lake</mark> holds raw files of any kind. <mark class=\"kw\">Lakehouse</mark> gives you both flexibility and report speed.",
+      "OLTP vs OLAP": "<mark class=\"kw\">OLTP</mark> handles quick everyday transactions (like paying or registering). <mark class=\"kw\">OLAP</mark> crunches huge history to spot trends and build reports.",
+      "SQL (Structured Query Language)": "The everyday language you use to <mark class=\"kw\">ask questions, filter, join, and update</mark> data inside tables. Almost every data job asks for it.",
+      "Schema": "The <mark class=\"kw\">blueprint of a table</mark> — its column names, data types (text, number, date), and how tables connect.",
+      "Primary Key & Foreign Key": "<mark class=\"kw\">Primary Key</mark> uniquely identifies one row (no repeats). <mark class=\"kw\">Foreign Key</mark> links that row to a matching row in another table.",
+      "ETL vs ELT": "<mark class=\"kw\">ETL</mark> cleans data before loading it. <mark class=\"kw\">ELT</mark> drops raw data into cloud storage first, then cleans it right inside the warehouse.",
+      "Batch vs Streaming": "<mark class=\"kw\">Batch</mark> moves data in scheduled chunks (hourly/nightly). <mark class=\"kw\">Streaming</mark> moves each event live the moment it happens.",
+      "API & Endpoint": "An <mark class=\"kw\">API</mark> is an official doorway that lets apps request data from another system. An <mark class=\"kw\">endpoint</mark> is the exact URL you call.",
+      "JSON & Serialization": "<mark class=\"kw\">JSON</mark> is a lightweight key-value text format used by APIs. <mark class=\"kw\">Serialization</mark> packs data so it can travel across the network; deserialization unpacks it.",
+      "Orchestration (Airflow / Dagster)": "Software that <mark class=\"kw\">schedules, orders, and monitors</mark> pipeline tasks so Step B only starts after Step A finishes cleanly.",
+      "Latency vs Throughput": "<mark class=\"kw\">Latency</mark> is how long one piece of data takes to arrive. <mark class=\"kw\">Throughput</mark> is how much total data your pipeline moves per second/hour.",
+      "Data Modeling": "Organizing tables, columns, and relationships so your data stays <mark class=\"kw\">clean, consistent, and fast</mark> to query.",
+      "Data Transformation": "<mark class=\"kw\">Cleaning, reshaping, and combining</mark> raw data so it's actually ready for charts, dashboards, or AI models.",
+      "Data Lineage": "A <mark class=\"kw\">trail showing where data came from</mark>, every step that touched it, and where it ended up — super handy when numbers look wrong.",
+      "Data Quality": "How <mark class=\"kw\">accurate, complete, consistent, and fresh</mark> your data is — because bad input always leads to bad decisions.",
+      "Apache Spark": "A fast <mark class=\"kw\">big-data engine</mark> that splits heavy processing across many computers working in parallel.",
+      "T-Shaped Skills": "Knowing the <mark class=\"kw\">basics across many areas</mark> (top of the T) while going <mark class=\"kw\">deep in 1–2 core skills</mark> (the stem), like SQL and Python.",
+      "Median vs Average (Gaji)": "The <mark class=\"kw\">median</mark> is the middle value when numbers are sorted, so one super-high salary won't distort the picture the way an average can.",
+      "Analytics Engineer (dbt)": "The bridge between Data Engineers and Analysts who turns raw tables into <mark class=\"kw\">clean, tested, documented models</mark> ready for analysis.",
+      "MLOps": "Keeping trained machine learning models <mark class=\"kw\">running reliably in real apps</mark> — deploying, monitoring, and updating them without crashes.",
+      "Data Steward / Governance": "The person or team making sure data stays <mark class=\"kw\">trustworthy, private, properly defined, and legal</mark> across every stage.",
+      "Data Acquisition vs Ingestion": "<mark class=\"kw\">Acquisition</mark> captures raw data at the source. <mark class=\"kw\">Ingestion</mark> moves and lands it reliably inside your data platform.",
+      "Bounded vs Unbounded Data": "<mark class=\"kw\">Bounded</mark> data has a clear start and end (like one day of sales). <mark class=\"kw\">Unbounded</mark> data keeps flowing non-stop with no end.",
+      "Watermark (Incremental Load)": "A saved marker (like the last <code>updated_at</code> timestamp) so you only copy <mark class=\"kw\">new or changed rows</mark> instead of the whole table.",
+      "Change Data Capture (CDC) & WAL": "Reading a database's <mark class=\"kw\">transaction log (WAL)</mark> to catch every insert, update, and <mark class=\"kw\">DELETE</mark> without putting heavy load on the main tables.",
+      "Idempotency (Idempotent)": "Running the same job once or ten times gives the <mark class=\"kw\">exact same result</mark> — no duplicate rows when a failed job retries.",
+      "Schema Drift": "When a source <mark class=\"kw\">unexpectedly changes its structure</mark> (like renaming a column or turning a number into text) without warning you.",
+      "Dead-Letter Queue (DLQ)": "A side parking spot for <mark class=\"kw\">bad records that keep failing</mark>, so one broken row doesn't jam the whole pipeline.",
+      "Backpressure": "<mark class=\"kw\">Slowing down or buffering traffic spikes</mark> so a sudden rush of events doesn't crash your pipeline or overwhelm the source.",
+      "Offset (dalam Kafka)": "A consumer's <mark class=\"kw\">bookmark in a stream</mark> showing the last message it read, so after a crash it picks up right where it left off.",
+      "Cursor-based Pagination": "Paging through API results using a <mark class=\"kw\">stable token bookmark</mark> instead of page numbers, so new rows arriving won't cause skipped or repeated items.",
+      "Webhook (Push) vs Polling": "<mark class=\"kw\">Push/Webhook</mark>: the source sends data automatically when something happens. <mark class=\"kw\">Polling</mark>: your system keeps asking repeatedly if anything changed.",
+      "Lambda vs Kappa Architecture": "<mark class=\"kw\">Lambda</mark> runs two separate paths (batch + speed). <mark class=\"kw\">Kappa</mark> uses one streaming backbone and replays old logs whenever you need to reprocess history.",
+      "Medallion (Bronze → Silver → Gold)": "A lakehouse cleanup flow: <mark class=\"kw\">Bronze</mark> (raw untouched copy) → <mark class=\"kw\">Silver</mark> (cleaned &amp; standardized) → <mark class=\"kw\">Gold</mark> (ready for dashboards)."
+    };
+
+    const bmKwList = [
+      "automatik", "transaksi laju harian", "analisis & laporan", "pengenal pasti unik", "merancang struktur",
+      "tidak mudah 'menipu'", "nilai tengah", "kepakaran mendalam", "pengetahuan luas", "bersih, diuji dan didokumenkan",
+      "insert, update DAN delete", "log transaksi database", "elak data berulang", "tanpa amaran", "tempat simpanan berasingan",
+      "tampan (buffer)", "nombor kedudukan mesej terakhir", "token penanda posisi", "ulang main (replay)", "mentah asal",
+      "dibersihkan & diseragamkan", "siap untuk dashboard", "dapatkan/rekod data mentah", "angkut & simpan data",
+      "tiada null wajib", "berterusan tanpa penghujung tetap", "distributed computing", "pintu rasmi", "masa kelewatan",
+      "jumlah banyak data", "penanda nilai terakhir", "mengawal selia", "aliran event berterusan"
+    ];
+
+    function highlightBm(text) {
+      let out = text;
+      bmKwList.forEach(kw => {
+        if (out.includes(kw)) {
+          out = out.replace(kw, `<mark class="kw">${kw}</mark>`);
+        }
+      });
+      return out;
+    }
+
+    let kamusLang = "both";
+
     function createKamusCard(item) {
       const card = document.createElement("article");
       const isBasic = item.topic === "basic";
@@ -4178,12 +4272,23 @@
       const tagClass = isBasic ? "cheat" : item.topic === "t7" ? "t7" : "t10";
       const tagLabel = isBasic ? "Asas DE" : item.topic === "t7" ? "Topik 07" : "Topik 10";
       card.className = `kamus-card ${accent}`;
+
+      const bmHtml = `<p class="kamus-def">${highlightBm(item.def)}</p>`;
+      const enText = kamusEnMap[item.term] || "";
+      const enHtml = enText ? `<p class="kamus-en"><b class="lang-tag">EN</b>${enText}</p>` : "";
+
+      const bodyHtml = kamusLang === "bm"
+        ? bmHtml
+        : kamusLang === "en"
+        ? (enHtml || bmHtml)
+        : bmHtml + enHtml;
+
       card.innerHTML = `
         <div class="kamus-head">
           <h3 class="kamus-term">${item.term}</h3>
           <span class="chip ${tagClass}">${tagLabel}</span>
         </div>
-        <p class="kamus-def">${item.def}</p>
+        ${bodyHtml}
         <div class="kamus-utm">
           <strong>Analogi Student UTM JB</strong>
           ${item.utm}
@@ -4216,10 +4321,12 @@
       const q = kamusSearch.value.trim().toLowerCase();
       const filtered = kamusData.filter(item => {
         const okTopic = kamusFilter === "all" || item.topic === kamusFilter;
+        const enPlain = (kamusEnMap[item.term] || "").replace(/<[^>]+>/g, "").toLowerCase();
         const okText = !q ||
           item.term.toLowerCase().includes(q) ||
           item.def.toLowerCase().includes(q) ||
-          item.utm.toLowerCase().includes(q);
+          item.utm.toLowerCase().includes(q) ||
+          enPlain.includes(q);
         return okTopic && okText;
       });
 
@@ -4233,6 +4340,14 @@
         document.querySelectorAll("#kamus-filter .pill-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         kamusFilter = btn.dataset.filter;
+        renderKamus();
+      });
+    });
+    document.querySelectorAll("#kamus-lang .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#kamus-lang .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        kamusLang = btn.dataset.lang;
         renderKamus();
       });
     });
