@@ -1386,11 +1386,11 @@
 
         <div class="stats-grid">
           <div class="stat-card" data-jump="notes">
-            <div class="stat-num indigo">16</div>
+            <div class="stat-num indigo">19</div>
             <div class="stat-label">Structured Note Modules</div>
           </div>
           <div class="stat-card" data-jump="quiz">
-            <div class="stat-num teal">54</div>
+            <div class="stat-num teal">60</div>
             <div class="stat-label">High-Probability + KBAT Questions</div>
           </div>
           <div class="stat-card" data-jump="flash">
@@ -1408,10 +1408,10 @@
     <div class="mode-bar">
       <nav class="mode-tabs" role="tablist" aria-label="Study modes">
         <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="notes">
-          Notes <span class="tab-count">16</span>
+          Notes <span class="tab-count">19</span>
         </button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="quiz">
-          Quiz <span class="tab-count">54</span>
+          Quiz <span class="tab-count">60</span>
         </button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="fib">
           Isi Kosong <span class="tab-count">25</span>
@@ -1937,6 +1937,121 @@
           </div>
         </details>
 
+        <!-- MODULE 15: ORTECH RETAIL360 INTERVIEW CASE -->
+        <details class="note-card accent-t7" data-topic="t7" open>
+          <summary class="note-summary">
+            <span class="note-summary-left"><span class="chip t7">Case Study</span> 15. ORTECH Retail360 — 10-Store Weekly Excel Problem</span>
+            <span class="chev">▾</span>
+          </summary>
+          <div class="note-body">
+            <div class="grid-2">
+              <div class="mini-box">
+                <h4>1. Current Pain Points (10 Stores)</h4>
+                <p>Each of the <strong>10 stores</strong> prepares weekly sales reports separately in <strong>Excel</strong> → <em>different formats</em>, <em>manual consolidation</em>, <em>time-consuming verification</em>, and <em>delayed submissions</em>.</p>
+              </div>
+              <div class="mini-box">
+                <h4>2. Errors &amp; Discrepancies</h4>
+                <p>Formula/calculation differences · missing or duplicated transactions · inconsistent product info · sales adjustments not reflected consistently.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Stage</th><th>Time Spent</th><th>Impact</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Each Store (×10)</strong></td><td>4–8 hrs / store</td><td><strong>40–80 hrs/week</strong> total just preparing &amp; checking Excel!</td></tr>
+                  <tr><td><strong>HQ Consolidation</strong></td><td>4–8 working hrs</td><td>Reviewed &amp; submitted every <strong>Monday</strong>.</td></tr>
+                  <tr><td><strong>Corrections</strong></td><td>+1 extra working day</td><td>Whenever discrepancies or missing data are found.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin:8px 0 4px;"><strong>Metrics Management Needs:</strong> Total sales by store · Weekly sales performance · Product performance · Sales transactions · Overall business performance.</p>
+            <p style="margin:0;"><strong>Expected Improvements:</strong> Reduced manual work · Improved accuracy · Faster reporting · Better business visibility · Ease of use.</p>
+            <div class="extra-bm">
+              <div class="extra-bm-title">Extra Note (BM · Analogi Student UTM JB)</div>
+              <ul>
+                <li><strong>Kenapa ini kes Data Engineering klasik?</strong> Bayangkan 10 biro kelab hantar bajet Excel ikut format sendiri setiap Isnin — AJK Bendahari kena salin manual &amp; semak formula satu-satu! Penyelesaiannya: <strong>standardkan schema + automasi ingestion &amp; semakan kualiti (MDM untuk produk) + dashboard berpusat</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- MODULE 16: DATA MANAGEMENT (DAMA DMBOK & REIS/HOUSLEY) -->
+        <details class="note-card accent-t10" data-topic="t10" open>
+          <summary class="note-summary">
+            <span class="note-summary-left"><span class="chip t10">Reading</span> 16. Data Management (DAMA DMBOK, Metadata, MDM &amp; DAG)</span>
+            <span class="chev">▾</span>
+          </summary>
+          <div class="note-body">
+            <ul>
+              <li><strong>DAMA DMBOK Definition:</strong> Development, execution &amp; supervision of plans, policies, programs, and practices that deliver, control, protect, and enhance the value of data assets throughout their lifecycle.</li>
+              <li><strong>3 Core Categories of Data Governance:</strong> <strong>Discoverability</strong> · <strong>Security</strong> · <strong>Accountability</strong> (assigning an owner for a table, stream, or field — doesn't have to be a data engineer!).</li>
+              <li><strong>3 Core Characteristics of Data Quality:</strong> <strong>Accuracy</strong> (factually correct, no duplicates) · <strong>Completeness</strong> (all required fields valid) · <strong>Timeliness</strong> (available on time).</li>
+            </ul>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>4 Metadata Types (DMBOK)</th><th>What It Describes</th><th>Example</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Business Metadata</strong></td><td>Business definitions, rules, logic &amp; data owners.</td><td>How "active customer" is defined (last 90 days?)</td></tr>
+                  <tr><td><strong>Technical Metadata</strong></td><td>Schema, data model, field mappings, pipeline &amp; lineage.</td><td>Metastore, Airflow config, audit trail</td></tr>
+                  <tr><td><strong>Operational Metadata</strong></td><td>Runtime results &amp; process stats.</td><td>Job IDs, runtime logs, error logs</td></tr>
+                  <tr><td><strong>Reference Metadata</strong></td><td>Lookup/classification codes that change slowly.</td><td>State codes, units, calendar standards</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-2">
+              <div class="mini-box">
+                <h4>MDM &amp; Golden Records</h4>
+                <p><strong>Master Data Management (MDM)</strong> builds consistent <em>golden records</em> for core entities (customers, products, locations) — directly solves inconsistent product info like in ORTECH!</p>
+              </div>
+              <div class="mini-box">
+                <h4>WORN, Lineage &amp; Orchestration</h4>
+                <p>Skipping modeling creates a <strong>data swamp / WORN</strong> (<em>Write Once, Read Never</em>). <strong>DODD</strong> = Data Observability Driven Development. Orchestration uses a <strong>DAG</strong> (<em>Directed Acyclic Graph</em>) to track job <strong>dependencies</strong> (not just time like <code>cron</code>!).</p>
+              </div>
+            </div>
+            <p style="margin:8px 0 0;font-size:0.86rem;"><strong>Lifecycle Management &amp; Ethics:</strong> Cloud storage costs + "right to be forgotten" require deletion tools (e.g. <strong>Hive ACID</strong>, <strong>Delta Lake</strong>). Always mask <strong>PII</strong> &amp; track bias. <em>"Ethical behavior is doing the right thing when no one else is watching."</em></p>
+            <div class="extra-bm">
+              <div class="extra-bm-title">Extra Note (BM · Analogi Student UTM JB)</div>
+              <ul>
+                <li><strong>DAG vs Cron:</strong> <code>cron</code> cuma set masa ("jalan pukul 2 pagi"), tak kisah langkah 1 siap ke belum. <strong>DAG (Airflow)</strong> faham kebergantungan — macam syarat pra-kursus UTM: kena lulus <em>Subjek A</em> dulu baru boleh daftar <em>Subjek B</em>!</li>
+                <li><strong>Data Swamp / WORN:</strong> Macam folder <code>Downloads</code> laptop yang penuh fail tak berlabel — simpan sekali tapi tak pernah baca balik sebab serabut!</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- MODULE 17: PDPA 2010 & AMENDMENT ACT 2024 (ACT A1727) -->
+        <details class="note-card accent-warn" data-topic="t10" open>
+          <summary class="note-summary">
+            <span class="note-summary-left"><span class="chip cheat">Malaysia Law</span> 17. PDPA 2010 [Act 709] &amp; Amendment Act 2024 [Act A1727]</span>
+            <span class="chev">▾</span>
+          </summary>
+          <div class="note-body">
+            <p style="margin:0 0 8px;"><strong>7 PDPA Principles (s.5):</strong> 1) General (s.6) · 2) Notice &amp; Choice (s.7 — must be in <strong>BM &amp; EN</strong>!) · 3) Disclosure (s.8) · 4) Security (s.9) · 5) Retention (s.10) · 6) Data Integrity (s.11) · 7) Access (s.12).</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Key Change in Act A1727 (2024)</th><th>Section</th><th>In Force</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>"data user" → "data controller"</strong> (general term change)</td><td>s.2 (Act A1727)</td><td><strong>1 Apr 2025</strong></td></tr>
+                  <tr><td><strong>Biometric data</strong> added to <em>sensitive personal data</em>; <em>data subject</em> excludes deceased</td><td>s.4</td><td><strong>1 Apr 2025</strong></td></tr>
+                  <tr><td><strong>Data Processors</strong> legally bound to Security Principle; max penalty raised to <strong>RM 1,000,000 / 3 years</strong> (from RM300k / 2 yrs)</td><td>s.5(1A), s.5(2), s.9</td><td><strong>1 Apr 2025</strong></td></tr>
+                  <tr><td>Mandatory <strong>Data Protection Officer (DPO)</strong> appointment + notify Commissioner</td><td>s.12A</td><td><strong>1 Jun 2025</strong></td></tr>
+                  <tr><td>Mandatory <strong>Data Breach Notification</strong> to Commissioner (fine up to <strong>RM 250,000 / 2 yrs</strong>) + data subject if significant harm</td><td>s.12B</td><td><strong>1 Jun 2025</strong></td></tr>
+                  <tr><td><strong>Right to Data Portability</strong> (direct electronic transfer between controllers)</td><td>s.43A</td><td><strong>1 Jun 2025</strong></td></tr>
+                  <tr><td><strong>Cross-border transfer:</strong> whitelist removed; allowed if destination has <em>substantially similar law</em> or <em>adequate protection</em></td><td>s.129</td><td><strong>1 Apr 2025</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin:8px 0 0;font-size:0.86rem;"><strong>Important Notes:</strong> Effective dates of Act A1727: <strong>1 Jan 2025</strong> (s.7, 11, 13, 14) · <strong>1 Apr 2025</strong> (s.2–5, 8, 10, 12) · <strong>1 Jun 2025</strong> (s.6, 9). Federal &amp; State Governments are <strong>exempt</strong> under PDPA s.3(1) (public-sector sharing is governed by the <em>Data Sharing Act 2025</em>).</p>
+            <div class="extra-bm">
+              <div class="extra-bm-title">Extra Note (BM · Wajib Ingat untuk Kuiz!)</div>
+              <ul>
+                <li><strong>3 Poin Paling Kerap Keluar:</strong> (1) Istilah baru: <strong>Data Controller</strong> (bukan lagi *data user*), (2) <strong>Denda maksima RM 1 juta / 3 tahun penjara</strong> untuk langgar prinsip keselamatan/data, (3) Wajib lantik <strong>DPO (s.12A)</strong> &amp; lapor <strong>Data Breach (s.12B)</strong> kalau berlaku kebocoran data!</li>
+                <li><strong>Data Biometrik:</strong> Cap jari, imbasan wajah &amp; iris kini sah dikira <strong>data peribadi sensitif</strong> — tak boleh main scrape atau simpan tanpa kebenaran sah.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
       </div>
 
       <div class="empty" id="notes-empty">No notes matched your search. Try a shorter keyword like <code>CDC</code>, <code>API</code>, or <code>STAR</code>.</div>
@@ -1946,10 +2061,10 @@
     <section class="panel" id="panel-quiz">
       <div class="controls-row">
         <div class="filter-group" id="quiz-filter">
-          <button class="pill-btn active" type="button" data-filter="all">All (54)</button>
-          <button class="pill-btn" type="button" data-filter="kbat">KBAT / Senario (12)</button>
-          <button class="pill-btn" type="button" data-filter="t7">Topic 07 (20)</button>
-          <button class="pill-btn t10-pill" type="button" data-filter="t10">Topic 10 (34)</button>
+          <button class="pill-btn active" type="button" data-filter="all">All (60)</button>
+          <button class="pill-btn" type="button" data-filter="kbat">KBAT / Senario (18)</button>
+          <button class="pill-btn" type="button" data-filter="t7">Topic 07 (21)</button>
+          <button class="pill-btn t10-pill" type="button" data-filter="t10">Topic 10 (39)</button>
           <button class="pill-btn bad-pill" type="button" data-filter="wrong" id="wrong-filter-btn">Wrong Only (0)</button>
         </div>
         <div class="filter-group">
@@ -2818,6 +2933,93 @@
         ans: 1,
         fb: "Clearview AI was fined €30.5M under GDPR for the exact same misconception. Purpose, consent, and notice apply right at acquisition.",
         fbBm: "Data umum ≠ bebas diambil & guna semula! Kes Clearview AI didenda €30.5 juta; di Malaysia, data biometrik ialah data peribadi sensitif di bawah PDPA (pindaan 2024)."
+      },
+
+      // ORTECH, DATA MANAGEMENT & PDPA 2024 QUESTIONS (+6 → 60 total)
+      {
+        topic: "t7",
+        kbat: true,
+        q: "[ORTECH Case] Each of the 10 stores spends 4–8 hours/week on separate Excel files, plus HQ spends 4–8 hours consolidating every Monday. Which problem is the ROOT cause of inconsistent product info across stores?",
+        qBm: "[Kes ORTECH] Setiap 10 cawangan ambil masa 4–8 jam/minggu sediakan Excel berasingan, dan HQ ambil 4–8 jam gabung setiap Isnin. Apakah punca/penyelesaian bagi maklumat produk yang tidak konsisten antara cawangan?",
+        opts: [
+          "Buying bigger monitors for store managers",
+          "Lack of standardized schema & Master Data Management (MDM) 'golden records' for products",
+          "Stopping all weekly sales reporting",
+          "Adding more manual Excel tabs"
+        ],
+        ans: 1,
+        fb: "MDM creates a single consistent 'golden record' for core entities like products and stores across the whole company.",
+        fbBm: "MDM membentuk satu 'golden record' produk yang seragam untuk semua 10 cawangan supaya tiada lagi nama/kod produk berbeza."
+      },
+      {
+        topic: "t10",
+        kbat: true,
+        q: "[Data Management] How does an orchestration engine (using a DAG, e.g. Apache Airflow) differ from a pure time-based scheduler like cron?",
+        qBm: "[Pengurusan Data] Apakah perbezaan utama enjin orchestration (yang guna DAG seperti Apache Airflow) berbanding scheduler masa biasa seperti cron?",
+        opts: [
+          "cron can draw charts; Airflow cannot",
+          "A pure scheduler is aware only of time, while a DAG tracks metadata on job dependencies (so Step B waits for Step A)",
+          "DAGs only run once a year",
+          "cron requires a cloud data warehouse"
+        ],
+        ans: 1,
+        fb: "A Directed Acyclic Graph (DAG) ensures downstream jobs only execute when upstream dependencies succeed.",
+        fbBm: "cron cuma tahu masa sahaja; DAG (Directed Acyclic Graph) menjejak kebergantungan tugas supaya langkah B hanya jalan bila langkah A berjaya."
+      },
+      {
+        topic: "t10",
+        kbat: true,
+        q: "[DMBOK Metadata] A data engineer checks job IDs, runtime logs, and error counts to see if last night's pipeline failed. Which metadata category is this?",
+        qBm: "[Metadata DMBOK] Seorang jurutera data menyemak ID job, log runtime dan bilangan ralat untuk tahu sama ada pipeline semalam gagal. Kategori metadata apakah ini?",
+        opts: ["Business metadata", "Technical metadata", "Operational metadata", "Reference metadata"],
+        ans: 2,
+        fb: "Business = definitions/owners · Technical = schema/lineage · Operational = job IDs/runtime/error logs · Reference = lookup codes/units.",
+        fbBm: "Operational metadata merekod hasil operasi sistem seperti job ID, masa larian (runtime) dan log ralat."
+      },
+      {
+        topic: "t10",
+        kbat: true,
+        q: "[PDPA 2024 · Act A1727] What is the NEW maximum penalty under s.5(2) for breaching the Personal Data Protection Principles (including Data Processors breaching the Security Principle)?",
+        qBm: "[PDPA 2024 · Akta A1727] Berapakah penalti maksimum BAHARU di bawah s.5(2) jika melanggar Prinsip Perlindungan Data Peribadi (termasuk Data Processor melanggar Prinsip Keselamatan)?",
+        opts: [
+          "RM 50,000 or 6 months jail",
+          "RM 300,000 or 2 years jail",
+          "RM 1,000,000 or 3 years jail, or both",
+          "Warning letter only with no fine"
+        ],
+        ans: 2,
+        fb: "Act A1727 increased the s.5(2) penalty from RM300,000 / 2 years to RM1,000,000 / 3 years (in force 1 April 2025).",
+        fbBm: "Akta A1727 menaikkan denda s.5(2) daripada RM300,000 / 2 tahun kepada RM1,000,000 atau 3 tahun penjara atau kedua-duanya!"
+      },
+      {
+        topic: "t10",
+        kbat: true,
+        q: "[PDPA 2024 · Act A1727] A Malaysian e-commerce company suffers a database leak exposing 50,000 customers' addresses. Under NEW s.12B (in force 1 Jun 2025), what MUST the data controller do?",
+        qBm: "[PDPA 2024 · Akta A1727] Sebuah syarikat e-dagang Malaysia mengalami kebocoran data 50,000 alamat pelanggan. Di bawah seksyen BAHARU s.12B, apakah yang WAJIB dilakukan oleh pengawal data?",
+        opts: [
+          "Keep it secret to avoid bad publicity",
+          "Notify the Commissioner as soon as practicable (fine up to RM250k/2 yrs if omitted) AND notify affected data subjects if significant harm is likely",
+          "Delete all backups immediately and say nothing",
+          "Rename 'data controller' back to 'data user'"
+        ],
+        ans: 1,
+        fb: "Section 12B makes data breach notification mandatory; failing to notify the Commissioner carries a fine up to RM250,000 or 2 years jail.",
+        fbBm: "s.12B mewajibkan notifikasi pelanggaran data kepada Pesuruhjaya (denda hingga RM250,000/2 tahun jika gagal) dan kepada subjek data jika berisiko memudaratkan."
+      },
+      {
+        topic: "t10",
+        kbat: true,
+        q: "[PDPA 2024 · Missing Data] A sensor dataset from Skudai has 3% missing rows (random), while a salary column has extreme outliers (one RM500,000 entry). Which TWO techniques fit best?",
+        qBm: "[Data Missing] Dataset sensor di Skudai ada 3% baris kosong secara rawak, manakala kolum gaji ada nilai outlier ekstrem (satu rekod RM500,000). Dua teknik manakah yang paling sesuai?",
+        opts: [
+          "Drop Columns for sensor; Mean Imputation for salary",
+          "Drop Rows (<5% missing) for sensor; Median Imputation (robust to outliers) for salary",
+          "Mode Imputation for both",
+          "Keep all NA values as text 'ERROR'"
+        ],
+        ans: 1,
+        fb: "Drop rows works when missing % is very low (<5%); Median imputation resists extreme outliers far better than Mean.",
+        fbBm: "Drop Rows sesuai bila data hilang sangat sikit (<5%); Median Imputation kebal terhadap nilai ekstrem (outlier) berbanding Mean."
       }
     ];
 
