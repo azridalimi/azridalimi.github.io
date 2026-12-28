@@ -1420,7 +1420,7 @@
           Flashcards <span class="tab-count">22</span>
         </button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="kamus">
-          Kamus UTM (BM) <span class="tab-count">18</span>
+          Kamus UTM (BM) <span class="tab-count">30</span>
         </button>
       </nav>
     </div>
@@ -1999,7 +1999,8 @@
 
       <div class="controls-row">
         <div class="filter-group" id="kamus-filter">
-          <button class="pill-btn active" type="button" data-filter="all">Semua (18)</button>
+          <button class="pill-btn active" type="button" data-filter="all">Semua (30)</button>
+          <button class="pill-btn" type="button" data-filter="basic">Asas DE (12)</button>
           <button class="pill-btn" type="button" data-filter="t7">Topik 07 (5)</button>
           <button class="pill-btn t10-pill" type="button" data-filter="t10">Topik 10 (13)</button>
         </div>
@@ -3035,6 +3036,81 @@
 
     // Kamus UTM JB (BM)
     const kamusData = [
+      // ASAS DATA ENGINEERING (12)
+      {
+        topic: "basic",
+        term: "Data Pipeline",
+        def: "Rangkaian langkah automatik yang memindahkan, membersihkan dan memproses data dari sumber ke destinasi (contoh: ke database/dashboard).",
+        utm: "Macam saluran paip air kolej UTM — air mentah disedut, ditapis sampai jernih, lepas tu baru keluar kat paip bilik untuk pelajar guna."
+      },
+      {
+        topic: "basic",
+        term: "Database vs Warehouse vs Lake vs Lakehouse",
+        def: "Database simpan data operasi harian (apps). Warehouse simpan data tersusun untuk laporan/BI. Data Lake simpan semua fail mentah (JSON, gambar, PDF). Lakehouse gabung kelebihan Lake + Warehouse.",
+        utm: "Database = buku rekod kaunter koperasi; Warehouse = fail laporan kewangan tersusun; Data Lake = stor simpan semua resit & gambar; Lakehouse = stor moden yang kemas & boleh terus buat graf."
+      },
+      {
+        topic: "basic",
+        term: "OLTP vs OLAP",
+        def: "OLTP (Online Transaction Processing) fokus transaksi laju harian (insert/update). OLAP (Online Analytical Processing) fokus analisis & laporan data besar.",
+        utm: "OLTP macam sistem daftar kursus UTMMy & bayar kat kafeteria (laju, satu transaksi). OLAP macam sistem kaji trend markah semua pelajar 5 tahun lepas."
+      },
+      {
+        topic: "basic",
+        term: "SQL (Structured Query Language)",
+        def: "Bahasa standard untuk cari, tapis, gabung dan ubah data di dalam database berstruktur.",
+        utm: "Skill wajib no.1 dalam hampir semua iklan kerja Data Engineer — macam 'bahasa English' bagi dunia data!"
+      },
+      {
+        topic: "basic",
+        term: "Schema",
+        def: "Pelan struktur atau rangka jadual data: nama kolum, jenis data (nombor, teks, tarikh) dan hubungan antara jadual.",
+        utm: "Macam tajuk kolum borang pendaftaran aktiviti kolej: Nama (teks), Umur (nombor), Tarikh_Daftar (tarikh)."
+      },
+      {
+        topic: "basic",
+        term: "Primary Key & Foreign Key",
+        def: "Primary Key ialah pengenal pasti unik setiap baris. Foreign Key ialah rujukan yang menyambungkan satu jadual ke jadual lain.",
+        utm: "Primary Key macam No. Matrik (setiap student unik). Foreign Key macam Kod_Kolej dalam jadual pelajar yang link ke jadual senarai kolej."
+      },
+      {
+        topic: "basic",
+        term: "ETL vs ELT",
+        def: "ETL (Extract, Transform, Load) ubah/bersihkan data sebelum simpan. ELT (Extract, Load, Transform) simpan data mentah dulu, baru transform dalam warehouse cloud.",
+        utm: "ETL = basuh & potong sayur dulu baru masuk peti sejuk. ELT = simpan semua sayur mentah dalam peti sejuk besar (cloud), bila nak masak baru potong!"
+      },
+      {
+        topic: "basic",
+        term: "Batch vs Streaming",
+        def: "Batch proses data dalam kelompok besar ikut jadual (cth. sekali sehari). Streaming proses event satu-persatu secara langsung (real-time).",
+        utm: "Batch = bas kumpul pelajar dulu cukup masa baru jalan. Streaming = Grab / notifikasi bank yang terus hantar mesej saat tu juga."
+      },
+      {
+        topic: "basic",
+        term: "API & Endpoint",
+        def: "API (Application Programming Interface) ialah 'pintu rasmi' untuk aplikasi minta data dari sistem lain. Endpoint ialah URL spesifik bagi data tersebut.",
+        utm: "Macam kaunter/pelayan kat kafe Arked Meranti — kita (app) bagi pesanan ikut menu rasmi (endpoint), pelayan (API) hantar makanan (data JSON)."
+      },
+      {
+        topic: "basic",
+        term: "JSON & Serialization",
+        def: "JSON ialah format teks key-value popular untuk hantar data API. Serialization = tukar data ke format yang boleh dihantar/simpan; Deserialization = tukar balik.",
+        utm: "Macam lipat baju masuk beg travel (serialize) bila balik kampung dari Skudai, lepas sampai rumah buka & susun semula dalam almari (deserialize)."
+      },
+      {
+        topic: "basic",
+        term: "Orchestration (Airflow / Dagster)",
+        def: "Alat untuk menjadual, menyusun urutan dan memantau langkah pipeline supaya berjalan mengikut tertib (dan bagi alert kalau gagal).",
+        utm: "Macam konduktor orkestra (atau pengarah program FESKO) yang pastikan aktiviti A siap dulu baru aktiviti B mula!"
+      },
+      {
+        topic: "basic",
+        term: "Latency vs Throughput",
+        def: "Latency = masa kelewatan untuk satu data sampai. Throughput = jumlah banyak data yang boleh diproses dalam satu unit masa.",
+        utm: "Latency = berapa lama satu bas UTM sampai ke hentian. Throughput = berapa ramai student bas tu boleh angkut dalam sejam!"
+      },
+
+      // TOPIC 07 (5)
       {
         topic: "t7",
         term: "T-Shaped Skills",
@@ -3154,9 +3230,11 @@
 
     function createKamusCard(item) {
       const card = document.createElement("article");
-      card.className = `kamus-card ${item.topic === "t7" ? "accent-t7" : "accent-t10"}`;
-      const tagClass = item.topic === "t7" ? "t7" : "t10";
-      const tagLabel = item.topic === "t7" ? "Topik 07" : "Topik 10";
+      const isBasic = item.topic === "basic";
+      const accent = isBasic ? "accent-warn" : item.topic === "t7" ? "accent-t7" : "accent-t10";
+      const tagClass = isBasic ? "cheat" : item.topic === "t7" ? "t7" : "t10";
+      const tagLabel = isBasic ? "Asas DE" : item.topic === "t7" ? "Topik 07" : "Topik 10";
+      card.className = `kamus-card ${accent}`;
       card.innerHTML = `
         <div class="kamus-head">
           <h3 class="kamus-term">${item.term}</h3>
