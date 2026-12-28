@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 28 Dec 2026, 21:49 (MYT) |
-| **Total commits** | 153 |
+| **Last update** | 28 Dec 2026, 21:52 (MYT) |
+| **Total commits** | 154 |
 | **Active days** | 13 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Mon, 28 Dec 2026 | 5 | 🧱 Content / Layout (4), 📝 Docs (1) |
+| Mon, 28 Dec 2026 | 6 | 🧱 Content / Layout (5), 📝 Docs (1) |
 | Sun, 27 Dec 2026 | 8 | 🧱 Content / Layout (5), 📝 Docs (1), 🐛 Fix (1), 🎨 Styling (1) |
 | Fri, 25 Dec 2026 | 15 | 🧱 Content / Layout (3), 🐛 Fix (4), 🖼️ Assets (3), 🎨 Styling (2), 📝 Docs (2), 🗑️ Cleanup (1) |
 | Tue, 22 Dec 2026 | 2 | 🎨 Styling (1), 🧱 Content / Layout (1) |
@@ -33,6 +33,7 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 21:52 | 🧱 Content / Layout | Add ORTECH Retail360, Data Management (DMBOK), PDPA 2024 notes & 6 KBAT Qs | [`0b89d30`](https://github.com/azridalimi/azridalimi.github.io/commit/0b89d30385376bf2ae2e3b04fcd9d143bef465ef) |
 | 21:49 | 🧱 Content / Layout | Add Bonus Note 14: Missing Data Handling (9 methods) | [`a7f0bfe`](https://github.com/azridalimi/azridalimi.github.io/commit/a7f0bfe4282c440dfe9d79385bfbd9d0df84b8e5) |
 | 21:48 | 🧱 Content / Layout | Add Data Modeling, Transformation, Lineage, Quality & Spark to Kamus BM | [`bf0afd1`](https://github.com/azridalimi/azridalimi.github.io/commit/bf0afd182262f3e2d3c65d4dceee659492ab7bdd) |
 | 20:59 | 🧱 Content / Layout | Add 12 bilingual KBAT/scenario quiz questions (54 total) | [`a703988`](https://github.com/azridalimi/azridalimi.github.io/commit/a7039883adf505947e3341cde166888320365969) |
