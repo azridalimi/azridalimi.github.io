@@ -1386,7 +1386,7 @@
 
         <div class="stats-grid">
           <div class="stat-card" data-jump="notes">
-            <div class="stat-num indigo">15</div>
+            <div class="stat-num indigo">16</div>
             <div class="stat-label">Structured Note Modules</div>
           </div>
           <div class="stat-card" data-jump="quiz">
@@ -1408,7 +1408,7 @@
     <div class="mode-bar">
       <nav class="mode-tabs" role="tablist" aria-label="Study modes">
         <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="notes">
-          Notes <span class="tab-count">15</span>
+          Notes <span class="tab-count">16</span>
         </button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="quiz">
           Quiz <span class="tab-count">54</span>
@@ -1897,6 +1897,41 @@
               <ul>
                 <li><strong>Dual Writes (Netflix C2):</strong> Macam hantar markah kuiz dua tempat berasingan (Google Sheet &amp; UTMMy) serentak secara manual — kalau salah satu gagal, data terus tak tally! Sebab tu guna CDC (satu sumber log je).</li>
                 <li><strong>External API Risk (Twitter/X C3):</strong> Kalau projek FYP bergantung 100% kat satu API berbayar/swasta, bila pemilik tukar syarat tiba-tiba, sistem terus mati. Sentiasa simpan salinan raw yang dibenarkan &amp; utamakan open data rasmi.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <details class="note-card accent-t10" data-topic="t10" open>
+          <summary class="note-summary">
+            <span class="note-summary-left"><span class="chip cheat">Bonus</span> 14. Missing Data Handling (9 Methods Cheat Sheet)</span>
+            <span class="chev">▾</span>
+          </summary>
+          <div class="note-body">
+            <p style="margin:0 0 8px;">When records arrive with <code>NA</code> / <code>NULL</code> values during data cleaning or transformation, pick the method that matches your data type, missing percentage, and outliers:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>#</th><th>Method</th><th>How It Works</th><th>Use When</th><th>Watch-Out</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td><strong>Drop Rows</strong></td><td>Remove rows containing <code>NA</code>.</td><td>Missing % is very low (<strong>&lt;5%</strong>).</td><td>May lose important data.</td></tr>
+                  <tr><td>2</td><td><strong>Drop Columns</strong></td><td>Remove the entire column.</td><td>High missing rate (<strong>&gt;50%</strong>) &amp; low importance.</td><td>May drop useful features.</td></tr>
+                  <tr><td>3</td><td><strong>Mean Imputation</strong></td><td>Replace with column average.</td><td>Numerical, roughly symmetric (no big outliers).</td><td><strong>Affected by outliers!</strong></td></tr>
+                  <tr><td>4</td><td><strong>Median Imputation</strong></td><td>Replace with middle sorted value.</td><td>Numerical data <strong>with outliers</strong>.</td><td>Less efficient than mean on normal data.</td></tr>
+                  <tr><td>5</td><td><strong>Mode Imputation</strong></td><td>Replace with most frequent value.</td><td><strong>Categorical</strong> data with a clear mode.</td><td>Not meaningful for continuous numbers.</td></tr>
+                  <tr><td>6</td><td><strong>KNN Imputation</strong></td><td>Estimate from <em>K</em> nearest neighbors.</td><td>Complex patterns &amp; enough observations.</td><td>Computationally expensive.</td></tr>
+                  <tr><td>7</td><td><strong>MICE</strong></td><td><em>Multiple Imputation by Chained Equations</em> — regression models impute multiple times &amp; pool results.</td><td>High missing rate &amp; not MCAR.</td><td>Complex &amp; time-consuming.</td></tr>
+                  <tr><td>8</td><td><strong>Forward Fill (LOCF)</strong></td><td>Copy last observed value forward.</td><td>Time-series data that changes slowly.</td><td>May propagate old/stale values.</td></tr>
+                  <tr><td>9</td><td><strong>Interpolation</strong></td><td>Estimate via linear / spline curve between points.</td><td>Ordered continuous data with a trend.</td><td>Not suitable for categorical data.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="extra-bm">
+              <div class="extra-bm-title">Extra Note (BM · Analogi Student UTM JB)</div>
+              <ul>
+                <li><strong>Mean vs Median:</strong> Kalau data markah atau gaji ada <em>outlier</em> ekstrem (macam sorang skor 100 atau belanja RM500), guna <strong>Median Imputation</strong> supaya nilai ganti tak terpesong!</li>
+                <li><strong>Mode Imputation:</strong> Sesuai untuk kolum kategori macam <em>Kolej</em> (cth. kalau 80% kosong diisi <code>KTC</code> sebab paling kerap muncul).</li>
+                <li><strong>Forward Fill (LOCF):</strong> Macam rekod suhu/sensor kat Skudai — kalau bacaan pukul 2:05 petang hilang, salin je bacaan 2:00 petang sebab suhu berubah perlahan.</li>
+                <li><strong>MCAR (Missing Completely at Random):</strong> Data hilang betul-betul secara rawak (bukan sebab sesuatu corak tersembunyi).</li>
               </ul>
             </div>
           </div>
