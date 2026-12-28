@@ -1494,6 +1494,46 @@
       #fx-canvas { display: none; }
     }
 
+    .fib-inline-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .fib-inline-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .fib-chip-opt {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-soft);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .fib-chip-opt:hover {
+      border-color: var(--t7);
+      background: var(--t7-soft);
+      color: var(--t7);
+      transform: translateY(-1px);
+    }
+    .fib-chip-opt.picked {
+      border-color: var(--t7);
+      background: var(--t7);
+      color: #fff;
+    }
+
     @media print {
       #scroll-progress, .topbar, .mode-bar, .controls-row, #panel-flash, #panel-quiz, #top-btn, footer { display: none !important; }
       body { background: #fff; }
@@ -2345,8 +2385,8 @@
 
       <div class="bank-box" id="fib-bank-box">
         <div class="bank-head">
-          <span>Bank Jawapan (Klik untuk isi ke kotak aktif)</span>
-          <button class="btn" id="fib-toggle-bank" type="button" style="padding:4px 10px;font-size:0.75rem;">Sembunyikan</button>
+          <span>Bank Jawapan Penuh (Pilihan dah ada terus dalam setiap soalan!)</span>
+          <button class="btn" id="fib-toggle-bank" type="button" style="padding:4px 10px;font-size:0.75rem;">Tunjuk</button>
         </div>
         <div class="bank-chips" id="fib-bank-chips"></div>
       </div>
@@ -4375,7 +4415,20 @@
     let fibLang = "both";
     let fibActiveIdx = null;
     let fibState = new Map();
-    let fibBankOpen = true;
+    let fibBankOpen = false;
+    let fibInlineChoices = [];
+    function buildFibInlineChoices() {
+      fibInlineChoices = fibData.map((item, idx) => {
+        const pool = fibData
+          .map((x, i) => ({ ans: x.ans, topic: x.topic, i }))
+          .filter(x => x.i !== idx && x.topic === item.topic)
+          .map(x => x.ans);
+        const unique = [...new Set(pool)];
+        const distractors = shuffleArray(unique).slice(0, 3);
+        return shuffleArray([item.ans, ...distractors]);
+      });
+    }
+    buildFibInlineChoices();
 
     const fibList = document.getElementById("fib-list");
     const fibProgressText = document.getElementById("fib-progress-text");
@@ -4481,13 +4534,35 @@
             <span class="chip ${tagClass}">${tagLabel}</span>
           </div>
           <p class="quiz-q">${qHtml}</p>
+          <div class="fib-inline-chips">
+            <span class="fib-inline-label">Pilihan:</span>
+          </div>
           <div class="fib-row">
-            <input class="fib-input ${st.checked ? (st.ok ? "ok" : "no") : ""}" type="text" data-idx="${item.idx}" placeholder="Taip jawapan… (hint: ${item.hint})" autocomplete="off">
+            <input class="fib-input ${st.checked ? (st.ok ? "ok" : "no") : ""}" type="text" data-idx="${item.idx}" placeholder="Taip atau klik pilihan di atas…" autocomplete="off">
             <button class="btn primary fib-check-btn" type="button">Semak</button>
             <button class="btn fib-reveal-btn" type="button">Jawapan</button>
           </div>
           <div class="quiz-fb"></div>
         `;
+
+        const chipWrap = card.querySelector(".fib-inline-chips");
+        const choices = fibInlineChoices[item.idx] || [item.ans];
+        choices.forEach(choiceText => {
+          const cBtn = document.createElement("button");
+          cBtn.type = "button";
+          const isPicked = normAns(st.val) === normAns(choiceText);
+          cBtn.className = "fib-chip-opt" + (isPicked ? " picked" : "");
+          cBtn.textContent = choiceText;
+          cBtn.addEventListener("click", () => {
+            fibActiveIdx = item.idx;
+            const prev = fibState.get(item.idx) || {};
+            fibState.set(item.idx, { ...prev, val: choiceText, checked: false, ok: false, revealed: false });
+            renderFib();
+            const inp = document.querySelector(`.fib-input[data-idx="${item.idx}"]`);
+            if (inp) inp.focus();
+          });
+          chipWrap.appendChild(cBtn);
+        });
 
         const input = card.querySelector(".fib-input");
         input.value = st.val || "";
@@ -4560,15 +4635,14 @@
       renderFib();
     });
     document.getElementById("fib-shuffle").addEventListener("click", () => {
-      for (let i = fibOrder.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [fibOrder[i], fibOrder[j]] = [fibOrder[j], fibOrder[i]];
-      }
+      fibOrder = shuffleArray(fibOrder);
+      buildFibInlineChoices();
       renderFib();
     });
     document.getElementById("fib-reset").addEventListener("click", () => {
       fibState.clear();
       fibActiveIdx = null;
+      buildFibInlineChoices();
       renderFib();
     });
     renderFib();
