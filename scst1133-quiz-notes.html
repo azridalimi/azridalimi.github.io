@@ -1261,6 +1261,94 @@
       margin-bottom: 2px;
     }
 
+    /* Fill-in-the-blank (Isi Kosong) */
+    .bank-box {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .bank-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .bank-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .bank-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .bank-chip:hover {
+      border-color: var(--t7);
+      background: var(--t7-soft);
+      color: var(--t7);
+      transform: translateY(-1px);
+    }
+    .bank-chip.used {
+      opacity: 0.4;
+      text-decoration: line-through;
+    }
+    .fib-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .fib-input {
+      flex: 1 1 220px;
+      min-width: 180px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .fib-input:focus {
+      outline: none;
+      border-color: var(--t7);
+      box-shadow: 0 0 0 3px var(--t7-soft);
+    }
+    .fib-input.ok {
+      border-color: var(--good);
+      background: var(--good-soft);
+      color: var(--good);
+      font-weight: 600;
+    }
+    .fib-input.no {
+      border-color: var(--bad);
+      background: var(--bad-soft);
+      color: var(--bad);
+    }
+
     @media print {
       #scroll-progress, .topbar, .mode-bar, .controls-row, #panel-flash, #panel-quiz, #top-btn, footer { display: none !important; }
       body { background: #fff; }
@@ -1324,6 +1412,9 @@
         </button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="quiz">
           Quiz <span class="tab-count">42</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="fib">
+          Isi Kosong <span class="tab-count">25</span>
         </button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="flash">
           Flashcards <span class="tab-count">22</span>
@@ -1920,6 +2011,47 @@
 
       <div class="kamus-grid" id="kamus-grid"></div>
       <div class="empty" id="kamus-empty">Tiada term yang sepadan. Cuba kata kunci lain.</div>
+    </section>
+
+    <!-- ==================== FILL-IN-THE-BLANK (ISI KOSONG) PANEL ==================== -->
+    <section class="panel" id="panel-fib">
+      <div class="callout indigo" style="margin-top:0;margin-bottom:14px;">
+        <strong>Latihan Isi Tempat Kosong (Dwibahasa EN + BM):</strong> Taip jawapan dalam kotak kosong (tak kisah huruf besar/kecil), atau klik mana-mana cip dalam <strong>Bank Jawapan</strong> untuk terus isi ke kotak yang anda pilih. Tekan <code>Enter</code> untuk semak!
+      </div>
+
+      <div class="controls-row">
+        <div class="filter-group" id="fib-filter">
+          <button class="pill-btn active" type="button" data-filter="all">All (25)</button>
+          <button class="pill-btn" type="button" data-filter="t7">Topic 07 (10)</button>
+          <button class="pill-btn t10-pill" type="button" data-filter="t10">Topic 10 (15)</button>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group" id="fib-lang">
+            <button class="pill-btn active" type="button" data-lang="both">EN+BM</button>
+            <button class="pill-btn" type="button" data-lang="en">EN</button>
+            <button class="pill-btn" type="button" data-lang="bm">BM</button>
+          </div>
+          <button class="btn primary" id="fib-check-all" type="button">Semak Semua</button>
+          <button class="btn" id="fib-shuffle" type="button">Shuffle</button>
+          <button class="btn" id="fib-reset" type="button">Restart</button>
+        </div>
+      </div>
+
+      <div class="quiz-meta">
+        <span><strong id="fib-progress-text">0 / 25</strong> betul</span>
+        <div class="progress-bar"><div class="progress-fill" id="fib-progress-fill"></div></div>
+        <span>Score: <strong id="fib-score">0</strong> / <span id="fib-total">25</span></span>
+      </div>
+
+      <div class="bank-box" id="fib-bank-box">
+        <div class="bank-head">
+          <span>Bank Jawapan (Klik untuk isi ke kotak aktif)</span>
+          <button class="btn" id="fib-toggle-bank" type="button" style="padding:4px 10px;font-size:0.75rem;">Sembunyikan</button>
+        </div>
+        <div class="bank-chips" id="fib-bank-chips"></div>
+      </div>
+
+      <div id="fib-list"></div>
     </section>
   </main>
 
@@ -2535,6 +2667,7 @@
     const panels = {
       notes: document.getElementById("panel-notes"),
       quiz: document.getElementById("panel-quiz"),
+      fib: document.getElementById("panel-fib"),
       flash: document.getElementById("panel-flash"),
       kamus: document.getElementById("panel-kamus")
     };
@@ -3089,6 +3222,459 @@
     });
     renderKamus();
     renderNotesKamus();
+
+    // ==================== FILL-IN-THE-BLANK (ISI KOSONG) ====================
+    const fibData = [
+      // Topic 07 (10)
+      {
+        topic: "t7",
+        q: "A __________ builds and maintains pipelines that collect, move, clean, and store data reliably.",
+        qBm: "Seorang __________ membina dan menyelenggara pipeline untuk mengumpul, memindah, membersih dan menyimpan data secara stabil.",
+        ans: "Data Engineer",
+        accept: ["data engineer", "de"],
+        hint: "Starts with D... E...",
+        fb: "Data Engineers make data available and reliable for analysts and scientists.",
+        fbBm: "Data Engineer memastikan data sentiasa tersedia dan boleh dipercayai."
+      },
+      {
+        topic: "t7",
+        q: "A __________ explains what happened and why by querying data and building reports or dashboards.",
+        qBm: "Seorang __________ menerangkan apa yang berlaku dan sebabnya melalui query, laporan dan dashboard.",
+        ans: "Data Analyst",
+        accept: ["data analyst", "da"],
+        hint: "Starts with D... A...",
+        fb: "Answering business questions like 'why did sales drop?' is the Data Analyst's core job.",
+        fbBm: "Menjawab soalan bisnes seperti 'kenapa jualan turun?' ialah tugas utama Data Analyst."
+      },
+      {
+        topic: "t7",
+        q: "An __________ turns raw warehouse tables into clean, tested, documented models (often using dbt).",
+        qBm: "Seorang __________ menukar jadual warehouse mentah menjadi model yang bersih, diuji dan didokumenkan (contoh guna dbt).",
+        ans: "Analytics Engineer",
+        accept: ["analytics engineer", "ae"],
+        hint: "Between Data Engineer & Analyst",
+        fb: "Analytics Engineers bridge raw ingestion and trusted BI models.",
+        fbBm: "Analytics Engineer menghubungkan data mentah dengan model analisis yang dipercayai."
+      },
+      {
+        topic: "t7",
+        q: "Putting trained machine learning models into production and maintaining them reliably is called __________.",
+        qBm: "Amalan deploy, pantau dan kekalkan model Machine Learning supaya stabil dalam production dipanggil __________.",
+        ans: "MLOps",
+        accept: ["mlops", "ml ops"],
+        hint: "ML + Ops",
+        fb: "ML Engineers use MLOps practices to deploy, monitor, and scale models.",
+        fbBm: "ML Engineer guna MLOps untuk memastikan model AI terus hidup & tepat."
+      },
+      {
+        topic: "t7",
+        q: "A __________ professional has broad knowledge across many areas plus deep skill in one or two.",
+        qBm: "Profesional __________ mempunyai pengetahuan luas dalam banyak bidang dan kepakaran mendalam dalam 1–2 bidang.",
+        ans: "T-shaped",
+        accept: ["t-shaped", "t shaped", "t-shape", "t shape"],
+        hint: "Letter shape: T...",
+        fb: "Top of the T = breadth; vertical stem of the T = depth.",
+        fbBm: "Palang atas huruf T = luas asas; tiang huruf T = pakar mendalam."
+      },
+      {
+        topic: "t7",
+        q: "For salary data, the __________ is preferred over the average because it is less affected by extreme outliers.",
+        qBm: "Untuk data gaji, nilai __________ lebih diutamakan berbanding purata kerana kurang dipengaruhi nilai ekstrem (outlier).",
+        ans: "median",
+        accept: ["median"],
+        hint: "Middle sorted value",
+        fb: "Always check sample size, source, date, and gross vs net alongside the median.",
+        fbBm: "Median ialah nilai tengah apabila angka disusun."
+      },
+      {
+        topic: "t7",
+        q: "In the STAR interview method, the letter 'A' stands for __________.",
+        qBm: "Dalam kaedah temuduga STAR, huruf 'A' bermaksud __________.",
+        ans: "Action",
+        accept: ["action"],
+        hint: "Situation, Task, ______, Result",
+        fb: "STAR = Situation, Task, Action, Result.",
+        fbBm: "STAR = Situation, Task, Action, Result."
+      },
+      {
+        topic: "t7",
+        q: "The ORTECH industry talk taught: understand the __________ problem before choosing a technology.",
+        qBm: "Ceramah industri ORTECH menekankan: fahami masalah __________ dahulu sebelum memilih teknologi.",
+        ans: "business",
+        accept: ["business", "bisnes", "perniagaan"],
+        hint: "Opposite of starting with tools",
+        fb: "Frame the user's real business problem and state assumptions before picking tools.",
+        fbBm: "Fahami masalah bisnes & keperluan pengguna dulu sebelum pilih tool."
+      },
+      {
+        topic: "t7",
+        q: "PIKOM Outlook 2025 projected a __________% rise in advertised digital salaries in Malaysia.",
+        qBm: "Laporan PIKOM Outlook 2025 mengunjurkan kenaikan gaji iklan digital di Malaysia sebanyak __________%.",
+        ans: "9.5",
+        accept: ["9.5", "9.5%"],
+        hint: "Between 9 and 10",
+        fb: "Driven by strong competition for AI, data science, cloud, and cybersecurity talent.",
+        fbBm: "Dipacu oleh persaingan merebut bakat AI, data, cloud dan keselamatan siber."
+      },
+      {
+        topic: "t7",
+        q: "The role that protects data quality, privacy, and compliance across ALL stages is the Data __________.",
+        qBm: "Peranan yang menjaga kualiti, privasi dan pematuhan undang-undang data di SEMUA peringkat ialah Data __________.",
+        ans: "Steward",
+        accept: ["steward", "data steward", "governance", "data governance"],
+        hint: "Starts with S... (or G...)",
+        fb: "Data Stewards govern quality, definitions, access, and policies horizontally across the lifecycle.",
+        fbBm: "Data Steward menjaga kualiti, definisi, privasi & polisi data."
+      },
+
+      // Topic 10 (15)
+      {
+        topic: "t10",
+        q: "Data __________ transports, routes, and lands acquired data reliably into a data platform.",
+        qBm: "Data __________ mengangkut, menghala dan mendaratkan data yang diperoleh dengan selamat ke dalam platform data.",
+        ans: "ingestion",
+        accept: ["ingestion", "data ingestion"],
+        hint: "Acquisition vs _________",
+        fb: "Acquisition captures data at generation; ingestion is the first stage controlled by data engineers.",
+        fbBm: "Acquisition = dapat data di sumber; Ingestion = hantar masuk ke platform."
+      },
+      {
+        topic: "t10",
+        q: "JSON returned from a REST API is classified as __________ data.",
+        qBm: "Data JSON daripada REST API dikelaskan sebagai data __________.",
+        ans: "semi-structured",
+        accept: ["semi-structured", "semi structured", "separa berstruktur"],
+        hint: "Between structured & unstructured",
+        fb: "JSON has keys/values with flexible, possibly nested structure (often flattened into tables).",
+        fbBm: "JSON ada pasangan key/value dengan struktur fleksibel & boleh bersarang."
+      },
+      {
+        topic: "t10",
+        q: "A continuous stream of events with no planned end (like toll transactions) is called __________ data.",
+        qBm: "Aliran event berterusan tanpa penghujung tetap (seperti tol Skudai) dipanggil data __________.",
+        ans: "unbounded",
+        accept: ["unbounded", "unbounded data"],
+        hint: "Opposite of bounded",
+        fb: "Bounded data has a clear start and end; unbounded data flows continuously.",
+        fbBm: "Bounded = ada mula & tamat; Unbounded = mengalir 24/7."
+      },
+      {
+        topic: "t10",
+        q: "An incremental load tracks how far the last run reached using a __________ (e.g. updated_at).",
+        qBm: "Incremental load merekod had proses terakhir menggunakan satu __________ (contoh: updated_at).",
+        ans: "watermark",
+        accept: ["watermark"],
+        hint: "Batch bookmark term",
+        fb: "A watermark prevents re-copying the entire table, though it misses deleted rows.",
+        fbBm: "Watermark ialah penanda seperti bookmark supaya tak salin semua baris."
+      },
+      {
+        topic: "t10",
+        q: "__________ reads the database transaction log (WAL) to capture inserts, updates, and DELETES.",
+        qBm: "__________ membaca log transaksi database (WAL) untuk mengesan insert, update dan DELETE.",
+        ans: "CDC",
+        accept: ["cdc", "change data capture"],
+        hint: "3-letter acronym (e.g. Debezium, Netflix DBLog)",
+        fb: "Change Data Capture puts minimal load on source tables and catches deletes.",
+        fbBm: "CDC baca log transaksi (WAL) — dapat kesan rekod padam tanpa bebankan DB."
+      },
+      {
+        topic: "t10",
+        q: "In __________, raw data is loaded first and transformed inside the target warehouse/lakehouse.",
+        qBm: "Dalam __________, data mentah dimuat masuk dahulu dan ditransformasi di dalam warehouse/lakehouse cloud.",
+        ans: "ELT",
+        accept: ["elt", "extract load transform"],
+        hint: "Not ETL",
+        fb: "Modern cloud platforms (BigQuery, Snowflake, Databricks) favour ELT so raw data stays replayable.",
+        fbBm: "ELT simpan data mentah dulu, jadi senang diproses semula kemudian."
+      },
+      {
+        topic: "t10",
+        q: "A webhook sent automatically by a payment gateway is an example of __________ ingestion.",
+        qBm: "Webhook yang dihantar automatik oleh payment gateway ialah contoh ingestion jenis __________.",
+        ans: "Push",
+        accept: ["push", "push ingestion"],
+        hint: "Opposite of Pull",
+        fb: "Push = source sends immediately when an event happens.",
+        fbBm: "Push = sumber yang terus hantar bila ada kejadian berlaku."
+      },
+      {
+        topic: "t10",
+        q: "HTTP status code __________ means 'Too Many Requests' (API rate limit exceeded).",
+        qBm: "Kod status HTTP __________ bermaksud 'Too Many Requests' (had permintaan API dicapai).",
+        ans: "429",
+        accept: ["429", "http 429"],
+        hint: "4xx number",
+        fb: "Pause using exponential back-off and retry when you see HTTP 429.",
+        fbBm: "Tunggu secara berperingkat (exponential back-off) sebelum cuba semula."
+      },
+      {
+        topic: "t10",
+        q: "__________-based pagination uses a token to keep pages accurate even when new rows are inserted.",
+        qBm: "Pagination berasaskan __________ guna token penanda supaya muka surat kekal tepat walaupun ada rekod baharu masuk.",
+        ans: "Cursor",
+        accept: ["cursor", "cursor-based"],
+        hint: "Not offset pagination",
+        fb: "Cursor-based pagination avoids skipped or duplicated rows during live API updates.",
+        fbBm: "Cursor guna token posisi agar tidak terskip atau terbaca dua kali."
+      },
+      {
+        topic: "t10",
+        q: "In Apache Kafka, a consumer records its reading position in a partition using an __________.",
+        qBm: "Dalam Apache Kafka, consumer merekod posisi bacaan terakhir dalam partition menggunakan __________.",
+        ans: "offset",
+        accept: ["offset"],
+        hint: "Streaming equivalent of watermark",
+        fb: "Persisting offsets lets a crashed consumer resume from the exact right message.",
+        fbBm: "Bila sistem restart, offset bantu sambung tepat dari mesej seterusnya."
+      },
+      {
+        topic: "t10",
+        q: "__________ is a lightweight publish-subscribe protocol designed for IoT sensors on unreliable networks.",
+        qBm: "__________ ialah protokol publish-subscribe ringan untuk sensor IoT di rangkaian tidak stabil.",
+        ans: "MQTT",
+        accept: ["mqtt"],
+        hint: "4-letter IoT protocol",
+        fb: "MQTT uses minimal bandwidth and power for frequent small device messages.",
+        fbBm: "MQTT jimat tenaga & data untuk peranti kecil/sensor."
+      },
+      {
+        topic: "t10",
+        q: "When a source silently renames a column without warning, this is called __________.",
+        qBm: "Apabila sumber menukar nama kolum secara senyap tanpa amaran, keadaan ini dipanggil __________.",
+        ans: "schema drift",
+        accept: ["schema drift"],
+        hint: "Two words: s_____ d____",
+        fb: "A Schema Registry helps detect and block breaking schema drift early.",
+        fbBm: "Schema Registry membantu mengesan schema drift sebelum pipeline rosak."
+      },
+      {
+        topic: "t10",
+        q: "__________ ensures re-running a failed pipeline job does NOT create duplicate records.",
+        qBm: "__________ memastikan menjalankan semula job yang gagal TIDAK menghasilkan rekod berulang (duplicate).",
+        ans: "Idempotency",
+        accept: ["idempotency", "idempotent"],
+        hint: "Starts with I... (e.g. upsert)",
+        fb: "Achieved with unique deduplication keys and upsert operations.",
+        fbBm: "Dicapai guna kunci unik & operasi upsert."
+      },
+      {
+        topic: "t10",
+        q: "Malformed records that keep failing retries are routed to a __________ (DLQ) so valid data keeps flowing.",
+        qBm: "Rekod rosak yang gagal berulang kali dihantar ke __________ (DLQ) supaya data lain tak tersekat.",
+        ans: "dead-letter queue",
+        accept: ["dead-letter queue", "dead letter queue", "dlq"],
+        hint: "3 words matching DLQ",
+        fb: "DLQ isolates bad records for later inspection instead of blocking or silently dropping them.",
+        fbBm: "DLQ mengasingkan rekod bermasalah untuk semakan kemudian."
+      },
+      {
+        topic: "t10",
+        q: "In a Medallion architecture, the __________ layer holds cleaned & conformed data (between Bronze and Gold).",
+        qBm: "Dalam seni bina Medallion, lapisan __________ menyimpan data yang sudah dibersihkan & diseragamkan (antara Bronze dan Gold).",
+        ans: "Silver",
+        accept: ["silver", "silver layer"],
+        hint: "Bronze → ______ → Gold",
+        fb: "Bronze = immutable raw · Silver = cleaned & conformed · Gold = aggregated & analytics-ready.",
+        fbBm: "Bronze = mentah · Silver = bersih & seragam · Gold = siap dashboard."
+      }
+    ];
+
+    let fibOrder = fibData.map((_, i) => i);
+    let fibFilter = "all";
+    let fibLang = "both";
+    let fibActiveIdx = null;
+    let fibState = new Map();
+    let fibBankOpen = true;
+
+    const fibList = document.getElementById("fib-list");
+    const fibProgressText = document.getElementById("fib-progress-text");
+    const fibProgressFill = document.getElementById("fib-progress-fill");
+    const fibScoreEl = document.getElementById("fib-score");
+    const fibTotalEl = document.getElementById("fib-total");
+    const fibBankChips = document.getElementById("fib-bank-chips");
+    const fibToggleBankBtn = document.getElementById("fib-toggle-bank");
+
+    function normAns(str) {
+      return String(str || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function currentFibItems() {
+      return fibOrder
+        .map(idx => ({ ...fibData[idx], idx }))
+        .filter(item => fibFilter === "all" || item.topic === fibFilter);
+    }
+
+    function isFibCorrect(item, rawVal) {
+      const n = normAns(rawVal);
+      if (!n) return false;
+      return item.accept.some(a => normAns(a) === n) || normAns(item.ans) === n;
+    }
+
+    function updateFibStats() {
+      const items = currentFibItems();
+      let okCount = 0;
+      items.forEach(it => {
+        const st = fibState.get(it.idx);
+        if (st && st.checked && st.ok) okCount++;
+      });
+      fibProgressText.textContent = `${okCount} / ${items.length}`;
+      fibScoreEl.textContent = String(okCount);
+      fibTotalEl.textContent = String(items.length);
+      fibProgressFill.style.width = items.length ? `${(okCount / items.length) * 100}%` : "0%";
+    }
+
+    function renderFibBank() {
+      const items = currentFibItems();
+      const sorted = [...items].sort((a, b) => a.ans.localeCompare(b.ans));
+      fibBankChips.innerHTML = "";
+      fibBankChips.style.display = fibBankOpen ? "flex" : "none";
+      sorted.forEach(it => {
+        const st = fibState.get(it.idx);
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "bank-chip" + (st && st.checked && st.ok ? " used" : "");
+        chip.textContent = it.ans;
+        chip.addEventListener("click", () => {
+          let targetIdx = fibActiveIdx;
+          if (targetIdx === null || !items.some(x => x.idx === targetIdx)) {
+            const firstEmpty = items.find(x => {
+              const s = fibState.get(x.idx);
+              return !s || !s.ok;
+            });
+            targetIdx = firstEmpty ? firstEmpty.idx : items[0].idx;
+          }
+          const prev = fibState.get(targetIdx) || {};
+          fibState.set(targetIdx, { ...prev, val: it.ans, checked: false, ok: false, revealed: false });
+          fibActiveIdx = targetIdx;
+          renderFib();
+          const inp = document.querySelector(`.fib-input[data-idx="${targetIdx}"]`);
+          if (inp) inp.focus();
+        });
+        fibBankChips.appendChild(chip);
+      });
+    }
+
+    function checkOneFib(idx) {
+      const item = fibData[idx];
+      const st = fibState.get(idx) || { val: "" };
+      const ok = isFibCorrect(item, st.val);
+      fibState.set(idx, { ...st, checked: true, ok, revealed: st.revealed || false });
+      renderFib();
+    }
+
+    function renderFib() {
+      fibList.innerHTML = "";
+      const items = currentFibItems();
+      items.forEach((item, displayIdx) => {
+        const st = fibState.get(item.idx) || { val: "", checked: false, ok: false, revealed: false };
+        const card = document.createElement("article");
+        card.className = "quiz-card" + (st.checked ? (st.ok ? " answered-ok" : " answered-no") : "");
+        const tagClass = item.topic === "t7" ? "t7" : "t10";
+        const tagLabel = item.topic === "t7" ? "Topic 07" : "Topic 10";
+
+        const qHtml = fibLang === "en"
+          ? `${item.q}`
+          : fibLang === "bm"
+          ? `${item.qBm}`
+          : `${item.q}<span class="quiz-q-bm">${item.qBm}</span>`;
+
+        card.innerHTML = `
+          <div class="quiz-top">
+            <span class="quiz-num">Soalan ${displayIdx + 1} / ${items.length}</span>
+            <span class="chip ${tagClass}">${tagLabel}</span>
+          </div>
+          <p class="quiz-q">${qHtml}</p>
+          <div class="fib-row">
+            <input class="fib-input ${st.checked ? (st.ok ? "ok" : "no") : ""}" type="text" data-idx="${item.idx}" placeholder="Taip jawapan… (hint: ${item.hint})" autocomplete="off">
+            <button class="btn primary fib-check-btn" type="button">Semak</button>
+            <button class="btn fib-reveal-btn" type="button">Jawapan</button>
+          </div>
+          <div class="quiz-fb"></div>
+        `;
+
+        const input = card.querySelector(".fib-input");
+        input.value = st.val || "";
+        input.addEventListener("focus", () => { fibActiveIdx = item.idx; });
+        input.addEventListener("input", () => {
+          fibActiveIdx = item.idx;
+          const prev = fibState.get(item.idx) || {};
+          fibState.set(item.idx, { ...prev, val: input.value, checked: false, ok: false });
+        });
+        input.addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            checkOneFib(item.idx);
+          }
+        });
+
+        card.querySelector(".fib-check-btn").addEventListener("click", () => checkOneFib(item.idx));
+        card.querySelector(".fib-reveal-btn").addEventListener("click", () => {
+          fibState.set(item.idx, { val: item.ans, checked: true, ok: false, revealed: true });
+          renderFib();
+        });
+
+        const fb = card.querySelector(".quiz-fb");
+        if (st.checked) {
+          fb.className = `quiz-fb show ${st.ok ? "ok" : "no"}`;
+          const prefix = st.ok
+            ? `✓ Betul (${item.ans})! `
+            : st.revealed
+            ? `Jawapan: ${item.ans} — `
+            : `✕ Kurang tepat (Jawapan: ${item.ans}) — `;
+          if (fibLang === "en") fb.textContent = prefix + item.fb;
+          else if (fibLang === "bm") fb.textContent = prefix + item.fbBm;
+          else fb.innerHTML = `${prefix}${item.fb}<span class="quiz-fb-bm">${item.fbBm}</span>`;
+        }
+
+        fibList.appendChild(card);
+      });
+      renderFibBank();
+      updateFibStats();
+    }
+
+    document.querySelectorAll("#fib-filter .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#fib-filter .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        fibFilter = btn.dataset.filter;
+        fibActiveIdx = null;
+        renderFib();
+      });
+    });
+    document.querySelectorAll("#fib-lang .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#fib-lang .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        fibLang = btn.dataset.lang;
+        renderFib();
+      });
+    });
+    fibToggleBankBtn.addEventListener("click", () => {
+      fibBankOpen = !fibBankOpen;
+      fibToggleBankBtn.textContent = fibBankOpen ? "Sembunyikan" : "Tunjuk";
+      renderFibBank();
+    });
+    document.getElementById("fib-check-all").addEventListener("click", () => {
+      currentFibItems().forEach(it => {
+        const st = fibState.get(it.idx) || { val: "" };
+        fibState.set(it.idx, { ...st, checked: true, ok: isFibCorrect(it, st.val) });
+      });
+      renderFib();
+    });
+    document.getElementById("fib-shuffle").addEventListener("click", () => {
+      for (let i = fibOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fibOrder[i], fibOrder[j]] = [fibOrder[j], fibOrder[i]];
+      }
+      renderFib();
+    });
+    document.getElementById("fib-reset").addEventListener("click", () => {
+      fibState.clear();
+      fibActiveIdx = null;
+      renderFib();
+    });
+    renderFib();
   </script>
 </body>
 </html>
