@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 28 Dec 2026, 20:44 (MYT) |
-| **Total commits** | 150 |
+| **Last update** | 28 Dec 2026, 20:59 (MYT) |
+| **Total commits** | 151 |
 | **Active days** | 13 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Mon, 28 Dec 2026 | 2 | 🧱 Content / Layout (1), 📝 Docs (1) |
+| Mon, 28 Dec 2026 | 3 | 🧱 Content / Layout (2), 📝 Docs (1) |
 | Sun, 27 Dec 2026 | 8 | 🧱 Content / Layout (5), 📝 Docs (1), 🐛 Fix (1), 🎨 Styling (1) |
 | Fri, 25 Dec 2026 | 15 | 🧱 Content / Layout (3), 🐛 Fix (4), 🖼️ Assets (3), 🎨 Styling (2), 📝 Docs (2), 🗑️ Cleanup (1) |
 | Tue, 22 Dec 2026 | 2 | 🎨 Styling (1), 🧱 Content / Layout (1) |
@@ -33,6 +33,7 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 20:59 | 🧱 Content / Layout | Add 12 bilingual KBAT/scenario quiz questions (54 total) | [`a703988`](https://github.com/azridalimi/azridalimi.github.io/commit/a7039883adf505947e3341cde166888320365969) |
 | 20:44 | 📝 Docs | Add 12 basic Data Engineering terms with UTM JB analogies to Kamus BM | [`e1c3962`](https://github.com/azridalimi/azridalimi.github.io/commit/e1c39622dd396af42fb21e45802c07491221673b) |
 | 20:38 | 🧱 Content / Layout | Add bilingual fill-in-the-blank (Isi Kosong) tab with 25 Qs and word bank | [`96ca880`](https://github.com/azridalimi/azridalimi.github.io/commit/96ca88040b4ceec444226011d1c14b0888e51244) |
 
