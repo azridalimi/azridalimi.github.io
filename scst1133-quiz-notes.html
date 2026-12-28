@@ -1390,8 +1390,8 @@
             <div class="stat-label">Structured Note Modules</div>
           </div>
           <div class="stat-card" data-jump="quiz">
-            <div class="stat-num teal">42</div>
-            <div class="stat-label">High-Probability Questions</div>
+            <div class="stat-num teal">54</div>
+            <div class="stat-label">High-Probability + KBAT Questions</div>
           </div>
           <div class="stat-card" data-jump="flash">
             <div class="stat-num indigo">22</div>
@@ -1411,7 +1411,7 @@
           Notes <span class="tab-count">15</span>
         </button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="quiz">
-          Quiz <span class="tab-count">42</span>
+          Quiz <span class="tab-count">54</span>
         </button>
         <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="fib">
           Isi Kosong <span class="tab-count">25</span>
@@ -1911,9 +1911,10 @@
     <section class="panel" id="panel-quiz">
       <div class="controls-row">
         <div class="filter-group" id="quiz-filter">
-          <button class="pill-btn active" type="button" data-filter="all">All (42)</button>
-          <button class="pill-btn" type="button" data-filter="t7">Topic 07 (16)</button>
-          <button class="pill-btn t10-pill" type="button" data-filter="t10">Topic 10 (26)</button>
+          <button class="pill-btn active" type="button" data-filter="all">All (54)</button>
+          <button class="pill-btn" type="button" data-filter="kbat">KBAT / Senario (12)</button>
+          <button class="pill-btn" type="button" data-filter="t7">Topic 07 (20)</button>
+          <button class="pill-btn t10-pill" type="button" data-filter="t10">Topic 10 (34)</button>
           <button class="pill-btn bad-pill" type="button" data-filter="wrong" id="wrong-filter-btn">Wrong Only (0)</button>
         </div>
         <div class="filter-group">
@@ -2600,6 +2601,188 @@
         ans: 1,
         fb: "Handling late/out-of-order events relies on event-time processing plus a cutoff/waiting window, with UTC storage to avoid time-zone bugs.",
         fbBm: "Guna cap masa kejadian sebenar (event timestamp) bersama tetingkap menunggu (waiting window), dan simpan masa dalam UTC."
+      },
+
+      // KBAT & SCENARIO QUESTIONS (+12 → 54 total)
+      {
+        topic: "t7",
+        kbat: true,
+        q: "[Scenario] A startup in Skudai can only hire ONE data role first. Sales CSVs are copied manually from 3 apps, dashboards break weekly, and nobody trusts the numbers. Who should they hire FIRST?",
+        qBm: "[Senario] Sebuah startup di Skudai hanya mampu ambil SATU pekerja data dahulu. Fail CSV jualan disalin manual dari 3 aplikasi, dashboard rosak tiap minggu, dan tiada siapa percaya nombor tersebut. Siapa patut diambil DAHULU?",
+        opts: [
+          "Data Scientist to build deep learning models immediately",
+          "Data Engineer to automate pipelines and make data reliable first",
+          "Graphic Designer to make the broken dashboard look prettier",
+          "Only an intern to copy CSVs faster"
+        ],
+        ans: 1,
+        fb: "Analytics and AI are useless without reliable pipelines. Fix data availability and trust first — that's why Data Engineering is the foundation.",
+        fbBm: "Analisis & AI tak berguna tanpa data yang tepat & tersedia. Selesaikan masalah pipeline dulu — sebab itulah Data Engineer jadi keutamaan."
+      },
+      {
+        topic: "t7",
+        kbat: true,
+        q: "[Scenario] A job ad in JB says: 'Junior Data Engineer (RM 5,000): Must have 5 years Spark, Kafka, AWS, Kubernetes, dbt, plus train ML models.' What is the BEST critical reading of this ad?",
+        qBm: "[Senario] Satu iklan kerja di JB menulis: 'Junior Data Engineer (RM 5,000): Wajib 5 tahun Spark, Kafka, AWS, Kubernetes, dbt & latih model ML.' Apakah penilaian paling kritis tentang iklan ini?",
+        opts: [
+          "It is a completely normal entry-level requirement",
+          "It shows red flags: unrealistic entry-level requirements and unclear scope (trying to hire a whole senior team as one 'junior')",
+          "Fresh graduates should pay the company to apply",
+          "It proves SQL is no longer needed"
+        ],
+        ans: 1,
+        fb: "Topic 7 advises spotting job-ad red flags: unrealistic years of experience for junior roles and bloated, unclear duties.",
+        fbBm: "Ini 'red flag' iklan kerja: syarat pengalaman tak masuk akal untuk jawatan junior & skop tugas terlalu luas macam satu pasukan senior."
+      },
+      {
+        topic: "t7",
+        kbat: true,
+        q: "[Scenario] A club committee member wants to paste 200 UTM students' names, phone numbers, and IC numbers into a public AI chatbot to 'quickly remove duplicates'. What should you advise?",
+        qBm: "[Senario] Seorang AJK kelab nak paste nama, no. telefon & no. IC 200 pelajar UTM ke dalam chatbot AI awam untuk 'cepat buang duplicate'. Apa nasihat terbaik anda?",
+        opts: [
+          "Go ahead — it saves 5 minutes",
+          "STOP: that exposes personal/sensitive data without consent. Clean it locally (Python/Excel/SQL) or anonymise fields first",
+          "Post the CSV on public GitHub so others can help",
+          "Just change the filename to 'secret.csv'"
+        ],
+        ans: 1,
+        fb: "Privacy, PDPA, and responsible AI use apply even to student projects. Never upload real personal data to public tools.",
+        fbBm: "Privasi, PDPA & etika AI terpakai termasuk untuk projek kelab. Jangan sekali-kali muat naik data peribadi sebenar ke AI awam!"
+      },
+      {
+        topic: "t7",
+        kbat: true,
+        q: "[Scenario] An Arked Meranti cafe owner asks you to build a 'real-time Kafka AI dashboard' just because it sounds trendy. Applying the ORTECH lesson, what is your FIRST move?",
+        qBm: "[Senario] Pemilik kafe di Arked Meranti minta anda bina 'dashboard AI Kafka real-time' sebab nampak canggih. Mengikut pengajaran ORTECH, apa langkah PERTAMA anda?",
+        opts: [
+          "Immediately buy expensive cloud streaming servers",
+          "Ask what business problem/decision it supports — a simple daily batch report is likely cheaper and solves their real need",
+          "Copy another company's architecture without asking",
+          "Skip planning and start coding immediately"
+        ],
+        ans: 1,
+        fb: "Understand the business problem and user decision BEFORE choosing any technology — avoid over-engineering.",
+        fbBm: "Fahami masalah bisnes & keputusan pengguna DULU sebelum pilih teknologi. Laporan batch harian mungkin jauh lebih murah & cukup."
+      },
+      {
+        topic: "t10",
+        kbat: true,
+        q: "[Scenario] Your university updates a merit report ONCE per week using attendance sheets. A teammate insists on running a 24/7 Kafka streaming cluster. Is that good architecture?",
+        qBm: "[Senario] Universiti kemas kini laporan merit SEMINGGU SEKALI guna rekod kehadiran. Rakan sepasukan berkeras nak guna kluster streaming Kafka 24/7. Adakah ini seni bina yang baik?",
+        opts: [
+          "Yes, streaming is always better than batch in every case",
+          "No — scheduled batch meets the weekly SLA far more cheaply and simply; streaming adds cost with zero real value",
+          "Yes, because weekly reports require millisecond latency",
+          "No — use manual printing on paper instead"
+        ],
+        ans: 1,
+        fb: "Always ask 'What is the cost of data being late?' Pick the simplest pattern that satisfies the freshness SLA.",
+        fbBm: "Tanya 'apa risiko kalau data lewat?' Jika seminggu sekali dah cukup, batch jauh lebih murah & mudah diselenggara."
+      },
+      {
+        topic: "t10",
+        kbat: true,
+        q: "[Scenario] Your warehouse runs 'SELECT * FROM orders WHERE updated_at > last_run' every night. Staff permanently DELETE 50 fake orders in the app DB, yet the CEO's dashboard still counts them! Why?",
+        qBm: "[Senario] Warehouse anda guna 'WHERE updated_at > last_run' setiap malam. Staf padam kekal (DELETE) 50 order palsu dalam DB, tapi dashboard CEO masih kira order tu! Kenapa?",
+        opts: [
+          "Because SQL cannot store numbers",
+          "Timestamp-based incremental loads miss hard deletes — switching to log-based CDC (WAL) solves it",
+          "Because the dashboard screen is too small",
+          "Because CSV files encrypt deleted rows"
+        ],
+        ans: 1,
+        fb: "Once a row is hard-deleted, it has no updated_at timestamp left to query. CDC reads the DELETE event directly from the DB transaction log.",
+        fbBm: "Bila baris dipadam terus (hard delete), tiada lagi tarikh updated_at untuk dikesan. Guna CDC yang baca event DELETE terus dari log transaksi (WAL)."
+      },
+      {
+        topic: "t10",
+        kbat: true,
+        q: "[Scenario] An e-wallet batch job processes 10,000 payments at midnight, crashes at #9,500, and auto-restarts from #1 using plain INSERT. Next morning revenue nearly DOUBLES! What went wrong?",
+        qBm: "[Senario] Job batch e-wallet proses 10,000 bayaran waktu tengah malam, crash di #9,500, dan auto-restart dari #1 guna INSERT biasa. Esok pagi jumlah jualan jadi hampir DUA KALI GANDA! Apa puncanya?",
+        opts: [
+          "Non-idempotent load + missing checkpoint — fix with checkpointing and unique-key UPSERT (idempotency)",
+          "Too much RAM on the server",
+          "Using UTC time zones",
+          "Running the job at midnight instead of noon"
+        ],
+        ans: 0,
+        fb: "Plain INSERT duplicates already-loaded rows on retry. Idempotent UPSERT + checkpoints prevent both duplicates and gaps.",
+        fbBm: "INSERT biasa akan masukkan rekod sama berulang kali bila restart. Gabungan checkpoint + UPSERT (idempotency) selesaikan masalah duplicate!"
+      },
+      {
+        topic: "t10",
+        kbat: true,
+        q: "[Scenario] Out of 30,000 student registrations, ONE JSON record has '\"age\": \"twenty\"' instead of an integer. Your entire nightly load crashes and delays timetables for all 30,000 students. What is the BEST fix?",
+        qBm: "[Senario] Daripada 30,000 pendaftaran pelajar, SATU rekod JSON ada '\"age\": \"twenty\"' (bukan nombor). Semua job malam gagal & jadual semua pelajar lewat. Apa penyelesaian TERBAIK?",
+        opts: [
+          "Silently delete the student with no log",
+          "Route the malformed record to a Dead-Letter Queue (DLQ) / Quarantine so the other 29,999 valid records keep flowing",
+          "Disable all schema and validity checks forever",
+          "Ask all 30,000 students to re-register"
+        ],
+        ans: 1,
+        fb: "One bad 'poison pill' record should never halt an entire pipeline. Quarantine/DLQ isolates it for human review without data loss.",
+        fbBm: "Satu rekod rosak tak patut sekat 29,999 rekod lain. Asingkan ke DLQ/Quarantine untuk disemak tanpa buang data secara senyap."
+      },
+      {
+        topic: "t10",
+        kbat: true,
+        q: "[Scenario] You pull orders from an API using ?page=1, ?page=2. While reading page 1, 10 new orders arrive at the top. Reading page 2 now returns 10 orders you ALREADY read! Which upgrade fixes this?",
+        qBm: "[Senario] Anda tarik order dari API guna ?page=1, ?page=2. Masa baca page 1, 10 order baharu masuk kat atas. Bila minta page 2, anda TERBACA semula 10 order yang sama! Apa penyelesaiannya?",
+        opts: [
+          "Switch from offset pagination to cursor-based pagination using a stable token",
+          "Stop pulling data from APIs and scrape manually",
+          "Remove all API authentication keys",
+          "Ignore duplicates and hope nobody notices"
+        ],
+        ans: 0,
+        fb: "Offset shifts whenever new rows arrive at the top. Cursor tokens anchor exactly where you left off.",
+        fbBm: "Nombor page (offset) lari bila ada data baharu masuk kat atas. Guna cursor-based pagination dengan token penanda yang tepat."
+      },
+      {
+        topic: "t10",
+        kbat: true,
+        q: "[Scenario] A courier API quietly changes 'delivery_fee' from float (8.50) to string ('RM 8.50'). Your Gold dashboard's SUM(delivery_fee) crashes! What catches this BEFORE it ruins the dashboard?",
+        qBm: "[Senario] API kurier tiba-tiba tukar 'delivery_fee' dari nombor (8.50) ke teks ('RM 8.50'). Dashboard Gold yang kira SUM(delivery_fee) terus error! Apa yang patut kesan ini AWAL?",
+        opts: [
+          "Ingestion schema validation + a Schema Registry to catch breaking schema drift at the door",
+          "Waiting for the CEO to report wrong numbers next month",
+          "Turning off all alerts in the monitoring tool",
+          "Increasing server hard-disk size"
+        ],
+        ans: 0,
+        fb: "Catching schema drift right at ingestion (Bronze/Silver gate) is far cheaper than repairing broken executive dashboards later.",
+        fbBm: "Kesan schema drift terus di pintu ingestion (guna semakan Schema & Schema Registry) — jauh lebih murah daripada betulkan dashboard yang dah rosak."
+      },
+      {
+        topic: "t10",
+        kbat: true,
+        q: "[Scenario] During a 12.12 flash sale, traffic jumps 10× for 15 minutes. A tightly coupled synchronous ETL chain fails at step 4 of 6 and must rerun from step 1, delaying reports by 24 hours. How do you redesign it?",
+        qBm: "[Senario] Masa jualan 12.12, trafik naik 10× selama 15 minit. Rantaian ETL synchronous gagal di langkah 4 dari 6 & kena ulang dari langkah 1 (lewat 24 jam). Bagaimana patut reka semula?",
+        opts: [
+          "Keep synchronous ETL and just rerun it manually faster",
+          "Move to an asynchronous event-driven pipeline with a message broker buffer (backpressure) and per-stage retries/checkpoints",
+          "Shut down the e-commerce app during 12.12 sales",
+          "Combine all 6 steps into a single Excel sheet"
+        ],
+        ans: 1,
+        fb: "A streaming broker acts as a shock absorber for traffic spikes (backpressure), and loose coupling means only failed events retry.",
+        fbBm: "Broker mesej bertindak sebagai penyerap kejutan (backpressure) masa trafik tinggi, dan setiap peringkat boleh retry secara berasingan."
+      },
+      {
+        topic: "t10",
+        kbat: true,
+        q: "[Scenario] A student team plans to scrape public Instagram photos of UTM students & lecturers (no permission) to train a face-recognition attendance app. Based on Clearview AI (C4) and MY law, what is the verdict?",
+        qBm: "[Senario] Satu pasukan pelajar bercadang scrape gambar Instagram awam pelajar & pensyarah UTM (tanpa kebenaran) untuk latih aplikasi kehadiran pengecaman wajah. Berdasarkan kes Clearview AI (C4) & undang-undang Malaysia, apa keputusannya?",
+        opts: [
+          "Allowed because Instagram profiles are publicly visible",
+          "NOT allowed: 'publicly visible' ≠ lawful to reuse. Under MY's amended PDPA 2024, biometric data is sensitive personal data requiring lawful basis/consent",
+          "Allowed as long as they don't use Python",
+          "Allowed if they rename the database to 'test_db'"
+        ],
+        ans: 1,
+        fb: "Clearview AI was fined €30.5M under GDPR for the exact same misconception. Purpose, consent, and notice apply right at acquisition.",
+        fbBm: "Data umum ≠ bebas diambil & guna semula! Kes Clearview AI didenda €30.5 juta; di Malaysia, data biometrik ialah data peribadi sensitif di bawah PDPA (pindaan 2024)."
       }
     ];
 
@@ -2774,6 +2957,7 @@
         .filter(item => {
           if (retrySet) return retrySet.has(item.idx);
           if (quizFilter === "all") return true;
+          if (quizFilter === "kbat") return Boolean(item.kbat);
           if (quizFilter === "wrong") return answeredMap.has(item.idx) && answeredMap.get(item.idx) !== item.ans;
           return item.topic === quizFilter;
         });
@@ -2840,10 +3024,12 @@
           ? `${item.qBm}`
           : `${item.q}<span class="quiz-q-bm">${item.qBm}</span>`;
 
+        const kbatBadge = item.kbat ? `<span class="chip cheat">KBAT / Senario</span>` : "";
+
         card.innerHTML = `
           <div class="quiz-top">
             <span class="quiz-num">Question ${displayIndex + 1} of ${items.length}</span>
-            <span class="chip ${tagClass}">${tagLabel}</span>
+            <span style="display:inline-flex;gap:6px;flex-wrap:wrap;">${kbatBadge}<span class="chip ${tagClass}">${tagLabel}</span></span>
           </div>
           <p class="quiz-q">${qHtml}</p>
           <div class="options"></div>
