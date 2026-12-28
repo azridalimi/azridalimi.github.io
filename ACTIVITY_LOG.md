@@ -5,15 +5,15 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 | | |
 |---|---|
 | **Started** | 20 Oct 2026 |
-| **Last update** | 28 Dec 2026, 22:08 (MYT) |
-| **Total commits** | 157 |
+| **Last update** | 28 Dec 2026, 22:11 (MYT) |
+| **Total commits** | 158 |
 | **Active days** | 13 |
 
 ## 📅 Summary by day
 
 | Date | Commits | Main work |
 |---|---|---|
-| Mon, 28 Dec 2026 | 9 | 🧱 Content / Layout (8), 📝 Docs (1) |
+| Mon, 28 Dec 2026 | 10 | 🧱 Content / Layout (9), 📝 Docs (1) |
 | Sun, 27 Dec 2026 | 8 | 🧱 Content / Layout (5), 📝 Docs (1), 🐛 Fix (1), 🎨 Styling (1) |
 | Fri, 25 Dec 2026 | 15 | 🧱 Content / Layout (3), 🐛 Fix (4), 🖼️ Assets (3), 🎨 Styling (2), 📝 Docs (2), 🗑️ Cleanup (1) |
 | Tue, 22 Dec 2026 | 2 | 🎨 Styling (1), 🧱 Content / Layout (1) |
@@ -33,6 +33,7 @@ Every change made to my e-Portfolio ([azridalimi.github.io](https://azridalimi.g
 
 | Time | Type | Change | Commit |
 |---|---|---|---|
+| 22:11 | 🧱 Content / Layout | Convert horizontal note lists to vertical lists with clear icons | [`9cb97fe`](https://github.com/azridalimi/azridalimi.github.io/commit/9cb97fe828a88e8a60ee6b79428ad6ca9a9bbec6) |
 | 22:08 | 🧱 Content / Layout | Add inline 4-choice answer chips inside each Isi Kosong question card | [`bfab6f5`](https://github.com/azridalimi/azridalimi.github.io/commit/bfab6f5bdc63b060b3ddac2e64aaa7827dc8e81b) |
 | 22:01 | 🧱 Content / Layout | Add ui-moments motion graphics: confetti burst, streak hype, shake & SFX | [`0d85e0a`](https://github.com/azridalimi/azridalimi.github.io/commit/0d85e0aed4ba34f470533138cc168c0c091829e4) |
 | 21:55 | 🧱 Content / Layout | Shuffle A/B/C/D answer option order on load, shuffle & restart | [`61e299c`](https://github.com/azridalimi/azridalimi.github.io/commit/61e299ceac1432ed382416106a6e17c441469f5c) |
