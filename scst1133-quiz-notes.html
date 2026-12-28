@@ -3157,6 +3157,18 @@
     // Quiz
     const letters = ["A", "B", "C", "D"];
     let quizOrder = quizData.map((_, i) => i);
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+    let optOrders = quizData.map(q => shuffleArray(q.opts.map((_, i) => i)));
+    function reshuffleOptions() {
+      optOrders = quizData.map(q => shuffleArray(q.opts.map((_, i) => i)));
+    }
     let quizFilter = "all";
     let quizLang = "both";
     let retrySet = null;
@@ -3276,19 +3288,21 @@
         const optWrap = card.querySelector(".options");
         const fb = card.querySelector(".quiz-fb");
 
-        item.opts.forEach((optText, oIdx) => {
+        const order = optOrders[item.idx] || item.opts.map((_, i) => i);
+        order.forEach((origIdx, displayOptIdx) => {
+          const optText = item.opts[origIdx];
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "opt-btn";
-          btn.innerHTML = `<span class="opt-key">${letters[oIdx]}</span><span>${optText}</span>`;
+          btn.innerHTML = `<span class="opt-key">${letters[displayOptIdx]}</span><span>${optText}</span>`;
 
           if (picked !== null) {
             btn.disabled = true;
-            if (oIdx === item.ans) btn.classList.add("correct");
-            else if (oIdx === picked) btn.classList.add("wrong");
+            if (origIdx === item.ans) btn.classList.add("correct");
+            else if (origIdx === picked) btn.classList.add("wrong");
           } else {
             btn.addEventListener("click", () => {
-              answeredMap.set(item.idx, oIdx);
+              answeredMap.set(item.idx, origIdx);
               renderQuiz();
             });
           }
@@ -3334,16 +3348,15 @@
     });
 
     document.getElementById("quiz-shuffle").addEventListener("click", () => {
-      for (let i = quizOrder.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [quizOrder[i], quizOrder[j]] = [quizOrder[j], quizOrder[i]];
-      }
+      quizOrder = shuffleArray(quizOrder);
+      reshuffleOptions();
       renderQuiz();
     });
 
     function resetQuiz() {
       answeredMap.clear();
       retrySet = null;
+      reshuffleOptions();
       if (quizFilter === "wrong") {
         quizFilter = "all";
         document.querySelectorAll("#quiz-filter .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
